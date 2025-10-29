@@ -1,0 +1,2000 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <!---->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    
+    <link rel="stylesheet" href="bootstrap341.min.css">
+    <script src="jquery.min.js"></script>
+    <script src="bootstrap.min.js"></script>
+
+    <style>
+        .fill { 
+            min-height: 100%;
+        }
+        html,body{height:100%;}
+
+       
+        .bi {
+        pointer-events: none;
+        }
+
+    </style>
+
+    <title>BBB's</title>
+  </head>
+  <body>
+    <div id="custom" class="container-fluid h-100">    
+        <div class="row h-100">
+            <div class="col-lg-3 col-xl-2" style="max-height: 100vh;overflow-y: auto;">
+                <h2>CXB Editor</h2>
+                <div class="row" >
+                    <div class="col">
+                        <div class="btn-group mb-2" role="group" aria-label="First group">
+                            <button type="button" class="btn btn-secondary" id="btEdit">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil" viewBox="0 0 16 16">
+                                    <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325"/>
+                                </svg>
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="btMove">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrows-move" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M7.646.146a.5.5 0 0 1 .708 0l2 2a.5.5 0 0 1-.708.708L8.5 1.707V5.5a.5.5 0 0 1-1 0V1.707L6.354 2.854a.5.5 0 1 1-.708-.708zM8 10a.5.5 0 0 1 .5.5v3.793l1.146-1.147a.5.5 0 0 1 .708.708l-2 2a.5.5 0 0 1-.708 0l-2-2a.5.5 0 0 1 .708-.708L7.5 14.293V10.5A.5.5 0 0 1 8 10M.146 8.354a.5.5 0 0 1 0-.708l2-2a.5.5 0 1 1 .708.708L1.707 7.5H5.5a.5.5 0 0 1 0 1H1.707l1.147 1.146a.5.5 0 0 1-.708.708zM10 8a.5.5 0 0 1 .5-.5h3.793l-1.147-1.146a.5.5 0 0 1 .708-.708l2 2a.5.5 0 0 1 0 .708l-2 2a.5.5 0 0 1-.708-.708L14.293 8.5H10.5A.5.5 0 0 1 10 8"/>
+                                </svg>
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="btZoomIn">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-zoom-in" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M6.5 12a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11M13 6.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0"/>
+                                    <path d="M10.344 11.742q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1 6.5 6.5 0 0 1-1.398 1.4z"/>
+                                    <path fill-rule="evenodd" d="M6.5 3a.5.5 0 0 1 .5.5V6h2.5a.5.5 0 0 1 0 1H7v2.5a.5.5 0 0 1-1 0V7H3.5a.5.5 0 0 1 0-1H6V3.5a.5.5 0 0 1 .5-.5"/>
+                                </svg>
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="btZoomOut">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-zoom-out" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M6.5 12a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11M13 6.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0"/>
+                                    <path d="M10.344 11.742q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1 6.5 6.5 0 0 1-1.398 1.4z"/>
+                                    <path fill-rule="evenodd" d="M3 6.5a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5"/>
+                                  </svg>
+                            </button>
+                            
+                        </div>
+                        <div class="btn-group mb-2" role="group" aria-label="Third group">
+                           
+                            <button type="button" class="btn btn-secondary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-flag" viewBox="0 0 16 16">
+                                <path d="M14.778.085A.5.5 0 0 1 15 .5V8a.5.5 0 0 1-.314.464L14.5 8l.186.464-.003.001-.006.003-.023.009a12 12 0 0 1-.397.15c-.264.095-.631.223-1.047.35-.816.252-1.879.523-2.71.523-.847 0-1.548-.28-2.158-.525l-.028-.01C7.68 8.71 7.14 8.5 6.5 8.5c-.7 0-1.638.23-2.437.477A20 20 0 0 0 3 9.342V15.5a.5.5 0 0 1-1 0V.5a.5.5 0 0 1 1 0v.282c.226-.079.496-.17.79-.26C4.606.272 5.67 0 6.5 0c.84 0 1.524.277 2.121.519l.043.018C9.286.788 9.828 1 10.5 1c.7 0 1.638-.23 2.437-.477a20 20 0 0 0 1.349-.476l.019-.007.004-.002h.001M14 1.221c-.22.078-.48.167-.766.255-.81.252-1.872.523-2.734.523-.886 0-1.592-.286-2.203-.534l-.008-.003C7.662 1.21 7.139 1 6.5 1c-.669 0-1.606.229-2.415.478A21 21 0 0 0 3 1.845v6.433c.22-.078.48-.167.766-.255C4.576 7.77 5.638 7.5 6.5 7.5c.847 0 1.548.28 2.158.525l.028.01C9.32 8.29 9.86 8.5 10.5 8.5c.668 0 1.606-.229 2.415-.478A21 21 0 0 0 14 7.655V1.222z"/>
+                                </svg>
+                            </button>
+                            <button type="button" class="btn btn-secondary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-lightbulb" viewBox="0 0 16 16">
+                                <path d="M2 6a6 6 0 1 1 10.174 4.31c-.203.196-.359.4-.453.619l-.762 1.769A.5.5 0 0 1 10.5 13a.5.5 0 0 1 0 1 .5.5 0 0 1 0 1l-.224.447a1 1 0 0 1-.894.553H6.618a1 1 0 0 1-.894-.553L5.5 15a.5.5 0 0 1 0-1 .5.5 0 0 1 0-1 .5.5 0 0 1-.46-.302l-.761-1.77a2 2 0 0 0-.453-.618A5.98 5.98 0 0 1 2 6m6-5a5 5 0 0 0-3.479 8.592c.263.254.514.564.676.941L5.83 12h4.342l.632-1.467c.162-.377.413-.687.676-.941A5 5 0 0 0 8 1"/>
+                            </svg>
+                            </button>
+                            <button type="button" class="btn btn-secondary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-link-45deg" viewBox="0 0 16 16">
+                                <path d="M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1 1 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4 4 0 0 1-.128-1.287z"/>
+                                <path d="M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 1 0-4.243-4.243z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    
+                        <!-- icons https://icons.getbootstrap.com/  -->
+                        <div class="btn-group mb-2" role="group" aria-label="Third group">
+                            
+                            <button type="button" class="btn btn-secondary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-lock" viewBox="0 0 16 16">
+                                <path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2m3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2M5 8h6a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1"/>
+                                </svg>
+                            </button>
+                            <button type="button" class="btn btn-secondary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-unlock" viewBox="0 0 16 16">
+                                <path d="M11 1a2 2 0 0 0-2 2v4a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h5V3a3 3 0 0 1 6 0v4a.5.5 0 0 1-1 0V3a2 2 0 0 0-2-2M3 8a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1z"/>
+                                </svg>
+                            </button>
+                            <button type="button" class="btn btn-secondary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-magnet" viewBox="0 0 16 16">
+                                <path d="M8 1a7 7 0 0 0-7 7v3h4V8a3 3 0 0 1 6 0v3h4V8a7 7 0 0 0-7-7m7 11h-4v3h4zM5 12H1v3h4zM0 8a8 8 0 1 1 16 0v8h-6V8a2 2 0 1 0-4 0v8H0z"/>
+                            </svg>
+                            </button>
+                        </div>
+                    
+                        <!-- icons https://icons.getbootstrap.com/  -->
+                        <div class="btn-group mb-2" role="group" aria-label="Third group">
+                            
+                            <button type="button" class="btn btn-success" id="btSVG">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-filetype-svg" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M14 4.5V14a2 2 0 0 1-2 2v-1a1 1 0 0 0 1-1V4.5h-2A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v9H2V2a2 2 0 0 1 2-2h5.5zM0 14.841a1.13 1.13 0 0 0 .401.823q.194.162.478.252.285.091.665.091.507 0 .858-.158.355-.158.54-.44a1.17 1.17 0 0 0 .187-.656q0-.336-.135-.56a1 1 0 0 0-.375-.357 2 2 0 0 0-.565-.21l-.621-.144a1 1 0 0 1-.405-.176.37.37 0 0 1-.143-.299q0-.234.184-.384.187-.152.513-.152.214 0 .37.068a.6.6 0 0 1 .245.181.56.56 0 0 1 .12.258h.75a1.1 1.1 0 0 0-.199-.566 1.2 1.2 0 0 0-.5-.41 1.8 1.8 0 0 0-.78-.152q-.44 0-.776.15-.337.149-.528.421-.19.273-.19.639 0 .302.123.524t.351.367q.229.143.54.213l.618.144q.31.073.462.193a.39.39 0 0 1 .153.326.5.5 0 0 1-.085.29.56.56 0 0 1-.256.193q-.167.07-.413.07-.176 0-.32-.04a.8.8 0 0 1-.248-.115.58.58 0 0 1-.255-.384zm4.575 1.09h.952l1.327-3.999h-.879l-.887 3.138H5.05l-.897-3.138h-.917zm5.483-3.293q.114.228.14.492h-.776a.8.8 0 0 0-.096-.249.7.7 0 0 0-.17-.19.7.7 0 0 0-.237-.126 1 1 0 0 0-.3-.044q-.427 0-.664.302-.235.3-.235.85v.497q0 .352.097.616a.9.9 0 0 0 .305.413.87.87 0 0 0 .518.146 1 1 0 0 0 .457-.097.67.67 0 0 0 .273-.263q.09-.164.09-.364v-.254h-.823v-.59h1.576v.798q0 .29-.096.55a1.3 1.3 0 0 1-.293.457 1.4 1.4 0 0 1-.495.314q-.296.111-.698.111a2 2 0 0 1-.752-.132 1.45 1.45 0 0 1-.534-.377 1.6 1.6 0 0 1-.319-.58 2.5 2.5 0 0 1-.105-.745v-.507q0-.54.199-.949.202-.406.583-.633.383-.228.926-.228.357 0 .635.1.282.1.48.275.2.176.314.407"/>
+                                  </svg>
+                            </button>
+                            
+                        </div>
+                    </div>
+
+
+                </div>
+
+                <div class="form-group row mb-0">
+                    <label for="inputSize" class="col-sm-4  col-form-label">Grid zoom</label>
+                    <div class="col-sm-2 p-0">
+                        <input type="number" class="form-control" id="grid" value="10">
+                    </div>
+                    <div class="col-sm-3 p-0 text-center" id="pointerX">
+                        
+                    </div>
+                    <div class="col-sm-3 p-0 text-center" id="pointerY">
+                        
+                    </div>
+                </div>
+
+                <div class="form-group row mb-0">
+                    <label for="inputSize" class="col-sm-4 col-form-label">Go To</label>
+                    <div class="col-sm-4 p-0">
+                        <input type="text" class="form-control" id="inputGoToX" placeholder="X" >
+                    </div>
+                    <div class="col-sm-4 p-0">
+                        <input type="text" class="form-control" id="inputGoToY" placeholder="Y">
+                    </div>
+                </div>
+
+                <div class="form-group row mb-0">
+                    <label for="inputSize" class="col-sm-4 col-form-label">Import new</label>
+                    <div class="col-sm-8 p-0">
+                        <input type="file" class="form-control" id="file" >
+                    </div>
+                </div>
+                
+                <div id="pannels"  >
+
+                </div>
+            <div style="display: none;">
+                <div class="row" id="modelPanel" >
+                    <div class="panel-group" >
+                    <div class="panel panel-primary">
+                        <div class="panel-heading">
+                        <h4 class="panel-title">
+                            <a data-toggle="collapse" href="#collapse2" id="collLink">Collapsible panel</a></span>
+                        </h4>
+                        </div>
+                        <div id="collapse2" class="panel-collapse collapse in">
+                            <div class="panel-body">
+                                <div class="form-group row">
+                                    <label for="inputSize" class="col-sm-4 col-form-label">Offset</label>
+                                    <div class="col-sm-4 p-0">
+                                        <input type="number" class="form-control" id="OffsetX" placeholder="X" value="0" >
+                                    </div>
+                                    <div class="col-sm-4 p-0">
+                                        <input type="number" class="form-control" id="OffsetY" placeholder="Y" value="0" >
+                                    </div>
+                                </div>
+                                <div class="row" >
+                                    <table class="table table-striped" >
+                                        <thead>
+                                            <tr>
+                                              <th scope="col">#</th>
+                                              <th scope="col">ID.PORT</th>
+                                              <th scope="col">Count</th>
+                                              
+                                            </tr>
+                                          </thead>
+                                          <tbody>
+                                            <tr id="modelPaneltr" style="display: none;">
+                                              <th scope="row"><a id="outNum" href="#"></a>  </th><!--<input type="number" id="outNum" min="1" max="200">-->
+                                              <td id="outPortID">Mark</td>
+                                              <td id="outCount">Mark</td>
+                                            </tr>
+                                          </tbody>
+                                    </table>
+                                </div>
+                                <div class="form-group row">
+                                    <label for="inputSize" class="col-sm-8 col-form-label">Offset Box</label>
+                                    <div class="col-sm-4 p-0">
+                                        <input type="number" class="form-control" id="offsetPort" value="0" min="1" max="200" >
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label for="inputSize" class="col-sm-4 col-form-label">Replace</label>
+                                    <div class="col-sm-8 p-0">
+                                        <input type="file" class="form-control" id="file" >
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="panel-footer text-end">
+                                <a id="delete" href="#remove">Remove</a>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+                <div>
+                    <button type="button" id="exportAll" class="btn btn-primary">Export All</button>
+                </div>
+                
+            </div>
+            <div class="col-lg-9 col-xl-10" >
+                <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"  version="1.1" id="svg" style="background-color:black">
+                </svg>
+                <canvas id="canvas" width="2850" height="1800" style="display: none;" ></canvas>
+            </div>
+        </div>
+
+        
+
+
+        <!-- Modal -->
+        <div class="modal fade" id="dmxModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                </div>
+                <div class="modal-body">
+                ...
+
+                ....
+                </div>
+
+                <div style="display: none;">
+                    <table id="chanModel" class="table table-sm table-striped table-bordered table-hover ">
+                        <thead>
+                        <tr>
+                            <th scope="col">CH 1</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>value</td>    
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Save changes</button>
+                </div>
+            </div>
+            </div>
+        </div>
+
+    </div>
+    
+    <div id="model" class="container" style="display: none">
+      Model
+      <!--
+        <div class="col-md-6" id="customLevel2">
+            <div class="panel-group" >
+                <div class="panel panel-primary">
+                    <div class="panel-heading">
+                        <h4 class="panel-title">
+                            <a data-toggle="collapse" href="#collapse1">Collapsible panel</a>
+                        </h4>
+                    </div>
+                    <div id="collapse1" class="panel-collapse collapse in">
+                        <div class="panel-body">
+                            <div class="row">
+                                <div class="col-xl-12"  id="custLevel-Param2">
+
+                                   
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="panel-footer">
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+      -->
+
+        
+        <div class="row" id="modelPanel2">
+            <div class="panel-group" >
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                <h4 class="panel-title">
+                    <a data-toggle="collapse" href="#collapse2">Collapsible panel</a> - <span id="switchInfo"></span> - <span id="cpuLoad"></span>
+                </h4>
+                </div>
+                <div id="collapse2" class="panel-collapse collapse in">
+                    <div class="panel-body">
+                        
+                    </div>
+                    <div class="panel-footer">
+
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        
+    </div>
+    <!-- Optional JavaScript -->
+    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+    <!-- <script src="https://code.jquery.com/jquery-3.3.1.min.js" crossorigin="anonymous"></script> -->
+    <!--
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.14.7/dist/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+    
+     -->
+    
+    
+    <script>
+
+        $(".btn-group").find("button").on("click",btEvent);
+
+        function btEvent(e)
+        {   
+            switch(e.target.id)
+            {
+                case "btZoomIn":
+                    grid++;
+                    CXB.drawAll();
+                    return;
+                    break;
+                case "btZoomOut":
+                    if(grid>2)
+                    {
+                        grid--;
+                        CXB.drawAll();
+                    }
+                    return;
+                    break;
+            }
+
+
+            let jqT=$(e.target)
+            console.log(e.target.id,jqT);
+
+            localStorage.setItem(e.target.id,!jqT.hasClass("btn-success"));
+
+            if(jqT.hasClass("btn-success"))
+            {
+                jqT.removeClass("btn-success");
+                jqT.addClass("btn-secondary");
+            }
+            else
+            {
+                jqT.removeClass("btn-secondary");
+                jqT.addClass("btn-success");
+            }
+
+            if(e.target.id=="btSVG")
+            {
+                location.reload();
+            }
+        }
+
+        let jqButtons = $(".btn-group").find("button")
+
+        console.log(jqButtons);
+        jqButtons.each(function(index){
+
+            if(this.id=="")
+                return;
+
+            let data = localStorage.getItem(this.id)
+            if(data)
+            {
+                $(this).removeClass("btn-secondary");
+                $(this).removeClass("btn-success");
+
+                if(data=="false")
+                    $(this).addClass("btn-secondary");
+                else
+                    $(this).addClass("btn-success");
+            }
+        });
+
+
+        class point {
+
+            x;
+            y;
+            link;
+            prev;
+            
+            constructor(x,y,o)
+            {
+                this.x=x;
+                this.y=y;
+                if(o)
+                    this.o=o;
+            }
+
+            setLink(p)
+            {
+                if(this.link!=undefined)
+                {
+                    if(this.link2!=undefined)
+                        console.log("Point link full",this,p);
+
+                    this.link2=p;
+                    //console.log("Point link allready set",this,p);
+
+                    
+                }
+                else
+                    this.link=p;
+            }
+
+            setPrev(p)
+            {
+                if(this.prev!=undefined)
+                {
+                    if(this.prev2!=undefined)
+                        console.log("Point prev full",this,p);
+
+                    this.prev2=p;
+                    //console.log("Point prev allready set",this,p);
+                    
+                }
+                else
+                    this.prev=p;
+
+            }
+
+            clearLink()
+            {
+                delete this.link;
+                delete this.link2;
+                delete this.prev;
+                delete this.prev2;
+            }
+
+            export()
+            {
+                let out= {x:this.x,y:this.y};
+                if(this.o)
+                    out.o=this.o;
+                if(this.link)
+                {
+                    out.X=this.link.x;
+                    out.Y=this.link.y;
+                }
+                return out;
+            }
+        }
+
+
+
+
+
+        class CXB {
+
+            static list=[];
+
+            points=[];
+            outputs=[];
+
+            link=[];
+
+            jqPanel;
+
+            show=true;
+
+            constructor(file,offsetX,offsetY,offsetP)
+            {
+                if(!file)
+                    return;
+
+                this.file=file;
+                this.filename=file.name;
+
+                this.offsetX=0;
+                this.offsetY=0;
+                this.offsetP=0;
+
+                if(offsetX && offsetY);
+                {
+                    this.offsetX=offsetX;
+                    this.offsetY=offsetY;
+                }
+
+                if(offsetP)
+                    this.offsetP=offsetP;
+
+                
+                CXB.list.push(this);
+
+                
+
+                this.jqPanel=$("#modelPanel").clone();
+
+                this.jqPanel.attr("id","panel"+this.filename);
+
+                let collapseName="CollapseID"+this.filename.replace(/\./g,"");
+
+                this.jqPanel.find("a[id=collLink]").attr("href","#"+collapseName);
+                this.jqPanel.find("a[id=collLink]").click(function(e){ localStorage.setItem('collapse.devPanel.'+collapseName,$("#"+collapseName).hasClass("in"));  });
+                this.jqPanel.find(".collapse").attr("id",collapseName);
+                let v=localStorage.getItem('collapse.devPanel.'+collapseName);
+                if(v=="true")
+                    this.jqPanel.find(".collapse").removeClass("in");
+
+                this.jqPanel.find(".panel-title").find("a[id=collLink]").html(this.filename);
+
+                this.jqPanel.find("input").on("change",this.event.bind(this));
+                this.jqPanel.find("#delete").on("click",this.delete.bind(this));
+
+
+                this.jqPanel.find("#OffsetX").val(this.offsetX);
+                this.jqPanel.find("#OffsetY").val(this.offsetY);
+                this.jqPanel.find("#offsetPort").val(this.offsetP/8);
+
+                $("#pannels").append(this.jqPanel);
+
+            }
+
+            event(e)
+            {
+                console.log(e.target.id,this);
+
+
+                if(e.target.id=="file")
+                {
+
+                    this.file = e.target.files[0];
+
+                    //clear old
+                    this.outputs=[];
+                    this.points=[];
+                    this.link=[];
+
+                    this.loadFile();
+
+                    return;
+                }
+
+                if(e.target.id=="OffsetX")
+                {
+                    this.offsetX=parseInt($(e.target).val());
+                    console.log("OffsetX",this.offsetX);
+                    this.draw();
+                }
+
+                if(e.target.id=="OffsetY")
+                {
+                    this.offsetY=parseInt($(e.target).val());
+                    console.log("OffsetY",this.offsetY);
+                    this.draw();
+                }
+
+                if(e.target.id=="offsetPort")
+                {
+                    this.offsetP=parseInt($(e.target).val()*8);
+                    console.log("OffsetPort",this.offsetP);
+                    
+                }
+                this.save();
+            }
+
+            delete()
+            {
+                for(let i in CXB.list)
+                {
+                    if(CXB.list[i]==this)
+                    {
+                        console.log("Delete index is ",i);
+                        delete  CXB.list[i];
+                        break;
+                    }
+                }
+                CXB.updateFiles();
+                //localStorage.removeItem(this.filename);
+
+                //this.jqPanel.hide();
+
+                this.jqPanel.remove();
+
+                //remove all point or reload page
+                //window.location.reload();
+            }
+
+            setOffset(x,y)
+            {
+                this.offsetX=x;
+                this.offsetY=y;
+            }
+
+            loadFile()
+            {
+                var fr = new FileReader();
+                fr.onload = function(pe) { this.readFile(pe) }.bind(this);
+                //fr.readAsDataURL(file);
+                //fr.readAsBinaryString(file);
+                fr.readAsArrayBuffer(this.file);
+            }
+
+            export()
+            {
+
+                let dataArrays=this.exportData();
+                // Get the total length of all arrays.
+                let length = 0;
+                dataArrays.forEach(item => {
+                    length += item.length;
+                });
+
+                
+
+                // Create a new array with total length and merge all source arrays.
+                let mergedArray = new Uint8Array(length);
+                let offset = 0;
+                dataArrays.forEach(item => {
+                mergedArray.set(item, offset);
+                offset += item.length;
+                });
+
+                //let binArray=new Uint8Array(data);
+                const blobData = new Blob([mergedArray.buffer],{type:'application/octet-stream'});
+                const url = window.URL.createObjectURL(blobData);
+                const link = document.createElement('a');
+                link.href = url;
+                link.setAttribute('download', (this.filename+'.cxb'));
+                document.body.appendChild(link);
+                link.click();
+            }
+
+            readFile(pe)
+            {
+                this.parseBuffer(pe.target.result);
+            }
+
+            parseBuffer(buffer)
+            {
+                let size=buffer.byteLength;
+                let offset=this.parseHeader(buffer);
+
+                while(offset<size)
+                {
+                    let rv=this.parseData(buffer,offset);
+                    offset+=rv;
+                }
+
+
+                for(let i in this.points)
+                {
+                    let p = this.points[i];
+                    if(!p.prev)
+                    {
+                        let count=0;
+                        while(p)
+                        {
+                            count++;
+                            p=p.next;
+                        }
+                        console.log("There is a dead tail size ",count);
+                    }
+                }
+
+
+                for(let i in this.outputs)
+                {
+                    let o=this.outputs[i];
+                    if(!o.link)
+                    {
+                        console.log("Output",o.o," has no link",o);
+                        /*
+                        let l=this.link.find((e) => (e.x==o.x && e.y==o.y));
+                        console.log("Found link ",l);
+                        l=this.link.find((e) => (e.X==o.x && e.Y==o.y));
+                        console.log("Found link tail ",l);
+                        */
+
+                    }
+                }
+                
+                console.log("Points loaded",this.getPointsCount());
+                console.log("Output Counts",this.getOutputsCount());
+                console.log("Outpus ",this.getOutputsDetails());
+                console.log(this);
+
+                this.draw();
+
+                //this.export();
+
+                this.save();
+            }
+
+            draw()
+            {
+                updatePoint(this.points,this.offsetX,this.offsetY);
+                updatePoint(this.outputs,this.offsetX,this.offsetY);
+
+                console.log(this.filename,"MIN",this.xMin+this.offsetX,this.yMin+this.offsetY);
+                console.log(this.filename,"MAX",this.xMax+this.offsetX,this.yMax+this.offsetY);
+            }
+
+            exportObj()
+            {
+                let out=[];
+
+                for(let i in this.points)
+                {
+                    out.push(this.points[i].export());
+                }
+
+                for(let i in this.outputs)
+                {
+                    out.push(this.outputs[i].export());
+                }
+
+                return out;
+            }
+
+            save()
+            {
+                this.linkClean();
+
+                //to prevent save data 
+                //return;
+				console.log("SaveData",this.exportObj());
+				let data = JSON.stringify(this.exportObj());
+				console.log("Data length",data.length);
+
+                localStorage.setItem(this.filename,data);
+
+                CXB.updateFiles();
+
+
+            }
+
+            loadLocalStorage()
+            {
+                let str=localStorage.getItem(this.filename);
+                //console.log(this.filename,str.length);
+                if(str)
+                {
+                    let list=JSON.parse(str);
+                    for(let i in list)
+                    {
+                        let d=list[i];
+                        if(d.o)
+                        {
+                            this.addOutput(d.x,d.y,d.o);
+                            if(d.X)
+                                this.addLink(d.x,d.y,d.X,d.Y);
+                        }
+                        else if(d.X)
+                        {
+                            this.addLink(d.x,d.y,d.X,d.Y);
+                        }
+                        else if(d.x)
+                        {
+                            this.addPoint(d.x,d.y);
+                        }
+                    }
+
+                    /*
+                    str=localStorage.getItem("option");
+
+                    let option=JSON.parse(str);
+                    if(option[this.filename])
+                    {
+                        this.offsetX=this.offsetX;
+                        this.offsetY=this.offsety;
+                        this.offsetP=this.offsetP;
+                    }
+                    */
+                }
+				
+				this.getOutputsDetails();
+
+                this.draw();
+
+               
+            }
+
+            static drawAll()
+            {
+                if(mode=="canvas")
+                {
+                    ctx.fillStyle = "black";
+                    ctx.fillRect(0,0,canvas.width, canvas.height);
+                    ctx.fillStyle = "white";
+                }
+                for(let i in this.list)
+                {
+                    this.list[i].draw();
+                }
+            }
+
+            static updateFiles()
+            {
+                let out=[];
+                let options={};
+                for(let i in this.list)
+                {
+                    if(out.indexOf(this.list[i].filename)==-1)
+                        out.push(this.list[i].filename);
+
+                    let fileName=this.list[i].filename;
+                    options[fileName]={};
+                    options[fileName].offsetX=this.list[i].offsetX;
+                    options[fileName].offsetY=this.list[i].offsetY;
+                    options[fileName].offsetP=this.list[i].offsetP;
+                }
+                
+                localStorage.setItem("cxbList",JSON.stringify(out));
+                localStorage.setItem("option",JSON.stringify(options));
+            }
+
+            static load()
+            {
+                let str=localStorage.getItem("option");
+                let options=JSON.parse(str);
+
+                str=localStorage.getItem("cxbList");
+                if(str!=null)
+                {
+                    let fileList=JSON.parse(str);
+                    console.log(fileList);
+
+                    for(let i in fileList)
+                    {
+                        let fileName=fileList[i];
+                        let offsetX=options[fileName].offsetX;
+                        let offsetY=options[fileName].offsetY;
+                        let offsetP=options[fileName].offsetP;
+                        let c = new CXB({name:fileName},offsetX,offsetY,offsetP);
+                        c.loadLocalStorage();
+                    }
+
+                }
+
+            }
+
+            parseHeader(buffer)
+            {
+                var buffer1 = new Uint8Array(buffer);
+
+                console.log("header",buffer1);
+
+                let numArray1 =[63,81,46,147,93,243,194,55,107,210,127,160,189,25,83,227];
+
+                let num1 = 0;
+                for (let index = 114; index < 246; ++index)
+                {
+                    let num2 = (index % 16);
+                    num1 += ( buffer1[index] ^  numArray1[num2]);
+                    num1 &=0xFF;
+
+                    //console.log("index ",index,num1);
+                }
+                for (let index = 185; index < 290; ++index)
+                {
+                    num1 += ( buffer1[index] ^ 165);
+                    num1 &=0xFF;
+                }
+                   
+                this.byte_42 = ( num1 ^ 90);
+                
+                for (let index = 311; index < 427; ++index)
+                {
+                    let num2 = (index % 16);
+                    num1 += ( buffer1[index] ^ numArray1[num2]);
+                    num1 &=0xFF;
+                }
+                for (let index = 430; index < 511; ++index)
+                {
+                    num1 +=  ( buffer1[index] ^ 90);
+                    num1 &=0xFF;
+                }
+                this.byte_43 = ( num1 ^ 165);
+
+                return 512;
+            }
+
+            linkClean()
+            {
+                this.getOutputsDetails();
+            }
+
+            exportData()
+            {
+                //the idea is to generate a header for byte 43 et 42 to be 0 to data is easy to export
+            
+                let out=new Uint8Array(512);
+                out.fill(0);
+
+                let xMax=this.xMax+10;
+                let yMax=this.yMax+10;
+
+                out[4]=(xMax>>8)&0xFF;
+                out[5]=xMax&0xFF;
+                out[6]=(yMax>>8)&0xFF;
+                out[7]=yMax&0xFF;   
+
+                out[289]=148;
+                out[510]=112;
+                //this.parseHeader(out);
+                //console.log(this.byte_42,this.byte_43);
+
+                this.linkClean();
+
+                let linkCount=0;
+                let dataOutput=new Uint8Array(this.outputs.length*16);
+                //export Output
+                for(let i=0;i<this.outputs.length;i++)
+                {
+                    let o = this.outputs[i];
+                    console.log("output ",i," is ",o.o," at ",o.x,o.y);
+                    dataOutput[i*16+0]=119; //value for output
+                    dataOutput[i*16+2]=(o.x>>8)&0xFF;
+                    dataOutput[i*16+3]=o.x&0xFF;
+                    dataOutput[i*16+4]=(o.y>>8)&0xFF;
+                    dataOutput[i*16+5]=o.y&0xFF;
+                    dataOutput[i*16+6]=o.o;
+                    if(o.link)
+                        linkCount++;
+
+                }
+                //export Point
+
+                let padding=this.outputs.length+this.points.length;
+
+                padding=16-(padding%16);
+                console.log("Adding a padding of ",padding);
+
+                let dataPoint=new Uint8Array(this.points.length*16 + padding*16);
+                for(let i=0;i<this.points.length;i++)
+                {
+                    let p = this.points[i];
+                    dataPoint[i*16+0]=85; //value for point
+                    dataPoint[i*16+2]=(p.x>>8)&0xFF;
+                    dataPoint[i*16+3]=p.x&0xFF;
+                    dataPoint[i*16+4]=(p.y>>8)&0xFF;
+                    dataPoint[i*16+5]=p.y&0xFF;
+                    if(p.link)
+                        linkCount++;
+                }
+
+                //export Link
+                padding=16-(linkCount%16);
+                console.log("Adding a padding of ",padding);
+
+                let dataLink=new Uint8Array(linkCount*16 + padding*16);
+                let i=0;
+                for(let k in this.outputs)
+                {
+                    let p = this.outputs[k];
+                    if(!p.link)
+                        continue;
+                    dataLink[i*16+0]=170; //value for link
+                    dataLink[i*16+2]=(p.x>>8)&0xFF;
+                    dataLink[i*16+3]=p.x&0xFF;
+                    dataLink[i*16+4]=(p.y>>8)&0xFF;
+                    dataLink[i*16+5]=p.y&0xFF;
+
+                    dataLink[i*16+6]=(p.link.x>>8)&0xFF;
+                    dataLink[i*16+7]=p.link.x&0xFF;
+                    dataLink[i*16+8]=(p.link.y>>8)&0xFF;
+                    dataLink[i*16+9]=p.link.y&0xFF;
+                    i++;
+                }
+                for(let k in this.points)
+                {
+                    let p = this.points[k];
+                    if(!p.link)
+                        continue;
+                    dataLink[i*16+0]=170; //value for link
+                    dataLink[i*16+2]=(p.x>>8)&0xFF;
+                    dataLink[i*16+3]=p.x&0xFF;
+                    dataLink[i*16+4]=(p.y>>8)&0xFF;
+                    dataLink[i*16+5]=p.y&0xFF;
+
+                    dataLink[i*16+6]=(p.link.x>>8)&0xFF;
+                    dataLink[i*16+7]=p.link.x&0xFF;
+                    dataLink[i*16+8]=(p.link.y>>8)&0xFF;
+                    dataLink[i*16+9]=p.link.y&0xFF;
+                    i++;
+                }
+
+                console.log(dataOutput);
+                console.log(dataPoint);
+                console.log(dataLink);
+
+
+
+                return [out,dataOutput,dataPoint,dataLink];
+            }
+
+            parseData(buffer,offset)
+            {
+                var buffer2 = new Uint8Array(buffer);
+
+                let i,c;
+                let numArray2=new Uint8Array(1024);
+
+                for (let index = 0; index < 256; ++index)
+                    numArray2[index] = ( buffer2[(index + offset) ^  this.byte_43] -  this.byte_42);
+
+                for(let c=0;c<16;c++)
+                {
+                    //for(i=0;i<16;i++)
+                    //	printf("%02x ",numArray2[c*16+i]);
+
+                    let x1=numArray2[c*16+2]*256 + numArray2[c*16+3];
+                    let y1=numArray2[c*16+4]*256 + numArray2[c*16+5];
+
+                    let x2=numArray2[c*16+6]*256 + numArray2[c*16+7];
+                    let y2=numArray2[c*16+8]*256 + numArray2[c*16+9];
+
+                    let out=numArray2[c*16+6];
+
+                    if(	numArray2[c*16] == 85)
+                    {
+                        //console.log("Point");
+                        this.addPoint(x1,y1);
+                    }
+                    else if(	numArray2[c*16] == 119)
+                    {
+                        //console.log("output");
+                        this.addOutput(x1,y1,out);
+                    }
+                    else if(	numArray2[c*16] == 170)
+                    {
+                        //console.log("Link");
+                        this.addLink(x1,y1,x2,y2);
+                    }
+                    else
+                    {
+                        console.log("Unmanaged data",numArray2[c*16]);
+                    }
+                }
+
+                return 256;
+            }
+
+            getPoint(x,y)
+            {
+                return this.points.find((e) => e.x==x && e.y==y);
+            }
+
+            getOutput(x,y)
+            {
+                return this.outputs.find((e) => e.x==x && e.y==y);
+            }
+
+            getOutputFromPoint(p)
+            {
+                let i=p;
+                while(i.prev)
+                {
+                    i=i.prev;
+                }
+                if(i.o)
+                    return i;
+                else
+                    return null;
+            }
+
+            remPoint(x,y)
+            {
+                let idx=this.points.findIndex((e) => e.x==x && e.y==y);
+                if(idx!=-1)
+                {
+                    console.log("Point is remove at index ",idx,x,y);
+                    this.points=this.points.splice(idx, 1);
+                }
+            }
+
+            addPoint(x,y)
+            {
+                if(this.getPoint(x,y))
+                {
+                    //console.log("Point allready exsit ",x,y,this.getPoint(x,y));
+                    //return ;
+                }
+
+                if(!this.xMin || x<this.xMin)
+                    this.xMin=x;
+                if(!this.xMax || x>this.xMax)
+                    this.xMax=x;
+
+                if(!this.yMin || y<this.yMin)
+                    this.yMin=y;
+                if(!this.yMax || y>this.yMax)
+                    this.yMax=y;
+
+                let p=new point(x,y);
+                this.points.push(p);
+                return p;
+            }
+
+            addOutput(x,y,o)
+            {
+                this.remPoint(x,y);
+                let p=new point(x,y,o);
+                this.outputs.push(p);
+                return p;
+            }
+
+            addLink(x,y,X,Y)
+            {
+                this.link.push({x:x,y:y,X:X,Y:Y});
+
+                let pFrom = this.getOutput(x,y);
+                if(!pFrom)                     
+                    pFrom = this.getPoint(x,y);
+
+                if(!pFrom)
+                {
+                    //console.log("addLink missing from point");
+                    pFrom=this.addPoint(x,y);
+                }
+                
+
+                let pTo = this.getOutput(X,Y);
+                if(!pTo)
+                    pTo = this.getPoint(X,Y);
+                if(!pTo)
+                {
+                    //console.log("addLink missing to point");
+                    pTo=this.addPoint(X,Y);
+                }
+                
+                pFrom.setLink(pTo);
+                pTo.setPrev(pFrom);
+
+                pFrom.X=pTo.x;
+                pFrom.Y=pTo.y;
+
+            }
+
+            getOutputsCount()
+            {
+                return this.outputs.length;
+            }
+
+            getPointsCount()
+            {
+                return this.points.length;
+            }
+
+            getOutputsDetails()
+            {
+                let d=[];
+                for(let i in this.outputs)
+                {
+                
+                    let outOrder=[];
+                    let o=this.outputs[i];
+                    let p=o;//.link;
+
+                    //if(!o.link)
+                    //    console.log("Output",o.o,"needs correction",o);
+
+                    let prev=o;
+                    let count=0;
+                    let needCorrection=false;
+                    outOrder.push(o);
+                    while(p && count<1024)
+                    {
+                        outOrder.push(p);
+						
+						p.hasOutput=true;
+						
+                        let tmp=p;
+                        count++;
+                        if(p.link && p.link!=prev)
+                            p=p.link;
+                        else if(p.link2 && p.link2!=prev)
+                        {
+                            p=p.link2;
+                            needCorrection=true;
+                        }
+                        else if(p.prev2 && p.prev2!=prev)
+                        {
+                            p=p.prev2;
+                            needCorrection=true;
+                        }
+                        else if(p.prev && p.prev!=prev)
+                        {
+                            p=p.prev;
+                            needCorrection=true;
+                        }
+                        else
+                            p=null;
+
+                        prev=tmp;
+                    }
+
+                    if(needCorrection)
+                    {
+                        console.log("Output",o.o,"need correction",o);
+                        
+                        for(let k in outOrder)
+                        {
+                            
+                            let c=outOrder[k];
+                            let n=outOrder[parseInt(k)+1];
+                            //console.log(k,c,n);
+                            c.clearLink();
+                            c.setLink(n);
+                            if(k>0 & n)
+                            {
+                                n.clearLink();
+                                n.setPrev(c);
+                            }
+                        }
+
+                        console.log("Output",o.o,"is corrected",o);
+
+                    }
+
+                    d.push({id:o.o,count:count,idx:parseInt(i)});
+                }
+                
+                if(!this.jqPanel)
+                    return d;
+
+                let jqModel=this.jqPanel.find("#modelPaneltr").clone();
+                
+                let jqBody=this.jqPanel.find("tbody");
+
+                jqBody.html("");
+                jqBody.append(jqModel);
+
+
+                console.log(d);
+
+                for(let i in d)
+                {
+                    let jqTr = jqModel.clone();
+
+                    jqTr.find("#outNum").html("Port-"+d[i].id)  //val(d[i].id);
+                    jqTr.find("#outNum").on("click",function(){ goTo(this.outputs[d[i].idx].x+this.offsetX,this.outputs[d[i].idx].y+this.offsetY); }.bind(this));
+
+                    let portOffset="";
+                    if(this.offsetP)
+                    {
+                        portOffset=" - Offset "+(Math.floor((d[i].id+parseInt(this.offsetP))/8)+1)+"."+((d[i].id-1+parseInt(this.offsetP))%8+1);
+                    }
+
+                    jqTr.find("#outPortID").html(Math.floor(d[i].id/8)+1+"."+((d[i].id-1)%8+1) +portOffset+" - ("+this.outputs[d[i].idx].x+","+this.outputs[d[i].idx].y+")" );
+                    jqTr.find("#outCount").html(d[i].count);
+                    jqTr.show();
+                    jqBody.append(jqTr);
+                }
+
+                return d;
+            }
+
+            static exportAll()
+            {
+                console.log("Export ALL");
+
+                let cxbAll = new CXB();
+                cxbAll.filename="merge";
+
+                for(let cIdx in CXB.list)
+                {
+                    let cxb = CXB.list[cIdx];
+                    console.log(cxb.file,cxb.offsetX,cxb.offsetY,cxb.offsetP);
+
+                    for(let i in cxb.points)
+                    {
+                        let p = cxb.points[i];
+                        cxbAll.addPoint(p.x + cxb.offsetX ,p.y + cxb.offsetY);
+                        if(p.link)
+                            cxbAll.addLink(p.x + cxb.offsetX ,p.y + cxb.offsetY,    p.link.x + cxb.offsetX ,p.link.y + cxb.offsetY);
+                    }
+
+
+                    for(let i in cxb.outputs)
+                    {
+                        let p = cxb.outputs[i];
+                        cxbAll.addOutput(p.x + cxb.offsetX ,p.y + cxb.offsetY, p.o + cxb.offsetP);
+                        if(p.link)
+                            cxbAll.addLink(p.x + cxb.offsetX ,p.y + cxb.offsetY,    p.link.x + cxb.offsetX ,p.link.y + cxb.offsetY);
+                    }
+
+
+                }
+
+                console.log("cxbALl",cxbAll);
+
+                cxbAll.export();
+            }
+
+        }
+
+        
+
+        $("#exportAll").on("click",CXB.exportAll);
+        
+        /*
+        let testCXB=new CXB();
+
+        testCXB.addOutput(1,1,10);
+        //testCXB.addPoint(10,10);
+        testCXB.addLink(1,1,10,10);
+
+        testCXB.addLink(10,10,10,300);
+
+        console.log(testCXB);
+        testCXB.exportData();
+        */
+
+        let mode="svg";
+        if(localStorage.getItem("btSVG")=="false")
+            mode="canvas";
+        
+        const queryString = window.location.search;
+        console.log(queryString);
+        if(queryString)
+        {
+            const urlParams = new URLSearchParams(queryString);
+            mode = urlParams.get('mode');
+        }
+        
+        console.log("Mode is",mode);
+
+        $("#file").on("change",function(e){
+            console.log(e);
+
+
+            var file = e.target.files[0];
+            /*
+            var fr = new FileReader();
+            fr.onload = readBlob;
+            //fr.readAsDataURL(file);
+            //fr.readAsBinaryString(file);
+            fr.readAsArrayBuffer(file);
+            */
+            //console.log(fr.length);
+
+            let c=new CXB(file,0,0);
+            c.loadFile();
+
+        });
+/*
+        function readBlob(pe)
+        {
+            console.log(pe);
+
+            console.log(pe.target.result);
+            parseCBX(pe.target.result);
+
+        }
+
+        let byte_42,byte_43;
+
+        function parseCBXHeader(buffer)
+        {
+
+            var buffer1 = new Uint8Array(buffer);
+
+            let numArray1 =[
+                63,
+                81,
+                46,
+                147,
+                93,
+                243,
+                194,
+                55,
+                107,
+                210,
+                127,
+                160,
+                189,
+                25,
+                83,
+                227
+            ];
+
+            let num1 = 0;
+            for (let index = 114; index < 246; ++index)
+            {
+                let num2 = (index % 16);
+                num1 += ( buffer1[index] ^  numArray1[num2]);
+                num1 &=0xFF;
+            }
+            for (let index = 185; index < 290; ++index)
+            {
+                num1 += ( buffer1[index] ^ 165);
+                num1 &=0xFF;
+            }
+                
+            byte_42 = ( num1 ^ 90);
+            for (let index = 311; index < 427; ++index)
+            {
+                let num2 = (index % 16);
+                num1 += ( buffer1[index] ^ numArray1[num2]);
+                num1 &=0xFF;
+            }
+            for (let index = 430; index < 511; ++index)
+            {
+                num1 +=  ( buffer1[index] ^ 90);
+                num1 &=0xFF;
+            }
+            byte_43 = ( num1 ^ 165);
+
+                
+            console.log("B42 %X B43 %X \n",byte_42,byte_43);
+
+            return 512;
+        }
+
+
+        let listPoints=[];
+
+        function addPoint(x,y)
+        {
+            //may need to check if allready exsit
+            listPoints.push({x:x,y:y});
+        }
+
+        function addOutput(x,y,o)
+        {
+            listPoints.push({x:x,y:y,o:o});
+        }
+
+        function addLink(x,y,X,Y)
+        {
+            let p = listPoints.find((e) => e.x==x && e.y==y);
+            p.X=X;
+            p.Y=Y;
+
+        }
+
+        function parse(buffer,offset)
+        {
+            var buffer2 = new Uint8Array(buffer);
+
+            let i,c;
+            let numArray2=new Uint8Array(1024);
+
+            for (let index = 0; index < 256; ++index)
+        	    numArray2[index] = ( buffer2[(index + offset) ^  byte_43] -  byte_42);
+
+            for(let c=0;c<16;c++)
+            {
+                //for(i=0;i<16;i++)
+                //	printf("%02x ",numArray2[c*16+i]);
+
+                let x1=numArray2[c*16+2]*256 + numArray2[c*16+3];
+                let y1=numArray2[c*16+4]*256 + numArray2[c*16+5];
+
+                let x2=numArray2[c*16+6]*256 + numArray2[c*16+7];
+                let y2=numArray2[c*16+8]*256 + numArray2[c*16+9];
+
+                let out=numArray2[c*16+6];
+
+                if(	numArray2[c*16] == 85)
+                {
+                    //console.log("Point %5d,%5d\n",x1,y1);
+                    addPoint(x1,y1);
+                    //printf("    Point  %4d %4d\n",numArray2[c*16+2]*256 + numArray2[c*16+3],numArray2[c*16+4]*256 + numArray2[c*16+5]);
+                }
+                else if(	numArray2[c*16] == 119)
+                {
+                    //console.log("OUTPUT %5d,%5d : %d\n",x1,y1,out);
+                    addOutput(x1,y1,out);
+                    //printf("    OUTPUT %4d %4d OUT ID %d\n",numArray2[c*16+2]*256 + numArray2[c*16+3],numArray2[c*16+4]*256 + numArray2[c*16+5],numArray2[c*16+6]);
+
+                    //mod port 
+                    //if(out>=128)
+                    //	numArray2[c*16+6]-=8;
+                }
+                else if(	numArray2[c*16] == 170)
+                {
+                    //console.log("Link %5d,%5d => %5d,%5d\n",x1,y1,x2,y2);
+                    addLink(x1,y1,x2,y2);
+                    //printf("    LINK   %4d %4d => %4d %4d\n",numArray2[c*16+2]*256 + numArray2[c*16+3],numArray2[c*16+4]*256 + numArray2[c*16+5],numArray2[c*16+6]*256 + numArray2[c*16+7],numArray2[c*16+8]*256 + numArray2[c*16+9] );
+                }
+            }
+
+            return 256;
+            
+        }
+
+        function parseCBX(buffer)
+        {
+            let size=buffer.byteLength;
+            let offset=parseCBXHeader(buffer);
+
+            while(offset<size)
+            {
+                let rv=parse(buffer,offset);
+                offset+=rv;
+            }
+
+            updatePoint(listPoints);
+
+        }
+*/
+
+
+        let globalPoint;
+        let offX=0;
+        let offY=0;
+        let grid=15;
+
+
+        let ctx;
+        if(mode=="canvas")
+        {
+            $("#svg").hide();
+            const canvas = document.getElementById("canvas");
+          
+            ctx = canvas.getContext("2d");
+            ctx.fillStyle = "black";
+            ctx.fillRect(0,0,canvas.width, canvas.height);
+            ctx.fillStyle = "white";
+
+
+            //$("#canvas").on("mousewheel",event);
+            //$("#svg").on("click",event);
+            //$("#canvas").on("pointerdown",event);
+            //$("#canvas").on("pointerup",event);
+
+
+            $("#canvas").show();
+            grid=3;
+        }
+        else
+        {
+            $("#canvas").hide();
+        }
+
+
+        
+
+
+        function goTo(x,y)
+        {
+            let centerX;
+            let centerY;
+            if(mode!="svg")
+            {
+                const canvas = document.getElementById("canvas");
+                centerX=canvas.width/3;
+                centerY=canvas.height/3;
+            }
+            else
+            {
+                let jqSVG=$("#svg")[0];
+                console.log(jqSVG);
+                centerX=jqSVG.clientWidth/2;
+                centerY=jqSVG.clientHeight/2;
+            
+            }
+
+            console.log(offX,offY);
+
+            offX=centerX-x*grid;
+            offY=centerY-y*grid;
+
+            $("#inputGoToX").val(x);
+            $("#inputGoToY").val(y);
+            CXB.drawAll();
+        }
+
+        function updatePoint(points,offsetX,offsetY)
+        {
+            //console.log("updatePoint Start",Date());
+
+            $("#grid").val(grid);
+
+            if(!offsetX)
+                offsetX=0;
+            if(!offsetY)
+                offsetY=0;
+
+            //console.log("DrawWith Offset ",offsetX,offsetY);
+           
+/*
+            if(mode=="canvas")
+            {
+                ctx.fillStyle = "black";
+                ctx.fillRect(0,0,canvas.width, canvas.height);
+                ctx.fillStyle = "white";
+            }
+*/
+            //let gY=10;
+            for(let i in points)
+            {
+                let pRef = points[i];
+                let p={};
+                p.x=pRef.x+offsetX;
+                p.y=pRef.y+offsetY;
+                p.o=pRef.o;
+				//p.link=pRef.link;
+
+				let allLed=false;
+                
+                if(p.o==undefined)
+                {                
+                    //console.log("Point ",p);
+                    if(mode=="svg")
+                    {
+                    let e=$("#pointX"+p.x+"Y"+p.y);
+                    if(e.length==0)
+                    {
+                        e=document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                        e.setAttribute("stroke", "green");
+                        e.setAttribute("stroke-width", grid/10);
+                        e.setAttribute("fill", "black");
+                        e.setAttribute("fill-opacity", "0.1");
+                        //e.setAttribute("r", (grid/2)-grid/10);
+                        e.setAttribute("id","pointX"+p.x+"Y"+p.y);
+                        $("#svg").append(e);
+                    }
+                    else
+                        e=e[0];
+                    
+                    e.setAttribute("cx",offX + (grid/2)+p.x*grid);
+                    e.setAttribute("cy",offY +  (grid/2)+p.y*grid);
+                    e.setAttribute("r", (grid/2)-grid/10);
+                    //e.addEventListener('click',event);
+                    //e.addEventListener('contextmenu',event);
+                    }
+                    else if(allLed || pRef.hasOutput==true)
+                    {
+						
+                        //let cx=offX + (grid/2)+p.x*grid;
+                        //let cy=offY + (grid/2)+p.y*grid;
+                        //ctx.fillRect(offX + p.x*grid+1, offY + p.y*grid+1, grid-1, grid-1);
+						ctx.fillRect(offX + p.x*grid, offY + p.y*grid, grid, grid);
+                    }
+                    //$("#svg").append(e);
+
+
+                }
+                else
+                {
+                    if(mode=="svg")
+                    {
+                        let e=$("#portX"+p.x+"Y"+p.y);
+                        if(e.length==0)
+                        {
+                            e=document.createElementNS("http://www.w3.org/2000/svg", "text");
+                            
+                            e.setAttribute("stroke", "green");
+                            //e.setAttribute("stroke-width", "1");
+                            e.setAttribute("fill", "green");
+                            e.setAttribute("dominant-baseline", "middle");
+                            e.setAttribute("text-anchor", "middle");
+                            //e.setAttribute("font-size",grid);
+                            e.textContent=p.o;
+                            e.setAttribute("id","portX"+p.x+"Y"+p.y);
+                            
+                            $("#svg").append(e);
+                        }
+                        else
+                            e=e[0];
+                    
+                        e.setAttribute("font-size",Math.max(10,grid));
+                        e.setAttribute("x",offX +  (grid/2)+p.x*grid);
+                        e.setAttribute("y",offY +  (grid/2)+p.y*grid);
+                        
+                        //e.addEventListener('click',event);
+                        //e.addEventListener('contextmenu',event);
+                    }
+                    
+                    
+                }
+            }
+
+            if(mode=="svg")
+            {
+                for(let i in points)
+                {
+                    let pRef = points[i];
+                    if(!pRef.o)
+                        continue;
+
+                    while(pRef)
+                    {
+                        if(!pRef.link)
+                        {
+                            //if(pRef.o)
+                            //    console.log("Output has no link",pRef.o);
+                            break;
+                        }
+                        let p={};
+                        p.x=pRef.x+offsetX;
+                        p.y=pRef.y+offsetY;
+                        p.X=pRef.link.x+offsetX;
+                        p.Y=pRef.link.y+offsetY;
+                        
+                        if(p.X!=undefined)
+                        {
+                            let e=$("#linkX"+p.x+"Y"+p.y);
+                            if(e.length==0)
+                            {
+                                e=document.createElementNS("http://www.w3.org/2000/svg", "line");
+                                
+                                e.setAttribute("stroke", "yellow");
+                                e.setAttribute("stroke-width", grid/20);
+                                e.setAttribute("id","linkX"+p.x+"Y"+p.y);
+                                
+                                $("#svg").append(e);
+                            }
+                            else
+                                e=e[0];
+                            
+                            e.setAttribute("x1",offX +  (grid/2)+p.x*grid);
+                            e.setAttribute("y1",offY +  (grid/2)+p.y*grid);
+                            e.setAttribute("x2",offX +  (grid/2)+p.X*grid);
+                            e.setAttribute("y2",offY +  (grid/2)+p.Y*grid);
+                        }
+
+                        pRef=pRef.link;
+                    }
+
+                }
+
+                //find link in all point 
+                if(0)
+                for(let i in points)
+                {
+                    let pRef = points[i];
+                    let p={};
+                    p.x=pRef.x+offsetX;
+                    p.y=pRef.y+offsetY;
+                    if(!pRef.link)
+                        continue;
+
+                    p.X=pRef.link.x+offsetX;
+                    p.Y=pRef.link.y+offsetY;
+                    //p.o=pRef.o;
+
+                    if(p.X!=undefined)
+                    {
+                        let e=$("#linkX"+p.x+"Y"+p.y);
+                        if(e.length==0)
+                        {
+                            e=document.createElementNS("http://www.w3.org/2000/svg", "line");
+                            
+                            e.setAttribute("stroke", "yellow");
+                            e.setAttribute("stroke-width", grid/20);
+                            e.setAttribute("id","linkX"+p.x+"Y"+p.y);
+                            
+                            $("#svg").append(e);
+                        }
+                        else
+                            e=e[0];
+                        
+                        e.setAttribute("x1",offX +  (grid/2)+p.x*grid);
+                        e.setAttribute("y1",offY +  (grid/2)+p.y*grid);
+                        e.setAttribute("x2",offX +  (grid/2)+p.X*grid);
+                        e.setAttribute("y2",offY +  (grid/2)+p.Y*grid);
+                    }
+                }
+            }
+            //console.log("updatePoint Fin",Date());
+        }
+        const rgbToHex = (r, g, b) => {
+        return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+        }
+        function onMessage(evt,ws)
+        {
+            if(typeof evt.data == "string")
+            {
+                let data = JSON.parse(evt.data);
+                //console.log(data);
+
+                if(data.points)
+                {
+                    updatePoint(data.points);
+		    globalPoint=data.points;
+                }
+
+                if(data.outs)
+                {
+                    outs=data.outs;
+                }
+            }
+            else
+            {
+                let view = new Uint8Array(evt.data)
+                
+
+                for(let o in outs)
+                {
+                    let out=outs[o];
+                    for(let i in out)
+                    {
+                        
+                        let e=$("#pointX"+out[i].x+"Y"+out[i].y);
+                        let off=3*(((parseInt(o)-1)%8)*1024+parseInt(i));
+                        e=e[0];
+                        //console.log(o-1,i,out[i].x,out[i].y,off,rgbToHex(view[off+0],view[off+1],view[off+2]));
+                        e.setAttribute("fill", rgbToHex(view[off+0],view[off+1],view[off+2]));
+                        e.setAttribute("fill-opacity", "1");
+                    }
+                }
+            }
+        	
+        }
+        /*
+        function onClose(evt,ws)
+        {
+        	console.log("close",ws);
+    
+        	
+        	if(ws.reconnect>0)
+        		setTimeout(function(){connectWS(ws.url,ws.reconnect-1)},5000);
+        }
+        
+        let reconnectInterval=10;
+
+        let ws;
+
+        function connectWS(wsUri,reconnect)
+        {
+        	console.log(wsUri);
+        	
+        	if ("WebSocket" in window)
+        	{	
+        	
+        		let websocket = new WebSocket(wsUri); //,"leaf"
+        		//appendTo(log,websocket);
+        		try {
+        			websocket.binaryType = "arraybuffer";//"blob";//
+        			//websocket.onopen = function(evt) { ws=this;};
+        			websocket.onclose = function(evt) {  websocket.reconnect=reconnect; onClose(evt,websocket) };
+        			websocket.onmessage = function(evt) {  websocket.reconnect=10; onMessage(evt,websocket) };
+        		} catch(exception) {
+        			alert('Error' + exception);  
+        		}
+
+        	//websocket.onerror = function(evt) { onError(evt) };
+        	}
+        	else
+        	{
+        		// The browser doesn't support WebSocket
+        		alert("WebSocket NOT supported by your Browser!");
+        	}
+        }
+
+        */
+
+        let clickMove=false;
+
+        let downPos;
+        let upPos;
+
+        function event(e)
+        {
+            e.preventDefault();
+            //console.log(e);
+
+            
+
+
+            if(e.type=="mousewheel" && Math.abs( e.originalEvent.wheelDelta)<120)
+            {
+                //wheel left and righ click
+                console.log(e.type,e.detail,e.originalEvent.wheelDelta,e.originalEvent);
+                return;
+            }
+
+            
+            //console.log(e.clientX,e.clientY);
+
+            
+            
+            let selected = document.elementFromPoint(e.clientX,e.clientY);
+            //console.log(selected.id);
+
+            let svgX=Math.floor(e.offsetX);
+            let svgY=Math.floor(e.offsetY);
+
+           
+            if(e.type=="mousemove")
+            {
+                $("#pointerX").html("X: "+Math.floor((-offX+svgX)/grid));
+                $("#pointerY").html("Y: "+Math.floor((-offY+svgY)/grid));
+
+
+                return;
+            }
+            
+
+            clickMove=$("#btMove").hasClass("btn-success");
+
+            
+            console.log(svgX,svgY,Math.floor(svgX/grid)*grid,Math.floor(svgY/grid)*grid);
+            //if(e.target.id=="svg")
+            {
+            	let update=false;
+                if(e.type=="mousewheel")
+                {
+                    svgX=Math.floor(svgX/grid)*grid;
+                    svgY=Math.floor(svgY/grid)*grid;
+                    //svgX-=grid/2;
+                    //svgY-=grid/2;
+
+
+                	let oldGrid=grid;
+                    grid+=parseInt(e.originalEvent.wheelDelta/120);
+                    if(grid<2)
+                        grid=2;
+                    if(grid!=oldGrid)
+                	    update=true;
+                    
+                   console.log("grid",grid,oldGrid)
+                    
+                    let diffX=offX-svgX;
+                   	let diffY=offY-svgY;
+                   	
+                   	//console.log("OFF",offX,offY)
+                   	//console.log("diff",diffX,diffY)
+                   
+                   	if(grid<oldGrid)
+               		{
+                        //Dézoom OK
+                   		offX-=Math.floor(diffX/oldGrid);
+                       	offY-=Math.floor(diffY/oldGrid);
+               		}
+                   	else
+                  	{
+                   		offX+=Math.floor(diffX/oldGrid);
+                       	offY+=Math.floor(diffY/oldGrid);
+                  	}
+                   	//console.log("--> OFF",offX,offY,diffX/grid,diffY/grid);
+
+                    $("#grid").val(grid);
+                }
+                else if(e.type=="pointerdown" && (e.which==2 || clickMove==true))
+               	{
+                	downPos=[svgX,svgY];
+               	}
+                else if(e.type=="pointerup" && (e.which==2 || clickMove==true))
+               	{
+                	offX+=svgX-downPos[0];
+                	offY+=svgY-downPos[1];
+                	update=true;
+               	}
+                else
+               		console.log("Event",e.type,e.which);          	
+	
+                if(update)
+                    CXB.drawAll();//updatePoint(testData.points); //globalPoint);// TODO
+
+                return ;
+            }
+            
+        }
+
+        
+        $("#svg").on("mousewheel",event);
+        //$("#svg").on("click",event);
+        
+		$("#svg").on("pointerdown",event);
+		$("#svg").on("pointerup",event);
+
+        $("#svg").on("mousemove",event);
+        
+        $("#grid").val(grid);
+
+        $("#grid").on("change",function(e){
+            grid=parseInt($(e.target).val());
+            //updatePoint(testData.points);
+            CXB.drawAll();
+        });
+
+
+        CXB.load();
+
+    </script>
+  </body>
