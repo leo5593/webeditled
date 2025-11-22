@@ -380,7 +380,7 @@
 
         let jqButtons = $(".btn-group").find("button")
 
-        console.log(jqButtons);
+        //console.log(jqButtons);
         jqButtons.each(function(index){
 
             if(this.id=="")
@@ -409,8 +409,8 @@
             
             constructor(x,y,o)
             {
-                this.x=x;
-                this.y=y;
+                this.x=Math.floor(x);
+                this.y=Math.floor(y);
                 if(o)
                     this.o=o;
             }
@@ -653,6 +653,94 @@
             {
                 this.parseBuffer(pe.target.result);
             }
+			
+			getCenter()
+			{
+				//console.log("Center",+Math.floor(),this.yMax-this.yMin);
+				let center = new point((this.xMax+this.xMin)/2,(this.yMax+this.yMin)/2);
+				console.log("Center",center);
+				return center;
+			}
+			
+			getTopLeft()
+			{
+				let tl = new point(this.xMin,this.yMin);
+				console.log("TopLeft",tl);
+				return tl;
+			}
+			
+			getBottomRight()
+			{
+				let br = new point(this.xMax,this.yMax);
+				console.log("bottomRight",br);
+				return br;
+			}
+			
+			rotateTrig()
+			{
+				//let ref=this.getCenter();
+				//let ref=this.getTopLeft();
+				let ref=this.getBottomRight();
+				
+				for(let i in this.points)
+                {
+                    let p = this.points[i];
+					let x = p.x;
+					let y = p.y;
+					
+					p.x = ref.x+y-ref.y;
+					p.y = ref.y-x+ref.x;	
+					
+                }
+				
+				this.draw();
+				//CXB.drawAll();
+			}
+			
+			rotateClock()
+			{
+				//let ref=this.getCenter();
+				//let ref=this.getTopLeft();
+				let ref=this.getBottomRight();
+				
+				for(let i in this.points)
+                {
+                    let p = this.points[i];
+					let x = p.x;
+					let y = p.y;
+					
+					p.x = ref.x-y+ref.y;
+					p.y = ref.y+x-ref.x;
+				
+                }
+				
+				this.draw();
+				//CXB.drawAll();
+			}
+			
+			scale(size)
+			{
+				//this.draw();
+				this.rotateTrig();
+				this.rotateTrig();
+				return;
+				
+				let ref=this.getCenter();
+				//let ref=this.getTopLeft();
+				
+				for(let i in this.points)
+                {
+                    let p = this.points[i];
+                    
+					p.x = size*p.x + ref.x*(1-size);
+					p.y = size*p.y + ref.y*(1-size);
+                }
+				
+				//this.draw();
+				CXB.drawAll();
+				
+				
+			}
 
             parseBuffer(buffer)
             {
@@ -842,7 +930,7 @@
                 if(str!=null)
                 {
                     let fileList=JSON.parse(str);
-                    console.log(fileList);
+                    console.log("local storage file list",fileList);
 
                     for(let i in fileList)
                     {
@@ -862,7 +950,7 @@
             {
                 var buffer1 = new Uint8Array(buffer);
 
-                console.log("header",buffer1);
+                //console.log("header",buffer1);
 
                 let numArray1 =[63,81,46,147,93,243,194,55,107,210,127,160,189,25,83,227];
 
@@ -1336,7 +1424,7 @@
             mode="canvas";
         
         const queryString = window.location.search;
-        console.log(queryString);
+        //console.log(queryString);
         if(queryString)
         {
             const urlParams = new URLSearchParams(queryString);
@@ -1346,7 +1434,7 @@
         console.log("Mode is",mode);
 
         $("#file").on("change",function(e){
-            console.log(e);
+            console.log("file on change",e);
 
 
             var file = e.target.files[0];
