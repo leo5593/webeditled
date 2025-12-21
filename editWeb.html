@@ -492,7 +492,11 @@
                     return;
 
                 this.file=file;
-                this.filename=file.name;
+
+                if(file.size)
+                    this.filename=CXB.list.length+"-"+file.name;
+                else
+                    this.filename=file.name;
 
                 this.offsetX=0;
                 this.offsetY=0;
@@ -516,7 +520,7 @@
 
                 this.jqPanel.attr("id","panel"+this.filename);
 
-                let collapseName="CollapseID"+this.filename.replace(/\./g,"");
+                let collapseName="CollapseID"+this.filename.replace(/\./g,"").replace(/ /g,"");
 
                 this.jqPanel.find("a[id=collLink]").attr("href","#"+collapseName);
                 this.jqPanel.find("a[id=collLink]").click(function(e){ localStorage.setItem('collapse.devPanel.'+collapseName,$("#"+collapseName).hasClass("in"));  });
@@ -854,14 +858,14 @@
                         if(d.o)
                         {
                             this.addOutput(d.x,d.y,d.o);
-                            if(d.X)
+                            if(d.X!=undefined)
                                 this.addLink(d.x,d.y,d.X,d.Y);
                         }
-                        else if(d.X)
+                        else if(d.X!=undefined)
                         {
                             this.addLink(d.x,d.y,d.X,d.Y);
                         }
-                        else if(d.x)
+                        else if(d.x!=undefined)
                         {
                             this.addPoint(d.x,d.y);
                         }
@@ -1446,7 +1450,7 @@
             fr.readAsArrayBuffer(file);
             */
             //console.log(fr.length);
-
+            
             let c=new CXB(file,0,0);
             c.loadFile();
 
@@ -1614,6 +1618,8 @@
         let offX=0;
         let offY=0;
         let grid=15;
+        if(localStorage.getItem("zoom")!=null)
+            grid=parseInt(localStorage.getItem("zoom"));
 
 
         let ctx;
@@ -2042,6 +2048,7 @@
                    	//console.log("--> OFF",offX,offY,diffX/grid,diffY/grid);
 
                     $("#grid").val(grid);
+                    localStorage.setItem("zoom",grid);
                 }
                 else if(e.type=="pointerdown" && (e.which==2 || clickMove==true))
                	{
@@ -2076,7 +2083,9 @@
         $("#grid").val(grid);
 
         $("#grid").on("change",function(e){
+
             grid=parseInt($(e.target).val());
+            localStorage.setItem("zoom",grid);
             //updatePoint(testData.points);
             CXB.drawAll();
         });
