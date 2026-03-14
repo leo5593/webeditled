@@ -31,7 +31,7 @@
 
     </style>
 
-    <title>BBB's</title>
+    <title>CXB Edit Web</title>
   </head>
   <body>
     <div id="custom" class="container-fluid h-100">    
@@ -136,19 +136,35 @@
                 </div>
 
                 <div class="form-group row mb-0">
-                    <label for="inputSize" class="col-sm-4 col-form-label">Go To</label>
-                    <div class="col-sm-4 p-0">
-                        <input type="text" class="form-control" id="inputGoToX" placeholder="X" >
+                    <label for="inputSize" class="col-sm-2 col-form-label">Go To</label>
+                    <div class="col-sm-3 p-0">
+                        <input type="number" class="form-control" id="inputGoToX" placeholder="X" >
+                    </div>
+                    <div class="col-sm-3 p-0">
+                        <input type="number" class="form-control" id="inputGoToY" placeholder="Y">
                     </div>
                     <div class="col-sm-4 p-0">
-                        <input type="text" class="form-control" id="inputGoToY" placeholder="Y">
+
+                        <button type="button" class="btn btn-primary" id="btTopLeft">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-box-arrow-in-up-left" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd" d="M9.636 13.5a.5.5 0 0 1-.5.5H2.5A1.5 1.5 0 0 1 1 12.5v-10A1.5 1.5 0 0 1 2.5 1h10A1.5 1.5 0 0 1 14 2.5v6.636a.5.5 0 0 1-1 0V2.5a.5.5 0 0 0-.5-.5h-10a.5.5 0 0 0-.5.5v10a.5.5 0 0 0 .5.5h6.636a.5.5 0 0 1 .5.5"/>
+                                <path fill-rule="evenodd" d="M5 5.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1H6.707l8.147 8.146a.5.5 0 0 1-.708.708L6 6.707V10.5a.5.5 0 0 1-1 0z"/>
+                            </svg>
+                        </button>
+                        
+
+                        <button type="button" class="btn btn-primary" id="btHome">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-house" viewBox="0 0 16 16">
+                                <path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM13 7.207V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7.207l5-5z"/>
+                            </svg>
+                        </button>
                     </div>
                 </div>
 
                 <div class="form-group row mb-0">
                     <label for="inputSize" class="col-sm-4 col-form-label">Import new</label>
                     <div class="col-sm-8 p-0">
-                        <input type="file" class="form-control" id="file" >
+                        <input type="file" class="form-control" id="file" accept=".cxb" >
                     </div>
                 </div>
                 
@@ -167,19 +183,48 @@
                         <div id="collapse2" class="panel-collapse collapse in">
                             <div class="panel-body">
                                 <div class="form-group row">
-                                    <label for="inputSize" class="col-sm-4 col-form-label">Offset</label>
-                                    <div class="col-sm-4 p-0">
-                                        <input type="number" class="form-control" id="OffsetX" placeholder="X" value="0" >
+                                    <label for="inputSize" class="col-sm-2 col-form-label">Offset</label>
+                                    <div class="col-sm-3 p-0">
+                                        <input type="number" class="form-control" id="OffsetX" placeholder="X" value="0">
+                                    </div>
+                                    <div class="col-sm-3 p-0">
+                                        <input type="number" class="form-control" id="OffsetY" placeholder="Y" value="0">
                                     </div>
                                     <div class="col-sm-4 p-0">
-                                        <input type="number" class="form-control" id="OffsetY" placeholder="Y" value="0" >
+                                        <div class="btn-group mb-2" role="group" aria-label="Rotate group">
+                                
+                                            <button type="button" class="btn btn-primary" id="btRTW">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-counterclockwise" viewBox="0 0 16 16">
+                                                    <path fill-rule="evenodd" d="M8 3a5 5 0 1 1-4.546 2.914.5.5 0 0 0-.908-.417A6 6 0 1 0 8 2z"/>
+                                                    <path d="M8 4.466V.534a.25.25 0 0 0-.41-.192L5.23 2.308a.25.25 0 0 0 0 .384l2.36 1.966A.25.25 0 0 0 8 4.466"/>
+                                                </svg>
+                                            </button>
+                                            <button type="button" class="btn btn-primary" id="btRCW">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-clockwise" viewBox="0 0 16 16">
+                                                    <path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2z"/>
+                                                    <path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466"/>
+                                                  </svg>
+                                            </button>
+                                            <button type="button" class="btn btn-primary" id="btExpand">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrows-angle-expand" viewBox="0 0 16 16">
+                                                    <path fill-rule="evenodd" d="M5.828 10.172a.5.5 0 0 0-.707 0l-4.096 4.096V11.5a.5.5 0 0 0-1 0v3.975a.5.5 0 0 0 .5.5H4.5a.5.5 0 0 0 0-1H1.732l4.096-4.096a.5.5 0 0 0 0-.707m4.344-4.344a.5.5 0 0 0 .707 0l4.096-4.096V4.5a.5.5 0 1 0 1 0V.525a.5.5 0 0 0-.5-.5H11.5a.5.5 0 0 0 0 1h2.768l-4.096 4.096a.5.5 0 0 0 0 .707"/>
+                                                </svg>
+                                            </button>
+                                            <button type="button" class="btn btn-primary" id="btContract">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrows-angle-contract" viewBox="0 0 16 16">
+                                                    <path fill-rule="evenodd" d="M.172 15.828a.5.5 0 0 0 .707 0l4.096-4.096V14.5a.5.5 0 1 0 1 0v-3.975a.5.5 0 0 0-.5-.5H1.5a.5.5 0 0 0 0 1h2.768L.172 15.121a.5.5 0 0 0 0 .707M15.828.172a.5.5 0 0 0-.707 0l-4.096 4.096V1.5a.5.5 0 1 0-1 0v3.975a.5.5 0 0 0 .5.5H14.5a.5.5 0 0 0 0-1h-2.768L15.828.879a.5.5 0 0 0 0-.707"/>
+                                                </svg>
+                                            </button>
+                                        </div>
                                     </div>
+
                                 </div>
                                 <div class="row" >
                                     <table class="table table-striped" >
                                         <thead>
                                             <tr>
                                               <th scope="col">#</th>
+                                              <th scope="col"></th>
                                               <th scope="col">ID.PORT</th>
                                               <th scope="col">Count</th>
                                               
@@ -188,6 +233,7 @@
                                           <tbody>
                                             <tr id="modelPaneltr" style="display: none;">
                                               <th scope="row"><a id="outNum" href="#"></a>  </th><!--<input type="number" id="outNum" min="1" max="200">-->
+                                              <td ><input type="number" id="outNumMod" min="1" max="255"></td>
                                               <td id="outPortID">Mark</td>
                                               <td id="outCount">Mark</td>
                                             </tr>
@@ -203,7 +249,7 @@
                                 <div class="form-group row">
                                     <label for="inputSize" class="col-sm-4 col-form-label">Replace</label>
                                     <div class="col-sm-8 p-0">
-                                        <input type="file" class="form-control" id="file" >
+                                        <input type="file" class="form-control" id="file" accept=".cxb" >
                                     </div>
                                 </div>
                             </div>
@@ -215,12 +261,26 @@
                     </div>
                 </div>
             </div>
-                <div>
-                    <button type="button" id="exportAll" class="btn btn-primary">Export All</button>
+            <div>
+                <button type="button" id="exportAll" class="btn btn-primary">Merge CXB</button>
+                <button type="button" id="saveData" class="btn btn-primary">Save Data</button>
+                <div class="form-group row mb-0">
+                    <label for="inputSize" class="col-sm-4 col-form-label">ImportJson</label>
+                    <div class="col-sm-8 p-0">
+                        <input type="file" class="form-control" id="importData" accept=".json" >
+                    </div>
                 </div>
+                <button type="button" id="clearData" class="btn btn-danger">Clear ALL</button>
+            </div>
+            <div id="loading" >Loading ... 
+                <div  class="spinner-border" style="width: 10rem; height: 10rem;" role="status">
+                    <span class="visually-hidden">Loading...</span> 
+                </div>
+            </div>
+            
                 
             </div>
-            <div class="col-lg-9 col-xl-10" >
+            <div class="col-lg-9 col-xl-10" style="background-color: gray;">
                 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"  version="1.1" id="svg" style="background-color:black">
                 </svg>
                 <canvas id="canvas" width="2850" height="1800" style="display: none;" ></canvas>
@@ -374,6 +434,8 @@
 
             if(e.target.id=="btSVG")
             {
+                //localStorage.setItem("offX",0);
+                //localStorage.setItem("offY",0);
                 location.reload();
             }
         }
@@ -534,6 +596,11 @@
                 this.jqPanel.find("input").on("change",this.event.bind(this));
                 this.jqPanel.find("#delete").on("click",this.delete.bind(this));
 
+                this.jqPanel.find("#btRCW").on("click",this.rotateClock.bind(this));
+                this.jqPanel.find("#btRTW").on("click",this.rotateTrig.bind(this));
+
+                this.jqPanel.find("#btExpand").on("click",this.scaleExpand.bind(this));
+                this.jqPanel.find("#btContract").on("click",this.scaleContract.bind(this));
 
                 this.jqPanel.find("#OffsetX").val(this.offsetX);
                 this.jqPanel.find("#OffsetY").val(this.offsetY);
@@ -598,7 +665,7 @@
                     }
                 }
                 CXB.updateFiles();
-                //localStorage.removeItem(this.filename);
+                localStorage.removeItem(this.filename);
 
                 //this.jqPanel.hide();
 
@@ -682,9 +749,9 @@
 			
 			rotateTrig()
 			{
-				//let ref=this.getCenter();
+				let ref=this.getCenter();
 				//let ref=this.getTopLeft();
-				let ref=this.getBottomRight();
+				//let ref=this.getBottomRight();
 				
 				for(let i in this.points)
                 {
@@ -699,13 +766,14 @@
 				
 				this.draw();
 				//CXB.drawAll();
+                this.save();
 			}
 			
 			rotateClock()
 			{
-				//let ref=this.getCenter();
+				let ref=this.getCenter();
 				//let ref=this.getTopLeft();
-				let ref=this.getBottomRight();
+				//let ref=this.getBottomRight();
 				
 				for(let i in this.points)
                 {
@@ -720,14 +788,15 @@
 				
 				this.draw();
 				//CXB.drawAll();
+                this.save();
 			}
 			
 			scale(size)
 			{
 				//this.draw();
-				this.rotateTrig();
-				this.rotateTrig();
-				return;
+				//this.rotateTrig();
+				//this.rotateTrig();
+				//return;
 				
 				let ref=this.getCenter();
 				//let ref=this.getTopLeft();
@@ -740,11 +809,21 @@
 					p.y = size*p.y + ref.y*(1-size);
                 }
 				
-				//this.draw();
-				CXB.drawAll();
+				this.draw();
+				//CXB.drawAll();
 				
-				
+				this.save();
 			}
+
+            scaleExpand()
+            {
+                this.scale(2);
+            }
+
+            scaleContract()
+            {
+                this.scale(0.5);
+            }
 
             parseBuffer(buffer)
             {
@@ -807,8 +886,8 @@
                 updatePoint(this.points,this.offsetX,this.offsetY);
                 updatePoint(this.outputs,this.offsetX,this.offsetY);
 
-                console.log(this.filename,"MIN",this.xMin+this.offsetX,this.yMin+this.offsetY);
-                console.log(this.filename,"MAX",this.xMax+this.offsetX,this.yMax+this.offsetY);
+                //console.log(this.filename,"MIN",this.xMin+this.offsetX,this.yMin+this.offsetY);
+                //console.log(this.filename,"MAX",this.xMax+this.offsetX,this.yMax+this.offsetY);
             }
 
             exportObj()
@@ -886,16 +965,43 @@
 				
 				this.getOutputsDetails();
 
-                this.draw();
+                //this.draw(); //will be drawALL
 
                
+            }
+
+            static getMaxAll()
+            {
+                let out={xMax:0,yMax:0};
+                for(let i in this.list)
+                {
+                    let x=this.list[i].xMax+this.list[i].offsetX;
+                    let y=this.list[i].yMax+this.list[i].offsetY;
+                    if(out.xMax<x)
+                        out.xMax=x+1;
+                    if(out.yMax<y)
+                        out.yMax=y+1;
+                }
+                return out;
             }
 
             static drawAll()
             {
                 if(mode=="canvas")
                 {
-                    ctx.fillStyle = "black";
+                    //update canvas size with grid and cxb size
+                    let max=CXB.getMaxAll()
+                    if(max.xMax==0)
+                        max.xMax=100;
+                    if(max.yMax==0)
+                        max.yMax=100;
+
+                    canvas.width=max.xMax*grid;
+                    canvas.height=max.yMax*grid;
+
+                    console.log("Canvas size ",canvas.width,canvas.height);
+
+                    ctx.fillStyle = "black";                   
                     ctx.fillRect(0,0,canvas.width, canvas.height);
                     ctx.fillStyle = "white";
                 }
@@ -945,8 +1051,9 @@
                         let c = new CXB({name:fileName},offsetX,offsetY,offsetP);
                         c.loadLocalStorage();
                     }
-
                 }
+
+                this.drawAll();
 
             }
 
@@ -1347,10 +1454,32 @@
 
                 for(let i in d)
                 {
-                    let jqTr = jqModel.clone();
+                    let jqTr = this.jqPanel.find("#panelTr"+d[i].idx);
+                    
+                    if(jqTr.length==1)
+                    {
+                        jqTr.off();
+                    }
+                    else
+                    {
+                        jqTr = jqModel.clone();
+                        jqTr.attr("id","#panelTr"+d[i].idx);
+                    }
+                        
 
                     jqTr.find("#outNum").html("Port-"+d[i].id)  //val(d[i].id);
                     jqTr.find("#outNum").on("click",function(){ goTo(this.outputs[d[i].idx].x+this.offsetX,this.outputs[d[i].idx].y+this.offsetY); }.bind(this));
+
+                    jqTr.find("#outNumMod").val(d[i].id);
+                    jqTr.find("#outNumMod").data("outIdx",d[i].idx)
+                    jqTr.find("#outNumMod").on("change",function(e){
+                            console.log($(e.target).data("outIdx"),parseInt($(e.target).val())); 
+                            console.log(this)
+                            this.outputs[$(e.target).data("outIdx")].o = parseInt($(e.target).val());
+                            this.save();
+                         
+                        }.bind(this));
+                    
 
                     let portOffset="";
                     if(this.offsetP)
@@ -1409,7 +1538,58 @@
         
 
         $("#exportAll").on("click",CXB.exportAll);
+
+
+
+        function dumpLocalStorage()
+        {
+            let localData={};
+            for(let i=0;i<localStorage.length;i++)
+            {
+              //console.log();
+              //if(localStorage.key(i).startsWith("custom."))
+              {
+                localData[localStorage.key(i)]=JSON.parse(localStorage.getItem(localStorage.key(i)));
+              }
+            }
+            //console.log(localData);
+
+            let exportData=new Blob([JSON.stringify(localData,null,1)],{type: 'application/json;charset=utf-8'});
+            var urlObj = window.URL.createObjectURL(exportData);
+            let fileLink = document.createElement("a");
+            fileLink.href = urlObj;
+            fileLink.download = "cxbEditor_"+(new Date()).toLocaleString();
+            fileLink.click();
+            //window.open(urlObj,"_blank");
+            //console.log(fileLink);
+        }
+
+        $("#saveData").on("click",dumpLocalStorage);
+        $("#clearData").on("click",function (){dumpLocalStorage(); localStorage.clear(); location.reload();  });
         
+
+        $("#importData").on("change",function(e){
+            var file = e.target.files[0];
+            if(!file)
+              return;
+
+            let reader = new FileReader();
+            reader.onload = function(e){
+              let data = e.target.result;
+              data=JSON.parse(data);
+              
+              for( let i in data)
+              {
+                //console.log(i,JSON.stringify(data[i]));
+                localStorage.setItem(i,JSON.stringify(data[i]));
+              }
+              location.reload();
+            };
+            reader.readAsText(file);
+            //console.log(file);
+          });
+
+
         /*
         let testCXB=new CXB();
 
@@ -1617,10 +1797,12 @@
         let globalPoint;
         let offX=0;
         let offY=0;
+        
         let grid=15;
         if(localStorage.getItem("zoom")!=null)
             grid=parseInt(localStorage.getItem("zoom"));
 
+       
 
         let ctx;
         if(mode=="canvas")
@@ -1641,10 +1823,14 @@
 
 
             $("#canvas").show();
-            grid=3;
+            grid=4;
         }
         else
         {
+            if(localStorage.getItem("offX")!=null)
+                offX=parseInt(localStorage.getItem("offX"));
+            if(localStorage.getItem("offY")!=null)
+                offY=parseInt(localStorage.getItem("offY"));
             $("#canvas").hide();
         }
 
@@ -1675,6 +1861,9 @@
 
             offX=centerX-x*grid;
             offY=centerY-y*grid;
+
+            localStorage.setItem("offX",Math.floor(offX));
+            localStorage.setItem("offY",Math.floor(offY));
 
             $("#inputGoToX").val(x);
             $("#inputGoToY").val(y);
@@ -1719,34 +1908,36 @@
                     //console.log("Point ",p);
                     if(mode=="svg")
                     {
-                    let e=$("#pointX"+p.x+"Y"+p.y);
-                    if(e.length==0)
-                    {
-                        e=document.createElementNS("http://www.w3.org/2000/svg", "circle");
-                        e.setAttribute("stroke", "green");
-                        e.setAttribute("stroke-width", grid/10);
-                        e.setAttribute("fill", "black");
-                        e.setAttribute("fill-opacity", "0.1");
-                        //e.setAttribute("r", (grid/2)-grid/10);
-                        e.setAttribute("id","pointX"+p.x+"Y"+p.y);
-                        $("#svg").append(e);
-                    }
-                    else
-                        e=e[0];
-                    
-                    e.setAttribute("cx",offX + (grid/2)+p.x*grid);
-                    e.setAttribute("cy",offY +  (grid/2)+p.y*grid);
-                    e.setAttribute("r", (grid/2)-grid/10);
-                    //e.addEventListener('click',event);
-                    //e.addEventListener('contextmenu',event);
+                        let e=$("#pointX"+p.x+"Y"+p.y);
+                        if(e.length==0)
+                        {
+                            e=document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                            e.setAttribute("stroke", "green");
+                            e.setAttribute("stroke-width", grid/10);
+                            e.setAttribute("fill", "black");
+                            e.setAttribute("fill-opacity", "0.1");
+                            //e.setAttribute("r", (grid/2)-grid/10);
+                            e.setAttribute("id","pointX"+p.x+"Y"+p.y);
+                            $("#svg").append(e);
+                        }
+                        else
+                            e=e[0];
+                        
+                        e.setAttribute("cx",offX + (grid/2)+p.x*grid);
+                        e.setAttribute("cy",offY +  (grid/2)+p.y*grid);
+                        e.setAttribute("r", (grid/2)-grid/10);
+                        //e.addEventListener('click',event);
+                        //e.addEventListener('contextmenu',event);
                     }
                     else if(allLed || pRef.hasOutput==true)
                     {
 						
                         //let cx=offX + (grid/2)+p.x*grid;
                         //let cy=offY + (grid/2)+p.y*grid;
-                        //ctx.fillRect(offX + p.x*grid+1, offY + p.y*grid+1, grid-1, grid-1);
-						ctx.fillRect(offX + p.x*grid, offY + p.y*grid, grid, grid);
+                        if(grid>=3)
+                            ctx.fillRect(offX + p.x*grid+1, offY + p.y*grid+1, grid-2, grid-2);
+                        else
+						    ctx.fillRect(offX + p.x*grid, offY + p.y*grid, grid-1, grid-1);
                     }
                     //$("#svg").append(e);
 
@@ -2064,7 +2255,12 @@
                		console.log("Event",e.type,e.which);          	
 	
                 if(update)
+                {
                     CXB.drawAll();//updatePoint(testData.points); //globalPoint);// TODO
+                    localStorage.setItem("offX",Math.floor(offX));
+                    localStorage.setItem("offY",Math.floor(offY));
+                }
+                   
 
                 return ;
             }
@@ -2091,7 +2287,37 @@
         });
 
 
-        CXB.load();
+        function goToEvent()
+        {
+            goTo( $("#inputGoToX").val(), $("#inputGoToY").val());
+        }
+        $("#btHome").on("click",function(){goTo(0,0)});
+        $("#btTopLeft").on("click",function(){
+            
+            let centerX;
+            let centerY;
+            if(mode!="svg")
+            {
+                const canvas = document.getElementById("canvas");
+                centerX=canvas.width/3;
+                centerY=canvas.height/3;
+            }
+            else
+            {
+                let jqSVG=$("#svg")[0];
+                console.log(jqSVG);
+                centerX=jqSVG.clientWidth/2;
+                centerY=jqSVG.clientHeight/2;
+            
+            }
+            goTo(Math.floor(centerX/grid),Math.floor(centerY/grid))
+        });
+        $("#inputGoToX").on("change",goToEvent);
+        $("#inputGoToY").on("change",goToEvent);
+        setTimeout(function(){
+            CXB.load();
+            $("#loading").hide();
+        },100);
 
     </script>
   </body>
