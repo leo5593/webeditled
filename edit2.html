@@ -177,10 +177,16 @@
         </div>
 -->
         <button id="btn-reset-view" class="secondary">Recentrer</button>
-        <button id="btn-next-line">Nouvelle Ligne (Force)</button>
+        
         <button id="btn-undo" class="secondary">Annuler (Ctrl+Z)</button>
-        <button id="btn-clear" style="background-color: #d9534f;">Tout effacer</button>
         <button id="btn-export" style="background-color: #5cb85c; margin-top: auto;">Exporter JSON</button>
+
+        <div class="control-group">
+            <div class="row-group">
+                <span>Load</span>
+                <input type="file" class="form-control" id="input-file" accept=".cxb" >
+            </div>
+        </div>
 
         <div id="instructions">
             <strong>Indicateurs Curseur :</strong><br>
@@ -755,7 +761,7 @@
                         Y=M;
                 }
 
-                if(shapeType.value === 'circle')
+                if(shapeType.value === 'circle' && !isSelectingBox)
                 {
                     selectGraphics.drawEllipse( (x+X/2) * POINT_SPACING, (y+Y/2) * POINT_SPACING, Math.abs(X)/2*POINT_SPACING,Math.abs(Y)/2*POINT_SPACING);
                     //selectGraphics.drawEllipse( (x) * POINT_SPACING, (y) * POINT_SPACING, Math.abs(X)*POINT_SPACING,Math.abs(Y)*POINT_SPACING);
@@ -765,21 +771,27 @@
                                 (X+2) * POINT_SPACING, (Y+2) * POINT_SPACING);
 
 
-                //compute generation
-                const s=generatePoint();
-                for(let idx in s)
-                {
-                    const colorHex = hslToHex(idx/s.length*360, 85, 50);
-                    selectGraphics.lineStyle(2, colorHex, 1);
-                    if(idx==0)
-                        selectGraphics.moveTo(s[idx].x * POINT_SPACING, s[idx].y * POINT_SPACING);
-                    else
-                        selectGraphics.lineTo(s[idx].x * POINT_SPACING, s[idx].y * POINT_SPACING);
-                }
 
-                if(s)
-                    wsUpdate({gen:s.length});
+                if(!isSelectingBox)
+                {
+                   
+
+                    //compute generation
+                    const s=generatePoint();
+                    for(let idx in s)
+                    {
+                        const colorHex = hslToHex(idx/s.length*360, 85, 50);
+                        selectGraphics.lineStyle(2, colorHex, 1);
+                        if(idx==0)
+                            selectGraphics.moveTo(s[idx].x * POINT_SPACING, s[idx].y * POINT_SPACING);
+                        else
+                            selectGraphics.lineTo(s[idx].x * POINT_SPACING, s[idx].y * POINT_SPACING);
+                    }
+
+                    if(s)
+                        wsUpdate({gen:s.length});
                
+                }
             }
             else if(selectedCopy && positionCopy)
             {
@@ -794,10 +806,37 @@
                 });
 
             }
-            else if(selectedLed)
-                selTxt.innerHTML="ID "+selectedLed.lineIndex+"."+selectedLed.ledIndex;
+            // else if(selectedLed)
+            // {
+            //     selTxt.innerHTML="ID "+selectedLed.lineIndex+"."+selectedLed.ledIndex;
+
+            //     selectGraphics.lineStyle(2, 0xffea00, 1); // Bordure selection
+            //     selectGraphics.drawCircle(selectedLed.ptX * POINT_SPACING, selectedLed.ptY* POINT_SPACING, 8);
+            //     //selectGraphics.endFill();
+            // }
+            else if(isDraggingLed && selectedLedsBeforeDrag)
+            {
+                //todo may add link ?
+
+                selectedLedsBeforeDrag.forEach(led => {
+
+                    selectGraphics.lineStyle(2, 0xff00ea, 1); // Bordure selection
+                    selectGraphics.beginFill(0xff0000);
+                    selectGraphics.drawCircle(led.initialX * POINT_SPACING, led.initialY* POINT_SPACING, 5);
+                    selectGraphics.endFill();
+                });
+            }
             else
                 selTxt.innerText ="";
+
+
+            //allways show selected leds
+            leds.filter(l => l.selected).forEach(led => {
+
+                selectGraphics.lineStyle(2, 0xffea00, 1); // Bordure selection
+                selectGraphics.drawCircle(led.ptX * POINT_SPACING, led.ptY* POINT_SPACING, 8);
+
+            });
 
         }
 
@@ -844,17 +883,18 @@
                 }
 
                 //const hue = (led.lineIndex * 65) % 360;
-                let colorHex = 0xff0000;//hslToHex(hue, 100, 60);
+                let colorHex = 0x880000;//hslToHex(hue, 100, 60);
 
                 let color=0xffffff; // Bordure blanche classique
                 let border=1;
                 let size=5;
 
-                if (led.selected) {
-                    color=0xffea00; // Bordure de sélection jaune
-                    size=8; 
-                    border=2;
-                }
+                //selection is moved to drawSelect
+                // if (led.selected) {
+                //     color=0xffea00; // Bordure de sélection jaune
+                //     size=8; 
+                //     border=2;
+                // }
 
                 if(led==lastLed)
                     colorHex = 0x0000FF;
@@ -867,7 +907,7 @@
 
 
                 ledsGraphics.lineStyle(border, color, 1); 
-                //ledsGraphics.beginFill(colorHex);
+                ledsGraphics.beginFill(colorHex);
                 if(led.portIndex==0)
                     ledsGraphics.drawCircle(led.ptX * POINT_SPACING, led.ptY * POINT_SPACING, size);
                 else
@@ -880,7 +920,7 @@
                     led.label.y = led.ptY * POINT_SPACING;
                 }
 
-                //ledsGraphics.endFill();
+                ledsGraphics.endFill();
             });
         }
 
@@ -956,10 +996,32 @@
 
         // --- ENREGISTREMENT DES ACTIONS SOURIS ---
 
-        container.addEventListener('mousemove', (e) => {
+        let mouseMoveTimer=undefined;
+        function mouseMouveTimed(e) {
+            mouseMove(e);
+            // console.log("mouveMouveTimed");
+            // if(mouseMoveTimer)
+            //     clearTimeout(mouseMoveTimer);
+
+            // mouseMoveTimer=setTimeout(function (){mouseMove(e)},20);
+        }
+
+        let lastMoveX=-1;
+        let lastMoveY=-1;
+
+        function mouseMove(e)
+        {
+            //console.log("mouveMouve");
             //const { ptX, ptY } = getGridCoords(e.clientX, e.clientY);
             const { ptX, ptY, dX, dY } = getGridCoordsDelta(e.clientX, e.clientY);
-            
+
+            if(lastMoveX==ptX && lastMoveY==ptY)
+            {
+                console.log("move skip");
+            }
+            lastMoveX=ptX;
+            lastMoveY=ptY;
+
             if (ptX >= 0 && ptX < gridWidthPoints && ptY >= 0 && ptY < gridHeightPoints) {
                 coordTxt.innerText = `X: ${ptX}, Y: ${ptY}`;
             } else {
@@ -983,7 +1045,8 @@
                     item.led.ptX = item.initialX + dx;
                     item.led.ptY = item.initialY + dy;
                 });
-                drawLedsAndWires();
+                //drawLedsAndWires();
+                drawSelect();
             }
             /*
             else if (isDraggingLed && selectedLed) {
@@ -1024,7 +1087,8 @@
                     }
                 });
 
-                drawLedsAndWires();
+                //drawLedsAndWires();
+                drawSelect();
                 wsUpdate();
             }
             else if(selectedLed && linkTarget)
@@ -1058,7 +1122,9 @@
             }
 
             updateCursorStyle(e);
-        });
+        }
+
+        container.addEventListener('mousemove',mouseMouveTimed);
 
         let moveTimeout = undefined;
         let fullUptadeTimeout = 500;
@@ -1149,7 +1215,11 @@
                         selectionBox = { startX: ptX, startY: ptY, currentX: ptX, currentY: ptY };
 
                     }
-                    drawLedsAndWires();
+                    let s=Date.now();
+                    console.log("Start",s);
+                    //drawLedsAndWires();
+                    drawSelect();
+                    console.log("end",Date.now(),Date.now()-s);
                 } else if (mouseAction.value === 'delete') {
                     const target = leds.find(l => l.ptX === ptX && l.ptY === ptY);
                     if(target)
@@ -1240,7 +1310,7 @@
                             selectedLed=null;
                         }
                         linkTarget=null;
-                        drawLedsAndWires();
+                        //drawLedsAndWires();
                         drawSelect();
                     }
                     else
@@ -1281,7 +1351,7 @@
                             linkTarget={x:ptX,y:ptY,prevTarget:target.ledNext};
                             target.ledNext=null;
                             
-                            drawLedsAndWires();
+                            //drawLedsAndWires();
                         }
                     }
                     drawLedsAndWires();
@@ -1296,7 +1366,8 @@
         });
 
         container.addEventListener('mouseup', (e) => {
-            if (e.button === 0) {
+            if (e.button === 0) 
+            {
                 const { ptX, ptY } = getGridCoords(e.clientX, e.clientY);
                 if (mouseAction.value === 'draw') {
                     
@@ -1324,8 +1395,10 @@
                 selectionGradiant = null;
                 selectionBox = null;
                 drawSelect();
+
+                wsUpdate();
             }
-            wsUpdate();
+            
         });
 
         window.addEventListener('mouseup', (e) => {
@@ -1333,6 +1406,8 @@
             if(isDraggingLed)
             {
                 selectedLedsBeforeDrag = [];
+                drawLedsAndWires();
+                drawSelect();
             }
 
             isPanning = false;
@@ -1577,19 +1652,6 @@
             updateViewportTransform();
         });
 
-        document.getElementById('btn-next-line').addEventListener('click', () => {
-            if (leds.filter(l => l.lineIndex === currentLine).length === 0) return;
-            currentLine++;
-            updateStats();
-        });
-
-        document.getElementById('btn-clear').addEventListener('click', () => {
-            if (confirm("Tout vider ?")) {
-                leds = []; currentLine = 1; selectedLed = null;
-                updateStats(); drawLedsAndWires();
-            }
-        });
-
         document.getElementById('btn-undo').addEventListener('click', undo);
         window.addEventListener('keydown', e => {
             if ((e.ctrlKey || e.metaKey) && e.key === 'z') undo();
@@ -1604,8 +1666,20 @@
         function selectAll(e)
         {
             e.preventDefault();
-            leds.forEach(l => l.selected=true);
-            drawLedsAndWires();
+            if(lastLed)
+            {
+                leds.filter(l => (l.lineIndex==lastLed.lineIndex)).forEach(l => l.selected=true);
+                lastLed=null;
+            }
+            else if(selectedLed)
+            {
+                leds.filter(l => (l.lineIndex==selectedLed.lineIndex)).forEach(l => l.selected=true);
+                selectedLed=null;
+            }
+            else
+                leds.forEach(l => l.selected=true);
+            //drawLedsAndWires();
+            drawSelect();
         }
 
         function updateLink(ledStart)
@@ -1768,13 +1842,14 @@
 
         document.getElementById('btn-export').addEventListener('click', () => {
             if (leds.length === 0) return alert("Rien à exporter.");
-            const exportData = leds.map(l => ({
-                ligne_univers: l.lineIndex, index_led: l.ledIndex, x_matrice: l.ptX, y_matrice: l.ptY
-            }));
-            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(exportData, null, 2));
+            // const exportData = leds.map(l => ({
+            //     ligne_univers: l.lineIndex, index_led: l.ledIndex, x_matrice: l.ptX, y_matrice: l.ptY
+            // }));
+            const exportData = mapToJson();
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(exportData));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", "mapping_webgl_50k.json");
+            dl.setAttribute("download", "led_mapping.json");
             dl.click();
         });
 
@@ -1795,7 +1870,7 @@
         //selectionBox = { startX: 2, startY: 2, currentX: 35, currentY: 21 };
         //drawSelect();
 
-        function portToArray()
+        function mapToJson()
         {
             let mapping={grid:{h:gridHeightPoints,w:gridWidthPoints},ts:Date.now()};
 
@@ -1803,6 +1878,7 @@
 
             for(let i in ports)
             {
+                //todo i is not the port number when there is a duplicate port index
                 let portArray=[];
                 let s=ports[i].ledNext;
                 while(s)
@@ -1826,11 +1902,488 @@
 
     </script>
     <script>
+        //POINT
+        class point {
+
+            x;
+            y;
+            link;
+            prev;
+            
+            constructor(x,y,o)
+            {
+                this.x=Math.floor(x);
+                this.y=Math.floor(y);
+                if(o)
+                    this.o=o;
+            }
+
+            setLink(p)
+            {
+                if(this.link!=undefined)
+                {
+                    if(this.link2!=undefined)
+                        console.log("Point link full",this,p);
+
+                    this.link2=p;
+                    //console.log("Point link allready set",this,p);
+
+                    
+                }
+                else
+                    this.link=p;
+            }
+
+            setPrev(p)
+            {
+                if(this.prev!=undefined)
+                {
+                    if(this.prev2!=undefined)
+                        console.log("Point prev full",this,p);
+
+                    this.prev2=p;
+                    //console.log("Point prev allready set",this,p);
+                    
+                }
+                else
+                    this.prev=p;
+
+            }
+
+            clearLink()
+            {
+                delete this.link;
+                delete this.link2;
+                delete this.prev;
+                delete this.prev2;
+            }
+
+            export()
+            {
+                let out= {x:this.x,y:this.y};
+                if(this.o)
+                    out.o=this.o;
+                if(this.link)
+                {
+                    out.X=this.link.x;
+                    out.Y=this.link.y;
+                }
+                return out;
+            }
+        }
+        //CXB
+        class CXB {
+
+            static list=[];
+
+            points=[];
+            outputs=[];
+
+            link=[];
+
+            jqPanel;
+
+            show=true;
+
+            constructor(file,offsetX,offsetY,offsetP)
+            {
+                if(!file)
+                    return;
+
+                this.file=file;
+
+                if(file.size)
+                    this.filename=CXB.list.length+"-"+file.name;
+                else
+                    this.filename=file.name;
+
+                this.offsetX=0;
+                this.offsetY=0;
+                this.offsetP=0;
+
+                if(offsetX && offsetY);
+                {
+                    this.offsetX=offsetX;
+                    this.offsetY=offsetY;
+                }
+
+                if(offsetP)
+                    this.offsetP=offsetP;
+
+                CXB.list.push(this);
+            }
+
+            parseHeader(buffer)
+            {
+                let buffer1 = new Uint8Array(buffer);
+                let numArray1 =[63,81,46,147,93,243,194,55,107,210,127,160,189,25,83,227];
+                let num1 = 0;
+                for (let index = 114; index < 246; ++index)
+                {
+                    let num2 = (index % 16);
+                    num1 += ( buffer1[index] ^  numArray1[num2]);
+                    num1 &=0xFF;
+                }
+                for (let index = 185; index < 290; ++index)
+                {
+                    num1 += ( buffer1[index] ^ 165);
+                    num1 &=0xFF;
+                }
+                this.byte_42 = ( num1 ^ 90);
+                
+                for (let index = 311; index < 427; ++index)
+                {
+                    let num2 = (index % 16);
+                    num1 += ( buffer1[index] ^ numArray1[num2]);
+                    num1 &=0xFF;
+                }
+                for (let index = 430; index < 511; ++index)
+                {
+                    num1 +=  ( buffer1[index] ^ 90);
+                    num1 &=0xFF;
+                }
+                this.byte_43 = ( num1 ^ 165);
+
+                return 512;
+            }
+
+            parseData(buffer,offset)
+            {
+                var buffer2 = new Uint8Array(buffer);
+
+                let i,c;
+                let numArray2=new Uint8Array(1024);
+
+                for (let index = 0; index < 256; ++index)
+                    numArray2[index] = ( buffer2[(index + offset) ^  this.byte_43] -  this.byte_42);
+
+                for(let c=0;c<16;c++)
+                {
+                    //for(i=0;i<16;i++)
+                    //	printf("%02x ",numArray2[c*16+i]);
+
+                    let x1=numArray2[c*16+2]*256 + numArray2[c*16+3];
+                    let y1=numArray2[c*16+4]*256 + numArray2[c*16+5];
+
+                    let x2=numArray2[c*16+6]*256 + numArray2[c*16+7];
+                    let y2=numArray2[c*16+8]*256 + numArray2[c*16+9];
+
+                    let out=numArray2[c*16+6];
+
+                    if(	numArray2[c*16] == 85)
+                        this.addPoint(x1,y1);
+                    else if(numArray2[c*16] == 119)
+                        this.addOutput(x1,y1,out);
+                    else if(numArray2[c*16] == 170)
+                        this.addLink(x1,y1,x2,y2);
+                    else
+                    {
+                        console.log("Unmanaged data",numArray2[c*16]);
+                        
+                    }
+                }
+
+                return 256;
+            }
+
+            parseBuffer(buffer)
+            {
+                let size=buffer.byteLength;
+                console.log("file size",size);
+                let offset=this.parseHeader(buffer);
+                while(offset<size)
+                {
+                    console.log("offset",offset);
+                    let rv=this.parseData(buffer,offset);
+                    offset+=rv;
+                }
+
+                // for(let i in this.points)
+                // {
+                //     let p = this.points[i];
+                //     if(!p.prev)
+                //     {
+                //         let count=0;
+                //         while(p)
+                //         {
+                //             count++;
+                //             p=p.next;
+                //         }
+                //         console.log("There is a dead tail size ",count);
+                //     }
+                // }
+                for(let i in this.outputs)
+                {
+                    let o=this.outputs[i];
+                    if(!o.link)
+                    {
+                        console.log("Output",o.o," has no link",o);
+                        /*
+                        let l=this.link.find((e) => (e.x==o.x && e.y==o.y));
+                        console.log("Found link ",l);
+                        l=this.link.find((e) => (e.X==o.x && e.Y==o.y));
+                        console.log("Found link tail ",l);
+                        */
+
+                    }
+                }
+                
+                // console.log("Points loaded",this.getPointsCount());
+                // console.log("Output Counts",this.getOutputsCount());
+                // console.log("Outpus ",this.getOutputsDetails());
+                // console.log(this);
+
+                // this.draw();
+
+                // //this.export();
+
+                // this.save();
+                this.linkClean();
+                console.log(this);
+            }
+
+            addPoint(x,y)
+            {
+                if(this.getPoint(x,y))
+                {
+                    //console.log("Point allready exsit ",x,y,this.getPoint(x,y));
+                    //return ;
+                }
+
+                if(!this.xMin || x<this.xMin)
+                    this.xMin=x;
+                if(!this.xMax || x>this.xMax)
+                    this.xMax=x;
+
+                if(!this.yMin || y<this.yMin)
+                    this.yMin=y;
+                if(!this.yMax || y>this.yMax)
+                    this.yMax=y;
+
+                let p=new point(x,y);
+                this.points.push(p);
+                return p;
+            }
+
+            addOutput(x,y,o)
+            {
+                this.remPoint(x,y);
+                let p=new point(x,y,o);
+                this.outputs.push(p);
+                return p;
+            }
+
+            addLink(x,y,X,Y)
+            {
+                this.link.push({x:x,y:y,X:X,Y:Y});
+
+                let pFrom = this.getOutput(x,y);
+                if(!pFrom)                     
+                    pFrom = this.getPoint(x,y);
+
+                if(!pFrom)
+                {
+                    //console.log("addLink missing from point");
+                    pFrom=this.addPoint(x,y);
+                }
+            
+                let pTo = this.getOutput(X,Y);
+                if(!pTo)
+                    pTo = this.getPoint(X,Y);
+                if(!pTo)
+                {
+                    //console.log("addLink missing to point");
+                    pTo=this.addPoint(X,Y);
+                }
+                
+                pFrom.setLink(pTo);
+                pTo.setPrev(pFrom);
+
+                pFrom.X=pTo.x;
+                pFrom.Y=pTo.y;
+
+            }
+
+            getPoint(x,y)
+            {
+                return this.points.find((e) => e.x==x && e.y==y);
+            }
+
+            getOutput(x,y)
+            {
+                return this.outputs.find((e) => e.x==x && e.y==y);
+            }
+
+            getOutputFromPoint(p)
+            {
+                let i=p;
+                while(i.prev)
+                {
+                    i=i.prev;
+                }
+                if(i.o)
+                    return i;
+                else
+                    return null;
+            }
+
+            remPoint(x,y)
+            {
+                let idx=this.points.findIndex((e) => e.x==x && e.y==y);
+                if(idx!=-1)
+                {
+                    console.log("Point is remove at index ",idx,x,y);
+                    this.points=this.points.splice(idx, 1);
+                }
+            }
+
+            getOutputsCount()
+            {
+                return this.outputs.length;
+            }
+
+            getPointsCount()
+            {
+                return this.points.length;
+            }
+
+            linkClean()
+            {
+                let d=[];
+                for(let i in this.outputs)
+                {
+                
+                    let outOrder=[];
+                    let o=this.outputs[i];
+                    let p=o;//.link;
+
+                    //if(!o.link)
+                    //    console.log("Output",o.o,"needs correction",o);
+
+                    let prev=o;
+                    let count=0;
+                    let needCorrection=false;
+                    outOrder.push(o);
+                    while(p && count<1024)
+                    {
+                        outOrder.push(p);
+						
+						p.hasOutput=true;
+						
+                        let tmp=p;
+                        count++;
+                        if(p.link && p.link!=prev)
+                            p=p.link;
+                        else if(p.link2 && p.link2!=prev)
+                        {
+                            p=p.link2;
+                            needCorrection=true;
+                        }
+                        else if(p.prev2 && p.prev2!=prev)
+                        {
+                            p=p.prev2;
+                            needCorrection=true;
+                        }
+                        else if(p.prev && p.prev!=prev)
+                        {
+                            p=p.prev;
+                            needCorrection=true;
+                        }
+                        else
+                            p=null;
+
+                        prev=tmp;
+                    }
+
+                    if(needCorrection)
+                    {
+                        console.log("Output",o.o,"need correction",o);
+                        
+                        for(let k in outOrder)
+                        {
+                            
+                            let c=outOrder[k];
+                            let n=outOrder[parseInt(k)+1];
+                            //console.log(k,c,n);
+                            c.clearLink();
+                            c.setLink(n);
+                            if(k>0 & n)
+                            {
+                                n.clearLink();
+                                n.setPrev(c);
+                            }
+                        }
+
+                        console.log("Output",o.o,"is corrected",o);
+
+                    }
+
+                    d.push({id:o.o,count:count,idx:parseInt(i)});
+                }
+            }
+
+            readFile(pe)
+            {
+                this.parseBuffer(pe.target.result);
+
+                setGrid(this.xMax,this.yMax);
+                //convert to new format
+
+                for(let idx in this.outputs)
+                {
+                    let p = this.outputs[idx];
+
+                    pushPort(p.x,p.y);
+                    let o=ports.at(-1);
+                    o.portIndex=p.o;  //todo move to function
+                    o.lineIndex=p.o;
+
+                    let l = p.link;
+                    while(l)
+                    {
+                        pushLed(l.x,l.y);
+                        l = l.link;
+                    }
+                }
+
+                drawLedsAndWires();
+                recalculateIndices();
+            }
+
+            loadFile()
+            {
+                var fr = new FileReader();
+                fr.onload = function(pe) { this.readFile(pe) }.bind(this);
+                fr.readAsArrayBuffer(this.file);
+            }
+        }
+
+        //File
+        document.getElementById('input-file').addEventListener('change', (e) => {
+            var file = e.target.files[0];
+            /*
+            var fr = new FileReader();
+            fr.onload = readBlob;
+            //fr.readAsDataURL(file);
+            //fr.readAsBinaryString(file);
+            fr.readAsArrayBuffer(file);
+            */
+            console.log(file);
+            if(file.name.endsWith(".cxb"))
+            {
+                let c=new CXB(file,0,0);
+                c.loadFile();
+            }
+        });
+
+    </script>
+
+    <script>
         let wsFullUpdateTimeout;
         function wsFullUpdate()
         {
             wsFullUpdateTimeout=undefined;
-            let out=portToArray();
+            let out=mapToJson();
 
              if(ports.length==0 && out.unmap.length==0)
                 return;
@@ -1887,6 +2440,8 @@
 
         function wsToMap(mapping)
         {
+            //todo clean previous led ?
+
             //set Grid
             setGrid(mapping.grid.w,mapping.grid.h);
 
@@ -1931,9 +2486,11 @@
                     pushLed(link[2],link[3]);
                 }
             }
+            lastLed=null;
 
             updateViewportTransform();
             drawLedsAndWires();
+            recalculateIndices();
         }
 
         function onMessage(evt,ws)
