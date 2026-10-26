@@ -26,7 +26,7 @@
         }
 
         #control-panel {
-            width: 320px;
+            width: 300px;
             background-color: var(--panel-color);
             padding: 20px;
             box-shadow: 2px 0 10px rgba(0,0,0,0.5);
@@ -71,6 +71,14 @@
         }
 
         button.btn-success:hover { background-color: #3b7a3b; }
+
+        .btn-danger {
+            color: #fff;
+            background-color: #e31515;
+            border-color: #5f0606;
+        }
+
+        button.btn-danger:hover { background-color: #990d0d; }
 
         .control-group {
             display: flex;
@@ -131,6 +139,10 @@
             color: #fff;
             padding: 8px;
             border-radius: 4px;
+        }
+
+        span {
+            padding: 8px;
         }
 
         #canvas-container {
@@ -194,6 +206,16 @@
 
     <div id="control-panel">
         <h2>LED Mapper</h2>
+
+        <div class="control-group">
+            <div class="row-group">
+                <span >Plan</span>
+                <input type="number" id="grid-w" value="200" min="10" max="65000" style="width: 60px;">
+                <span >X</span>
+                <input type="number" id="grid-h" value="100" min="10" max="65000" style="width: 60px;">
+                <button id="btn-apply-size" class="secondary" style="padding: 5px;">Apply</button>
+            </div>
+        </div>
 
         <div class="row" id="rowMode">
             <div class="col">
@@ -373,16 +395,6 @@
             <div>LEDs dans cette ligne : <span id="current-count" class="stat-value">0</span> / 1024</div>
             <div>Total LEDs mappées : <span id="total-count" class="stat-value">0</span></div>
         </div>
-
-        <h3>Dimensions du Plan</h3>
-        <div class="control-group">
-            <div class="row-group">
-                <input type="number" id="grid-w" value="200" min="10" max="65000">
-                <input type="number" id="grid-h" value="100" min="10" max="65000">
-                <button id="btn-apply-size" class="secondary" style="padding: 5px;">Apply</button>
-            </div>
-            
-        </div>
 <!--
         <h3>Outils & Actions</h3>
         <div class="control-group">
@@ -421,20 +433,41 @@
         
         <button id="btn-undo" class="secondary">Annuler (Ctrl+Z)</button>
 -->        
-        <button id="btn-export" style="background-color: #5cb85c; margin-top: auto;">Exporter JSON</button>
-
-        <div class="control-group">
-            <div class="row-group">
-                <span>Load</span>
-                <input type="file" class="form-control" id="input-file" accept=".cxb" >
+        <div class="stat-box">
+            <div class="control-group">
+                <div class="row-group">
+                    <button id="btn-export-cxb" class="btn-danger">Exporter CXB</button>
+                    <button id="btn-export" class="btn-success">Exporter JSON</button>
+                </div>
+            </div>
+            
+            <div class="control-group">
+                <div class="row-group">
+                    <span>Import</span>
+                    <input type="file" class="form-control" id="input-file" accept=".cxb" >
+                </div>
             </div>
         </div>
-
+        <div class="stat-box">
+            <div class="control-group">
+                <div class="row-group">
+                    <span>Carte</span>
+                    <button id="btConnect">Connect</button>
+                    <span id="wsStatus"></span>
+                </div>
+                <div class="row-group">
+                    <span>Led Power:</span>
+                    <input type="number" id="ledPower" value="50" min="0" max="255" style="width: 40px;">
+                </div>
+            </div>
+        </div>
+        <!--
         <div id="instructions">
             <strong>Indicateurs Curseur :</strong><br>
             • Mode <strong>Modifier</strong> : Le pointeur se transforme en <strong>main (pointer)</strong> au survol d'une LED.<br>
             • Pendant le déplacement, il devient une <strong>main agrippante (grabbing)</strong>.
         </div>
+        -->
     </div>
     
     <div id="canvas-container" class="cursor-draw">
@@ -446,10 +479,14 @@
     </div>
 
     <script>
-          
+        function setPan()
+        {
+            manageMode({currentTarget:document.getElementById('btEdit')});
+        }
+
         let activeMode="pan"; //draw, dport, edit, elink, delete, dlink, pan
         function manageMode(e){
-            console.log(e.target.id,e.currentTarget.id);
+            //console.log(e.target.id,e.currentTarget.id);
 
             let id=e.currentTarget.id;
 
@@ -1203,8 +1240,8 @@
                     //selectGraphics.drawEllipse( (x) * POINT_SPACING, (y) * POINT_SPACING, Math.abs(X)*POINT_SPACING,Math.abs(Y)*POINT_SPACING);
                 }
                 else
-                    selectGraphics.drawRect( (x-1) * POINT_SPACING, (y-1) * POINT_SPACING, 
-                                (X+2) * POINT_SPACING, (Y+2) * POINT_SPACING);
+                    selectGraphics.drawRect( (x-0.5) * POINT_SPACING, (y-0.5) * POINT_SPACING, 
+                                (X+1) * POINT_SPACING, (Y+1) * POINT_SPACING);
 
 
 
@@ -1886,6 +1923,7 @@
                     recalculateIndices();
                     drawLedsAndWires();
                 }
+                
 
                 
                 selectionGradiant = null;
@@ -1904,6 +1942,8 @@
                 selectedLedsBeforeDrag = [];
                 drawLedsAndWires();
                 drawSelect();
+
+                recalculateIndices();
             }
 
             isPanning = false;
@@ -2049,7 +2089,8 @@
             }
 
             //save to local storage, and undo data
-            let str=JSON.stringify(mapToJson());
+            let out=mapToJson();
+            let str=JSON.stringify(out);
             localStorage.setItem("map",str);
             //if(undoIndex==0)
             {
@@ -2326,6 +2367,8 @@
             updateStats(); 
             drawLedsAndWires();
             drawSelect();
+            
+            setPan();
         }
 
         function undo() {
@@ -2395,6 +2438,8 @@
             dl.setAttribute("download", "led_mapping.json");
             dl.click();
         });
+
+        document.getElementById('btn-export-cxb').addEventListener('click',function(){CXB.exportDataCXB();});
 
         // Convertisseur de couleur pour le moteur PixiJS (HSL vers Hexadécimal numérique)
         function hslToHex(h, s, l) {
@@ -3036,6 +3081,138 @@
                 //document.body.appendChild(link);
                 link.click();
             }
+
+            static exportDataCXB()
+            {
+                //the idea is to generate a header for byte 43 et 42 to be 0 to data is easy to export
+            
+                let out=new Uint8Array(512);
+                out.fill(0);
+
+                let xMax=gridWidthPoints;//this.xMax+10;
+                let yMax=gridHeightPoints;//this.yMax+10;
+
+                out[4]=(xMax>>8)&0xFF;
+                out[5]=xMax&0xFF;
+                out[6]=(yMax>>8)&0xFF;
+                out[7]=yMax&0xFF;   
+
+                out[289]=148;
+                out[510]=112;
+                //this.parseHeader(out);
+                //console.log(this.byte_42,this.byte_43);
+
+                //this.linkClean();
+
+                let linkCount=0;
+                let dataOutput=new Uint8Array(ports.length*16);
+                //export Output
+                for(let i=0;i<ports.length;i++)
+                {
+                    let o = ports[i];
+                    console.log("output ",i," is ",o.portIndex," at ",o.ptX,o.ptY);
+                    dataOutput[i*16+0]=119; //value for output
+                    dataOutput[i*16+2]=(o.ptX>>8)&0xFF;
+                    dataOutput[i*16+3]=o.ptX&0xFF;
+                    dataOutput[i*16+4]=(o.ptY>>8)&0xFF;
+                    dataOutput[i*16+5]=o.ptY&0xFF;
+                    dataOutput[i*16+6]=o.portIndex;
+                    if(o.ledNext)
+                        linkCount++;
+
+                }
+                //export Point
+
+                let padding=leds.length; //ports.length+  port is inclueded int leds
+
+                padding=16-(padding%16);
+                console.log("Adding a padding of ",padding);
+
+                let dataPoint=new Uint8Array((leds.length-ports.length)*16 + padding*16);
+                for(let i=0;i<leds.length;i++)
+                {
+                    let p = leds[i];
+                    if(p.portIndex!=0)
+                        continue;
+
+                    dataPoint[i*16+0]=85; //value for point
+                    dataPoint[i*16+2]=(p.ptX>>8)&0xFF;
+                    dataPoint[i*16+3]=p.ptX&0xFF;
+                    dataPoint[i*16+4]=(p.ptY>>8)&0xFF;
+                    dataPoint[i*16+5]=p.ptY&0xFF;
+                    if(p.ledNext)
+                        linkCount++;
+                }
+
+                //export Link
+                padding=16-(linkCount%16);
+                console.log("Adding a padding of ",padding);
+
+                let dataLink=new Uint8Array(linkCount*16 + padding*16);
+                let i=0;
+                for(let k in ports)
+                {
+                    let p = ports[k];
+                    if(!p.ledNext)
+                        continue;
+                    dataLink[i*16+0]=170; //value for link
+                    dataLink[i*16+2]=(p.ptX>>8)&0xFF;
+                    dataLink[i*16+3]=p.ptX&0xFF;
+                    dataLink[i*16+4]=(p.ptY>>8)&0xFF;
+                    dataLink[i*16+5]=p.ptY&0xFF;
+
+                    dataLink[i*16+6]=(p.ledNext.ptX>>8)&0xFF;
+                    dataLink[i*16+7]=p.ledNext.ptX&0xFF;
+                    dataLink[i*16+8]=(p.ledNext.ptY>>8)&0xFF;
+                    dataLink[i*16+9]=p.ledNext.ptY&0xFF;
+                    i++;
+                }
+                for(let k in leds)
+                {
+                    let p = leds[k];
+                    if(!p.ledNext)
+                        continue;
+                    dataLink[i*16+0]=170; //value for link
+                    dataLink[i*16+2]=(p.ptX>>8)&0xFF;
+                    dataLink[i*16+3]=p.ptX&0xFF;
+                    dataLink[i*16+4]=(p.ptY>>8)&0xFF;
+                    dataLink[i*16+5]=p.ptY&0xFF;
+
+                    dataLink[i*16+6]=(p.ledNext.ptX>>8)&0xFF;
+                    dataLink[i*16+7]=p.ledNext.ptX&0xFF;
+                    dataLink[i*16+8]=(p.ledNext.ptY>>8)&0xFF;
+                    dataLink[i*16+9]=p.ledNext.ptY&0xFF;
+                    i++;
+                }
+
+                console.log(dataOutput);
+                console.log(dataPoint);
+                console.log(dataLink);
+
+                let dataArrays=[out,dataOutput,dataPoint,dataLink];
+                // Get the total length of all arrays.
+                let length = 0;
+                dataArrays.forEach(item => {
+                    length += item.length;
+                });
+
+                // Create a new array with total length and merge all source arrays.
+                let mergedArray = new Uint8Array(length);
+                let offset = 0;
+                dataArrays.forEach(item => {
+                mergedArray.set(item, offset);
+                offset += item.length;
+                });
+
+                //let binArray=new Uint8Array(data);
+                const blobData = new Blob([mergedArray.buffer],{type:'application/octet-stream'});
+                const url = window.URL.createObjectURL(blobData);
+                const link = document.createElement('a');
+                link.href = url;
+                link.setAttribute('download', ('ledMapper.cxb'));
+                //document.body.appendChild(link);
+                link.click();
+            }
         }
 
         //File
@@ -3059,6 +3236,10 @@
     </script>
 
     <script>
+
+        $("#ledPower").on("change",e => {if(ws) ws.send(JSON.stringify({ledPower:$(e.target).val()}))});
+        $("#ledPower").on("mousewheel",e => {if(ws) ws.send(JSON.stringify({ledPower:$(e.target).val()}))});
+
         let wsFullUpdateTimeout;
         function wsFullUpdate()
         {
@@ -3079,7 +3260,7 @@
             if(ws)
                 ws.send(JSON.stringify(data));
                 */
-            wsUpdate();
+            wsUpdate({fullUpdate:1});
         }
 
         let lastOptGen=0;
@@ -3111,7 +3292,7 @@
             
             if(wsFullUpdateTimeout)
                 clearTimeout(wsFullUpdateTimeout);
-            if(!opt)
+            if(opt.fullUpdate)
             {
                 //console.log("settimeout");
                 wsFullUpdateTimeout=setTimeout(wsFullUpdate,1000);
@@ -3121,6 +3302,11 @@
         function jsonToMap(mapping)
         {
             //todo clean previous led ?
+            //clear
+            leds=[];
+            ports.forEach(p => ledsGraphics.removeChild(p.label));
+            ports=[];
+
 
             //set Grid
             setGrid(mapping.grid.w,mapping.grid.h);
@@ -3200,7 +3386,21 @@
         	
         	if(ws.reconnect>0)
         		setTimeout(function(){connectWS(ws.url,ws.reconnect-1)},5000);
+
+            $("#wsStatus").html("Disconnected");
+            $("#wsStatus").removeClass("btn-success");
+            $("#wsStatus").addClass("btn-danger");
+            $("#btConnect").show();
+        }
+
+        function onOpen(evt,ws){
+            $("#wsStatus").html("Connected"); 
+            $("#wsStatus").removeClass("btn-danger");
+            $("#wsStatus").addClass("btn-success");
+
+            $("#btConnect").hide(); 
             
+            wsUpdate(); //todo check if we keep localstorage or device data ?
         }
 
         let ws;
@@ -3213,7 +3413,7 @@
                 let websocket = new WebSocket(wsUri);
                 try {
                     websocket.binaryType = "arraybuffer";//"blob";//
-                    websocket.onopen = function(evt) { ws=this; wsUpdate(); };
+                    websocket.onopen = function(evt) { ws=this; onOpen(evt,websocket); };
                     websocket.onclose = function(evt) {  websocket.reconnect=reconnect; onClose(evt,websocket) };
                     websocket.onmessage = function(evt) {  websocket.reconnect=10; onMessage(evt,websocket) };
                 } catch(exception) {
@@ -3234,8 +3434,8 @@
         if(location.protocol === "file:")
             //connectWS("wss://pvsweb.iotlan.fr/ed",10);
             //connectWS("ws://192.168.22.116:8081/ed",10);
-            //connectWS("ws://localhost:8081/ed",10);
-            console.log("no ws connect");
+            connectWS("ws://localhost:8081/ed",10);
+            //console.log("no ws connect");
         else
             connectWS(prefix+location.host+location.pathname+"ed",10);
 
