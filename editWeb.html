@@ -241,9 +241,14 @@
                                     </table>
                                 </div>
                                 <div class="form-group row">
-                                    <label for="inputSize" class="col-sm-8 col-form-label">Offset Box</label>
+                                    <label for="offsetPort" class="col-sm-8 col-form-label">Offset Box</label>
                                     <div class="col-sm-4 p-0">
                                         <input type="number" class="form-control" id="offsetPort" value="0" min="1" max="200" >
+                                    </div>
+
+                                    <label for="inputSize" class="col-sm-8 col-form-label">VLAN</label>
+                                    <div class="col-sm-4 p-0">
+                                        <input type="number" class="form-control" id="vlan" value="0" min="1" max="4096" >
                                     </div>
                                 </div>
                                 <div class="form-group row">
@@ -548,7 +553,7 @@
 
             show=true;
 
-            constructor(file,offsetX,offsetY,offsetP)
+            constructor(file,offsetX,offsetY,offsetP,vlan)
             {
                 if(!file)
                     return;
@@ -563,6 +568,7 @@
                 this.offsetX=0;
                 this.offsetY=0;
                 this.offsetP=0;
+                this.vlan=0;
 
                 if(offsetX && offsetY);
                 {
@@ -573,6 +579,8 @@
                 if(offsetP)
                     this.offsetP=offsetP;
 
+                if(vlan)
+                    this.vlan=vlan;
                 
                 CXB.list.push(this);
 
@@ -605,6 +613,7 @@
                 this.jqPanel.find("#OffsetX").val(this.offsetX);
                 this.jqPanel.find("#OffsetY").val(this.offsetY);
                 this.jqPanel.find("#offsetPort").val(this.offsetP/8);
+                this.jqPanel.find("#vlan").val(this.vlan);
 
                 $("#pannels").append(this.jqPanel);
 
@@ -650,6 +659,14 @@
                     console.log("OffsetPort",this.offsetP);
                     
                 }
+
+                if(e.target.id=="vlan")
+                {
+                    this.vlan=parseInt($(e.target).val());
+                    console.log("vlan",this.vlan);
+                }
+
+
                 this.save();
             }
 
@@ -1025,6 +1042,8 @@
                     options[fileName].offsetX=this.list[i].offsetX;
                     options[fileName].offsetY=this.list[i].offsetY;
                     options[fileName].offsetP=this.list[i].offsetP;
+
+                    options[fileName].vlan=this.list[i].vlan;
                 }
                 
                 localStorage.setItem("cxbList",JSON.stringify(out));
@@ -1048,7 +1067,9 @@
                         let offsetX=options[fileName].offsetX;
                         let offsetY=options[fileName].offsetY;
                         let offsetP=options[fileName].offsetP;
-                        let c = new CXB({name:fileName},offsetX,offsetY,offsetP);
+                        let vlan=options[fileName].vlan;
+                        let c = new CXB({name:fileName},offsetX,offsetY,offsetP,vlan);
+                        
                         c.loadLocalStorage();
                     }
                 }
@@ -1138,6 +1159,14 @@
                     dataOutput[i*16+4]=(o.y>>8)&0xFF;
                     dataOutput[i*16+5]=o.y&0xFF;
                     dataOutput[i*16+6]=o.o;
+
+                    //encode vlan 
+                    if(this.vlan>0)
+                    {
+                        dataOutput[i*16+10]=21; //802.1Q => 21
+                        dataOutput[i*16+11]=this.vlan; //limit to 256 first ones ?
+                    }
+
                     if(o.link)
                         linkCount++;
 
@@ -1183,6 +1212,7 @@
                     dataLink[i*16+7]=p.link.x&0xFF;
                     dataLink[i*16+8]=(p.link.y>>8)&0xFF;
                     dataLink[i*16+9]=p.link.y&0xFF;
+
                     i++;
                 }
                 for(let k in this.points)
@@ -1235,6 +1265,8 @@
 
                     let out=numArray2[c*16+6];
 
+                    
+
                     if(	numArray2[c*16] == 85)
                     {
                         //console.log("Point");
@@ -1243,7 +1275,14 @@
                     else if(	numArray2[c*16] == 119)
                     {
                         //console.log("output");
-                        this.addOutput(x1,y1,out);
+                        if(out>0)
+                            this.addOutput(x1,y1,out);
+                        
+                        if(numArray2[c*16+10]==21)
+                        {
+                             this.vlan=numArray2[c*16+11];
+                        }
+
                     }
                     else if(	numArray2[c*16] == 170)
                     {
@@ -1382,7 +1421,7 @@
                     let count=0;
                     let needCorrection=false;
                     outOrder.push(o);
-                    while(p && count<1024)
+                    while(p && count<=1024)
                     {
                         outOrder.push(p);
 						
@@ -1488,6 +1527,7 @@
                     }
 
                     jqTr.find("#outPortID").html(Math.floor(d[i].id/8)+1+"."+((d[i].id-1)%8+1) +portOffset+" - ("+this.outputs[d[i].idx].x+","+this.outputs[d[i].idx].y+")" );
+                    jqTr.find("#vlan").val(this.vlan);
                     jqTr.find("#outCount").html(d[i].count);
                     jqTr.show();
                     jqBody.append(jqTr);
@@ -1501,12 +1541,14 @@
                 console.log("Export ALL");
 
                 let cxbAll = new CXB();
-                cxbAll.filename="merge";
+                cxbAll.filename="merge_"+(new Date()).toLocaleString()
 
                 for(let cIdx in CXB.list)
                 {
                     let cxb = CXB.list[cIdx];
-                    console.log(cxb.file,cxb.offsetX,cxb.offsetY,cxb.offsetP);
+                    console.log(cxb.file,cxb.offsetX,cxb.offsetY,cxb.offsetP,cxb.vlan);
+
+                    cxbAll.vlan=cxb.vlan; //toto check ?
 
                     for(let i in cxb.points)
                     {
