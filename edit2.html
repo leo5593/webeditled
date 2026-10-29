@@ -5,8 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LED Mapping Tool - WebGL Fix Curseur</title>
     <!-- Chargement de PixiJS v7 pour un rendu WebGL ultra-rapide (50k+ LEDs) -->
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/7.4.2/pixi.min.js"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+
+    <script src="pixi-7.4.2.min.js"></script>
+    <script src="jquery-3.7.1.min.js"></script>
+
     <style>
         :root {
             --bg-color: #1e1e1e;
@@ -389,7 +394,13 @@
 
         </div>
 
-        
+        <div class="control-group">
+            <div class="row-group">
+                <span >Change ID</span>
+                <input type="number" id="portIndex" value="" min="1" max="255" style="width: 60px;">
+            </div>
+        </div>
+
         <div class="stat-box">
             <div>Ligne (Univers) Actuelle : <span id="current-line-txt" class="stat-value">1</span></div>
             <div>LEDs dans cette ligne : <span id="current-count" class="stat-value">0</span> / 1024</div>
@@ -471,7 +482,7 @@
     </div>
     
     <div id="canvas-container" class="cursor-draw">
-        <div id="statusBar">
+        <div id="statusBar" >
             <div>Index Grille : <span id="coord-txt" class="stat-value">X: 0, Y: 0</span></div>
             <div>Zoom : <span id="zoom-txt" class="stat-value">40%</span></div>
             <div>Sel : <span id="sel-txt" class="stat-value"></span></div>
@@ -522,6 +533,19 @@
             else if(id.startsWith("btTrans"))
             {
                 //todo manage transformation
+                if(id=="btTransRCW")
+                    rotateClock();
+                else if(id=="btTransRTW")
+                    rotateTrig();
+                else if(id=="btTransExpand")
+                    scaleExpand();
+                else if(id=="btTransContract")
+                    scaleContract();
+                else if(id=="btTransSymH")
+                    symH();
+                else if(id=="btTransSymV")
+                    symV();
+
                 return;
             }
             
@@ -670,6 +694,29 @@
         }
         $("#rowMode").find("button").on("click",manageMode);
 
+        function portIndexEvent(e)
+        {
+            
+            let val = $(e.target).val();
+            portIndexChange(selectedLed,val);
+        }
+
+        function portIndexSet(val)
+        {
+            if(val==0)
+            {
+                $("#portIndex").prop('disabled', true);
+                $("#portIndex").val("");
+            }
+            else
+            {
+                $("#portIndex").prop('disabled', false);
+                $("#portIndex").val(val);
+            }
+                
+        }
+
+        $("#portIndex").on("change",portIndexEvent);
 
     </script>
 
@@ -715,7 +762,7 @@
 
         let positionCopy = null;
         let selectedCopy = null;
-        let pasteStep = 0;
+        let pasteStep = false;
 
         // Éléments DOM
         const currentLineTxt = document.getElementById('current-line-txt');
@@ -1109,56 +1156,78 @@
                 let count=0;
 
                 let limit1=Math.max(1/(a*a),1/(b*b));
-                limit=Math.abs(1+a-b)/(a*b); //Math.max(limit1,0.05)*1.1;
+                limit=(1+Math.abs(a-b))/Math.sqrt(a*b); //Math.max(limit1,0.05)*1.1;
+
+                console.log("Limit",1+Math.abs(a-b),a*b);
 
                 //compute angle base on square position
                 //only 1/4
                 let angleList=[];
                 let y=sy;
-                let px=Math.ceil(cx)
+                let px=Math.ceil(cx);
+                let py=Math.ceil(cy);
                 //let x=Math.ceil(cx);
-                for(;y<=sy+b;y++)
+
+
+                let delta=0.30;
+                for(let x=px;x<=px+a;x++) 
                 {
-                    let matched=false;
-                    let prevD=0;
-                    for(let x=px;x<=ex;x++) 
+                    //let alpha = Math.atan(a/(x-cx));
+
+
+                    //droite a partir du centre
+                    //y = m*x + c;
+                    let ye=cy - b*Math.sqrt(1-(x-cx)*(x-cx)/(a*a));
+
+                    let y=Math.round(ye);
+                    let xe=cx + a*Math.sqrt(1-(y-cy)*(y-cy)/(b*b));
+                    
+                    //if(Math.round(xe)>X)
+                    //    x=Math.round(xe);
+
+                    let d=(x-cx)*(x-cx)/(a*a)+(y-cy)*(y-cy)/(b*b);
+
+                    console.log(x,y,'elipse',xe,ye,'diff',ye-y,'d',d);
+                    if(Math.abs(ye-y)<delta)
                     {
-                        //let alpha = Math.atan(a/(x-cx));
-
-                        let d=(x-cx)*(x-cx)/(a*a)+(y-cy)*(y-cy)/(b*b);
-                        //d=(x-cx)*(x-cx)/(a*a);
-                        //d=Math.sqrt(d);
-                        console.log("Angle",y,x,1-limit*0.5,d,1+limit,d-prevD,(x-cx)*(x-cx)/(a*a),(y-cy)*(y-cy)/(b*b));
-                        if( 1-limit*0.5<d && d<=1+limit)
+                        if(out.at(-1).y==y &&  out.at(-1).ye-y<0)//Math.abs(out.at(-1).d-1)>Math.abs(d-1))
                         {
-                            console.log("ok");
-                            //angleList.push(alpha);
-                            //out.push({x:cx, y:cy});
-                            out.push({x:x, y:y});
-                            //out.push({x:cx, y:cy});
-
-                            px=x-1; //ext point will be at least around this one
-                            matched=true;
-                            prevD=d;
+                            out.pop();
+                            console.log("pop");
                         }
-                        else if(matched)
-                            break; //exit when one or more have been found
-                        else if(d>1 && prevD>0 && prevD<d)
-                            break;
-
-                        prevD=d;
+                        out.push({x:x,y:y,d:d,ye:ye});
                     }
-                
-                    /*
-                    let alpha = Math.atan((cy-y)/a);
-                    console.log("Angle",y,x,alpha);
-                    angleList.push(alpha);
-
-                    out.push({x:cx, y:cy});
-                    out.push({x:x, y:y});
-                    out.push({x:cx, y:cy});
-                    */
+                    if(y>=Math.ceil(cy-b/2))
+                        break;
                 }
+                console.log("swap");
+                for(let y=Math.ceil(cy-b/2);y<=py;y++) 
+                {
+                    //let alpha = Math.atan(a/(x-cx));
+
+
+                    //droite a partir du centre
+                    //y = m*x + c;
+                    //let ye=cy - b*Math.sqrt(1-(x-cx)*(x-cx)/(a*a));
+                    let xe=cx + a*Math.sqrt(1-(y-cy)*(y-cy)/(b*b));
+
+                    let x=Math.ceil(xe);
+                    let ye=cy - b*Math.sqrt(1-(x-cx)*(x-cx)/(a*a));
+
+                    let d=(x-cx)*(x-cx)/(a*a)+(y-cy)*(y-cy)/(b*b);
+
+                    console.log(x,y,'elipse',xe,ye,'diff',xe-x,'d',d);
+                    //if(Math.abs(xe-x)<delta)
+
+                        if(out.at(-1).y==y &&  out.at(-1).ye-y<0)//Math.abs(out.at(-1).d-1)>Math.abs(d-1))
+                        {
+                            out.pop();
+                            console.log("pop");
+                        }
+
+                        out.push({x:x,y:y,d:d,xe:xe});
+                }
+                console.log(out);
 
                 //todo mirror 1/4 => 1/2 => 1/1
 
@@ -1612,7 +1681,7 @@
                 drawSelect();
             }
 
-            if(selectedCopy && pasteStep==1)
+            if(selectedCopy && pasteStep==true)
             {
                 positionCopy={x:ptX,y:ptY};
                 drawSelect();
@@ -1651,10 +1720,17 @@
             if (e.button === 0) {
                 if(selectedCopy && pasteStep==1)
                 {
-                    selectedCopy.forEach(led => pushLed(led.x + positionCopy.x, led.y + positionCopy.y) );
+                    //selectedCopy.forEach(led => pushLed(led.x + positionCopy.x, led.y + positionCopy.y) );
+                    for(let i in selectedCopy)
+                    {
+                        let led = selectedCopy[i];
+                        console.log(led);
+                        pushLedLinked(led.x + positionCopy.x,led.y+ positionCopy.y,(led.toX!=null)?(led.toX+ positionCopy.x):null,(led.toY!=null)?(led.toY+ positionCopy.y):null);
+                    }
+                    
                     //selectedCopy=null;
                     positionCopy=null;
-                    pasteStep=0;
+                    pasteStep=false;
                     recalculateIndices();
                     drawLedsAndWires();
                 }
@@ -1807,6 +1883,7 @@
 
                             updateLink(target);                           
                         }
+
                         if(selectedLed)
                         {
                             selectedLed.selected=null;
@@ -1815,6 +1892,7 @@
                         linkTarget=null;
                         //drawLedsAndWires();
                         drawSelect();
+                        recalculateIndices();
                     }
                     else
                     {
@@ -1923,8 +2001,13 @@
                     recalculateIndices();
                     drawLedsAndWires();
                 }
-                
 
+                if(selectedLed && selectedLed.portIndex>0)
+                {
+                    portIndexSet(selectedLed.portIndex);
+                }
+                else    
+                    portIndexSet(0);
                 
                 selectionGradiant = null;
                 selectionBox = null;
@@ -2005,15 +2088,41 @@
         });
         */
         // --- ALGORITHMES & LOGIQUE MÉTIER ---
-        function pushPort(ptX, ptY) {
+
+        function portIndexChange(port,val)
+        {
+            if(!port || port.portIndex==0)
+                return;
+
+            ledsGraphics.removeChild(port.label);
+            port.portIndex=val;
+            port.lineIndex=val;
+
+            port.label = new PIXI.Text(port.portIndex, {
+                fontFamily: 'Arial',
+                fontSize: 18,
+                fill: 0xffffff
+            });
+            ledsGraphics.addChild(port.label);
+
+            recalculateIndices();
+            drawLedsAndWires();
+        }
+
+        function pushPort(ptX, ptY, portIndex) {
             //port is not linked to prev
             lastLed=null;
             //add Led
             pushLed(ptX,ptY);
             const port = leds.at(-1);
-            let portIndex=1;
-            if(ports.length>0)
+            ///let portIndex=1;
+            console.log(portIndex,ports.length);
+            if(portIndex==undefined && ports.length==0)
+                portIndex=1;
+            if(portIndex==undefined && ports.length>0)
                 portIndex=ports.at(-1).portIndex+1;
+
+            console.log(portIndex);
 
             port.portIndex=portIndex;
             port.lineIndex=portIndex;
@@ -2030,6 +2139,36 @@
             ledsGraphics.addChild(port.label);
         }
 
+        function pushLedLinked(ptX, ptY, toX, toY)
+        {
+            console.log(ptX,ptY,toX,toY);
+            const from = leds.find(l => l.ptX === ptX && l.ptY === ptY && l.lineIndex==0);
+            
+            if(!from)
+            {
+                lastLed=null;
+                pushLed(ptX,ptY);
+            }
+            else
+                lastLed=from;
+            
+            if(toX)
+            {
+                const to = leds.find(l => l.ptX === toX && l.ptY === toY && l.lineIndex==0); //todo check limit lineIndex shearch
+            
+                if(to)
+                {
+                    //link
+                    lastLed.ledNext=to;
+                    to.ledPrev=lastLed;   
+                }
+                else
+                    pushLed(toX,toY);
+            }
+
+            lastLed=null;
+        }
+
         function pushLed(ptX, ptY) {
             if (ptX < 0 || ptX >= gridWidthPoints || ptY < 0 || ptY >= gridHeightPoints) return;
             //const l= leds.some(l => l.ptX === ptX && l.ptY === ptY);
@@ -2037,7 +2176,29 @@
             if (target)
             {
                 if(!lastLed)
+                {
                     lastLed=target;
+                    if(target.ledNext && !target.ledPrev && target.portIndex==0)
+                    {
+                        //reverse order 
+                        console.log("Set lastLed reverse order");
+
+                        //head beacome tail
+                        let s = target;
+                        let p=null;
+                        while(s)
+                        {
+                            s.ledPrev=s.ledNext;
+                            s.ledNext=p;
+                            p=s;
+                            s=s.ledPrev;
+                            console.log(p);
+                        }
+                        updateLink(p);
+                    }
+                    //else if(target.ledNext)
+
+                }
                 return;
             }
 
@@ -2105,6 +2266,176 @@
             //console.log(undoData.map(d => d.length));
 
             updateStats();
+        }
+
+        function getSelectionCenter(selected)
+        {
+            if(selected.length==0)
+                return null;
+
+            
+            let xMin=selected[0].ptX,xMax=selected[0].ptX,yMin=selected[0].ptY,yMax=selected[0].ptY;
+
+            for(let i in selected)
+            {
+                let l=selected[i];
+                if(xMin>selected[i].ptX)
+                    xMin=selected[i].ptX;
+                else if(xMax<selected[i].ptX)
+                    xMax=selected[i].ptX;
+
+                if(yMin>selected[i].ptY)
+                    yMin=selected[i].ptY;
+                else if(yMax<selected[i].ptY)
+                    yMax=selected[i].ptY;
+            }
+
+            let x=((xMax+xMin)/2);
+            let y=((yMax+yMin)/2);
+			
+            return {x:x,y:y};
+        }
+
+        function symH()
+        {
+            let selected=leds.filter(l => l.selected);
+            
+            let ref=getSelectionCenter(selected);
+
+            if(!ref)
+                return;
+            //let ref=this.getTopLeft();
+            //let ref=this.getBottomRight();
+            
+            for(let i in selected)
+            {
+                let p = selected[i];
+                let x = p.ptX;
+                let y = p.ptY;
+                
+                //p.ptX = ref.x-y+ref.y;
+                p.ptY = ref.y+(ref.y-y);
+            
+            }
+            
+            recalculateIndices();
+            drawLedsAndWires();
+            drawSelect();
+        }
+
+        function symV()
+        {
+            let selected=leds.filter(l => l.selected);
+            
+            let ref=getSelectionCenter(selected);
+
+            if(!ref)
+                return;
+            //let ref=this.getTopLeft();
+            //let ref=this.getBottomRight();
+            
+            for(let i in selected)
+            {
+                let p = selected[i];
+                let x = p.ptX;
+                let y = p.ptY;
+                
+                //p.ptX = ref.x-y+ref.y;
+                p.ptX = ref.x+(ref.x-x);
+            
+            }
+            
+            recalculateIndices();
+            drawLedsAndWires();
+            drawSelect();
+        }
+
+        function rotateClock()
+        {
+            let selected=leds.filter(l => l.selected);
+            
+            let ref=getSelectionCenter(selected);
+
+            if(!ref)
+                return;
+            //let ref=this.getTopLeft();
+            //let ref=this.getBottomRight();
+
+            ref.x=Math.round(ref.x);
+            ref.y=Math.round(ref.y);
+            
+            for(let i in selected)
+            {
+                let p = selected[i];
+                let x = p.ptX;
+                let y = p.ptY;
+                
+                p.ptX = (ref.x-y+ref.y);
+                p.ptY = (ref.y+x-ref.x);
+            
+            }
+            
+            recalculateIndices();
+            drawLedsAndWires();
+            drawSelect();
+        }
+
+        function rotateTrig()
+        {
+            let selected=leds.filter(l => l.selected);
+            
+            let ref=getSelectionCenter(selected);
+            if(!ref)
+                return;
+
+            ref.x=Math.round(ref.x);
+            ref.y=Math.round(ref.y);
+            
+            for(let i in selected)
+            {
+                let p = selected[i];
+                let x = p.ptX;
+                let y = p.ptY;
+                
+                p.ptX = ref.x+y-ref.y;
+                p.ptY = ref.y-x+ref.x;	
+                
+            }
+            
+            recalculateIndices();
+            drawLedsAndWires();
+            drawSelect();
+        }
+
+        function scaleLed(size)
+        {
+            let selected=leds.filter(l => l.selected);
+            
+            let ref=getSelectionCenter(selected);
+            if(!ref)
+                return;
+            
+            for(let i in selected)
+            {
+                let p = selected[i];
+                
+                p.ptX = size*p.ptX + ref.x*(1-size);
+                p.ptY = size*p.ptY + ref.y*(1-size);
+            }
+            
+            recalculateIndices();
+            drawLedsAndWires();
+            drawSelect();
+        }
+
+        function scaleExpand()
+        {
+            scaleLed(2);
+        }
+
+        function scaleContract()
+        {
+            scaleLed(0.5);
         }
 
         function updateStats() {
@@ -2228,6 +2559,7 @@
 
         function selectAll(e)
         {
+            //console.log(e);
             e.preventDefault();
             if(lastLed)
             {
@@ -2345,6 +2677,10 @@
 
         function esc()
         {
+
+            if(lastLed==null)
+                setPan();
+
             
             if(selectedLed && linkTarget && linkTarget.prevTarget)
             {
@@ -2368,7 +2704,7 @@
             drawLedsAndWires();
             drawSelect();
             
-            setPan();
+            
         }
 
         function undo() {
@@ -2398,7 +2734,9 @@
         function copy(e) {
             selectedCopy = leds.filter(l => l.selected).map(l => ({
                             x: l.ptX,
-                            y: l.ptY
+                            y: l.ptY,
+                            toX : (l.ledNext)?l.ledNext.ptX:null,
+                            toY : (l.ledNext)?l.ledNext.ptY:null,
                         }));
             leds.forEach(l => l.selected = false);
             let minX=8000;
@@ -2415,13 +2753,21 @@
                 let l=selectedCopy[idx];
                 l.x-=minX;
                 l.y-=minY;
+                if(l.toX)
+                {
+                    l.toX-=minX;
+                    l.toY-=minY;
+                }
             }
-            pasteStep=0;
+            
+            //todo check if link are present in selection ?
+
+            pasteStep=false;
         }
 
         function paste(e) {
 
-            pasteStep=1;
+            pasteStep=true;
 
             //drawSelect();
         }
@@ -2476,8 +2822,8 @@
                 }
                 //mapping[ports[i].portIndex]=portArray.map(l => ({x:l.ptX,y:l.ptY}));
                 //mapping[ports[i].portIndex].unshift({x:ports[i].ptX,y:ports[i].ptY,p:ports[i].portIndex});
-                mapping[ports[i].portIndex]=portArray.map(l => ([l.ptX,l.ptY]));
-                mapping[ports[i].portIndex].unshift([ports[i].ptX,ports[i].ptY,ports[i].portIndex]);
+                mapping[i]=portArray.map(l => ([l.ptX,l.ptY]));
+                mapping[i].unshift([ports[i].ptX,ports[i].ptY,ports[i].portIndex]);
             }
 
             //mapping.unmap=leds.filter(l => (l.lineIndex==0)).map(l => ({x:l.ptX,y:l.ptY,X:(l.ledNext)?l.ledNext.ptX:undefined,Y:(l.ledNext)?l.ledNext.ptY:undefined}));
@@ -2921,10 +3267,11 @@
                 {
                     let p = this.outputs[idx];
 
-                    pushPort(p.x,p.y);
-                    let o=ports.at(-1);
-                    o.portIndex=p.o;  //todo move to function
-                    o.lineIndex=p.o;
+                    pushPort(p.x,p.y,p.o);
+                    //let o=ports.at(-1);
+                    //portIndexChange(o,p.o);
+                    //o.portIndex=p.o;  //todo move to function
+                    //o.lineIndex=p.o;
 
                     let l = p.link;
                     while(l)
@@ -3237,8 +3584,8 @@
 
     <script>
 
-        $("#ledPower").on("change",e => {if(ws) ws.send(JSON.stringify({ledPower:$(e.target).val()}))});
-        $("#ledPower").on("mousewheel",e => {if(ws) ws.send(JSON.stringify({ledPower:$(e.target).val()}))});
+        $("#ledPower").on("change",e => {if(ws) ws.send(JSON.stringify({ledPower:parseInt($(e.target).val())}))});
+        $("#ledPower").on("mousewheel",e => {if(ws) ws.send(JSON.stringify({ledPower:parseInt($(e.target).val())}))});
 
         let wsFullUpdateTimeout;
         function wsFullUpdate()
@@ -3292,7 +3639,7 @@
             
             if(wsFullUpdateTimeout)
                 clearTimeout(wsFullUpdateTimeout);
-            if(opt.fullUpdate)
+            if(opt && opt.fullUpdate)
             {
                 //console.log("settimeout");
                 wsFullUpdateTimeout=setTimeout(wsFullUpdate,1000);
@@ -3321,10 +3668,10 @@
                         let l=port[idx];
                         if(idx==="0" && l.length==3)
                         {
-                            pushPort(l[0],l[1]);
-                            let o=ports.at(-1);
-                            o.portIndex=l[2];  //todo move to function
-                            o.lineIndex=l[2];
+                            pushPort(l[0],l[1],l[2]);
+                            // let o=ports.at(-1);
+                            // o.portIndex=l[2];  //todo move to function
+                            // o.lineIndex=l[2];
                             
                         }
                         else 
@@ -3349,7 +3696,16 @@
                 
                 if(link.length===4)
                 {
-                    pushLed(link[2],link[3]);
+                    let to=leds.find(l => l.ptX === link[2] && l.ptY === link[3] && l.lineIndex==0);
+
+                    if(to)
+                    {
+                        //link
+                        lastLed.ledNext=to;
+                        to.ledPrev=lastLed;   
+                    }
+                    else
+                        pushLed(link[2],link[3]);
                 }
             }
             lastLed=null;
@@ -3367,8 +3723,8 @@
                 let data = JSON.parse(evt.data);
                 console.log(data);
 
-                if(data.mapping)
-                    jsonToMap(data.mapping);
+                //if(data.mapping)
+                //    jsonToMap(data.mapping); //Todo ask import data from device 
 
             }
             else //binary data
@@ -3437,7 +3793,7 @@
             connectWS("ws://localhost:8081/ed",10);
             //console.log("no ws connect");
         else
-            connectWS(prefix+location.host+location.pathname+"ed",10);
+            connectWS(prefix+location.host+location.pathname.slice(0, location.pathname.lastIndexOf("/")+1)+"ed",10);
 
     </script>
     <script>
