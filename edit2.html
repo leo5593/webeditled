@@ -463,7 +463,7 @@
                 </div>
             </div>
         </div>
-        <div class="stat-box">
+        <div class="stat-box" id="boxDiv">
             <div class="control-group">
                 <div class="row-group">
                     <span>Carte</span>
@@ -1985,11 +1985,19 @@
 
                             //check if target is among previous
                             let s = selectedLed;
+                            let max=0;
                             while(s)
                             {
                                 if(s==target)
                                     return ;
                                 s=s.ledPrev;
+                                max++;
+                                if(max>2048)
+                                {
+                                    console.log(s);
+                                    console.log("Loop Error");
+                                    return ;
+                                }
                             }
                             //if(target.lineIndex!=0 && target.lineIndex == selectedLed.lineIndex && target.ledIndex<selectedLed.ledIndex)
                             //    return ; //can't connect to itself, avoid loop to review with check if target is previous
@@ -2041,19 +2049,21 @@
                             target.ledPrev=selectedLed;
                             selectedLed.ledNext = target;
 
-                            updateLink(target);     
-                            saveData();                      
+                            //updateLink(target);     
+                            //saveData();                      
                         }
 
                         if(selectedLed)
                         {
+                            updateLink(selectedLed);
                             selectedLed.selected=null;
                             selectedLed=null;
+                            saveData(); 
                         }
                         linkTarget=null;
                         //drawLedsAndWires();
                         drawSelect();
-                        
+                        wsUpdate();
                     }
                     else
                     {
@@ -2687,7 +2697,7 @@
 
                 out+=ports[i].portIndex+"."+ports[i].portLed+"\n";
 
-                let jqItem=$("<div class='stat-value-over'>P"+ports[i].portIndex+"."+ports[i].portLed+"  "+(ports[i].portName?ports[i].portName:"")+"</div>");
+                let jqItem=$("<div class='stat-value-over'>P"+ports[i].portIndex+"."+ports[i].portLed+"&nbsp;&nbsp;&nbsp;"+(ports[i].portName?ports[i].portName:"")+"</div>");
                 jqItem.data("portID",ports[i].portIndex);
                 jqItem.on("click",e => zoomToPort($(e.target).data("portID")));
                 $("#port-list").append(jqItem);
@@ -3941,7 +3951,7 @@
 
     </script>
 
-    <script>
+    <script id="wledScript">
 
         let wsWled;
         let wledInfo;
@@ -4072,7 +4082,7 @@
             }
         }
 
-        function wledConnect(e)
+        function wledConnect(addr)
         {
             if(wsWled)
             {
@@ -4081,11 +4091,11 @@
                 return;
             }
 
-            let wledMdns=$("#wledAddr").val();
+            //let wledAddr=$("#wledAddr").val();
 
             if ("WebSocket" in window)
             {	
-                let websocket = new WebSocket("ws://"+wledMdns+".local/ws");
+                let websocket = new WebSocket("ws://"+addr+"/ws");
                 try {
                     websocket.binaryType = "arraybuffer";//"blob";//
                     websocket.onopen = function(evt) { wsWled=this; $("#btConnectWled").html("Disconnect");$("#btConnectWled").addClass("btn-danger"); };
@@ -4102,7 +4112,33 @@
             }
         }
 
-        $("#btConnectWled").on("click",wledConnect);
+        function wledCheck()
+        {
+            if(wsWled)
+            {
+                wsWled.close();
+                wsWled=null;
+                return;
+            }
+
+            let wledAddr=$("#wledAddr").val();
+
+            $.get("http://"+wledAddr+"/json/info", function(data, status){
+                console.log(data,status);
+                if(status=="success")
+                    wledConnect(wledAddr);
+            });
+
+            $.get("http://"+wledAddr+".local/json/info", function(data, status){
+                console.log(data,status);
+                if(status=="success")
+                    wledConnect(wledAddr+".local");
+                
+            });
+           
+        }
+
+        $("#btConnectWled").on("click",wledCheck);//wledConnect);
 
 
 
@@ -4388,12 +4424,15 @@
         let prefix="ws://";
         console.log(location);
         if (window.location.protocol == "https:")
+        {
             prefix="wss://";
+
+        } 
         if(location.protocol === "file:")
             //connectWS("wss://pvsweb.iotlan.fr/ed",10);
             //connectWS("ws://192.168.22.116:8081/ed",10);
-            connectWS("ws://localhost:8081/ed",10);
-            //console.log("no ws connect");
+            //connectWS("ws://localhost:8081/ed",10);
+            console.log("no ws connect");
         else
             connectWS(prefix+location.host+location.pathname.slice(0, location.pathname.lastIndexOf("/")+1)+"ed",10);
 
