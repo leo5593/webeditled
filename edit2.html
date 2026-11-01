@@ -473,8 +473,33 @@
                     <span>Led Power:</span>
                     <input type="number" id="ledPower" value="50" min="0" max="255" style="width: 40px;">
                 </div>
+                <div class="row-group">
+                    <span>Led Test Interval :</span>
+                    <input type="number" id="ledTestInterval" value="50" min="1" max="1024" style="width: 40px;">
+                    <button id="btTestInterval">Test</button>
+                </div>
             </div>
         </div>
+
+        <div class="stat-box">
+            <div class="control-group">
+                <div class="row-group">
+                    <span>WLED:</span>
+                    <input type="text" id="wledAddr" value="wled-le-p5-000" style="width: 80px;">
+                    <button id="btConnectWled">Connect</button>
+                </div>
+                <div class="row-group">
+                    <span>WLed Power:</span>
+                    <input type="number" id="wledPower" value="50" min="0" max="255" style="width: 40px;">
+                </div>
+                <div class="row-group">
+                    <span>WLed Test Interval :</span>
+                    <input type="number" id="WledTestInterval" value="50" min="1" max="1024" style="width: 40px;">
+                </div>
+                <span id="wledData"></span>
+            </div>
+        </div>
+
         <!--
         <div id="instructions">
             <strong>Indicateurs Curseur :</strong><br>
@@ -782,6 +807,7 @@
         let lastLed = null;
         let selectedLed = null;
         let isDraggingLed = false;
+        let hasDraggedLed = false;
         let isLinkFly = false;
 
         // Mode Sélection Multiple
@@ -1404,7 +1430,7 @@
                     if(s)
                         wsUpdate({gen:s.length});
                     
-                    selTxt.innerText = `${X+1}x${Y+1} ${s.length}`;
+                    selTxt.innerText = `${X+1}x${Y+1} ${s?s.length:""}`;
                 }
                 else
                     selTxt.innerText = `${X+1}x${Y+1} ${selectionCount}`;
@@ -1669,8 +1695,11 @@
                     item.led.ptX = item.initialX + dx;
                     item.led.ptY = item.initialY + dy;
                 });
+
+                hasDraggedLed=true;
                 //drawLedsAndWires();
                 drawSelect();
+
             }
             /*
             else if (isDraggingLed && selectedLed) {
@@ -1731,11 +1760,18 @@
                     {
                         if(selectedLed.ledNext)
                         {
-                            selectedLed.ledNext.prev=null
+                            selectedLed.ledNext.ledPrev=null
                             updateLink(selectedLed.ledNext);
                         }
                         selectedLed.ledNext=target;
-                        updateLink(selectedLed);
+                        if(target.ledPrev)
+                            target.ledPrev.ledNext=null;
+
+                        if(target.ledNext == selectedLed)
+                            target.ledNext=null;
+
+                        target.ledPrev=selectedLed;
+                        updateLink(selectedLed); //may update at the end 
                     }
                     selectedLed=target;
                     drawSelect();
@@ -1972,7 +2008,8 @@
                             target.ledPrev=selectedLed;
                             selectedLed.ledNext = target;
 
-                            updateLink(target);                           
+                            updateLink(target);     
+                            saveData();                      
                         }
 
                         if(selectedLed)
@@ -1983,12 +2020,12 @@
                         linkTarget=null;
                         //drawLedsAndWires();
                         drawSelect();
-                        recalculateIndices();
+                        
                     }
                     else
                     {
                         const target = leds.find(l => l.ptX === ptX && l.ptY === ptY);
-                        if(target)
+                        if(target && dX<0.33 && dY<0.33)
                         {
                             target.selected=true;
                             selectedLed=target;
@@ -2027,6 +2064,7 @@
                         }
                         else
                         {
+                            selectedLed=false;
                             leds.forEach(l => l.selected=false);
                             isLinkFly=true;
                         }
@@ -2093,9 +2131,14 @@
                 else if (isLinkFly)
                 {
                     isLinkFly = false;
-                    leds.forEach(l => (l.selected=false));
-                    recalculateIndices();
-                    drawLedsAndWires();
+                    selectedLed = null;
+                    let s = leds.filter(l => (l.selected));
+                    s.forEach(l => (l.selected=false));
+                    if(s.length)
+                    {
+                        recalculateIndices();
+                        drawLedsAndWires();
+                    }
                 }
 
                 if(selectedLed && selectedLed.portIndex>0)
@@ -2125,11 +2168,13 @@
                 forceDrawFull=true;
                 drawSelect();
 
-                recalculateIndices();
+                if(hasDraggedLed)
+                    saveData();
             }
 
             isPanning = false;
             isDraggingLed = false;
+            hasDraggedLed = false;
 
             if (isSelectingBox) {
                 isSelectingBox = false;
@@ -2338,6 +2383,25 @@
             lastLed = leds.at(-1);
         }
 
+        function saveData()
+        {
+            //save to local storage, and undo data
+            let out=mapToJson();
+            let str=JSON.stringify(out);
+            localStorage.setItem("map",str);
+            //if(undoIndex==0)
+            {
+                undoData.unshift(str);
+                if(undoData.length>10)
+                    undoData.pop();
+            }
+            //else
+            {
+                //undoIndex=0; //do not save last update as it came from undo
+            }
+            //console.log(undoData.map(d => d.length));
+        }
+
         function recalculateIndices() {
             /*
             let counters = {};
@@ -2358,21 +2422,7 @@
                 ports.forEach(p => updateLink(p));
             }
 
-            //save to local storage, and undo data
-            let out=mapToJson();
-            let str=JSON.stringify(out);
-            localStorage.setItem("map",str);
-            //if(undoIndex==0)
-            {
-                undoData.unshift(str);
-                if(undoData.length>10)
-                    undoData.pop();
-            }
-            //else
-            {
-                //undoIndex=0; //do not save last update as it came from undo
-            }
-            //console.log(undoData.map(d => d.length));
+            saveData();
 
             updateStats();
         }
@@ -2709,43 +2759,60 @@
                 setModeDel();
                 setModeLed();
             }
-            if (!e.ctrlKey && !e.metaKey && e.key === 'S')
+            else if (!e.ctrlKey && !e.metaKey && e.key === 'S')
             {
                 setModeDel();
                 setModeLink();
             }
             
-            if (!e.ctrlKey && !e.metaKey && e.key === 'e')
+            else if (!e.ctrlKey && !e.metaKey && e.key === 'e')
             {
                 setModeEdit();
                 setModeLed();
             }
-            if (!e.ctrlKey && !e.metaKey && e.key === 'E')
+            else if (!e.ctrlKey && !e.metaKey && e.key === 'E')
             {
                 setModeEdit();
                 setModeLink();
             }
-            if (!e.ctrlKey && !e.metaKey && e.key === 'w')
+            else if (!e.ctrlKey && !e.metaKey && e.key === 'w')
             {
                 setModeEdit();
                 setModeLink();
             }
-            if (!e.ctrlKey && !e.metaKey && e.key === 'A')
+            else if (!e.ctrlKey && !e.metaKey && e.key === 'A')
             {
                 setModeAdd();
                 setModePort();
             }
-            if (!e.ctrlKey && !e.metaKey && e.key === 'a')
+            else if (!e.ctrlKey && !e.metaKey && e.key === 'a')
             {
                 setModeAdd();
                 setModeLed();
             }
-            if (!e.ctrlKey && !e.metaKey && e.key === 'z')
+            else if (!e.ctrlKey && !e.metaKey && e.key === 'z')
             {
                 setModeAdd();
                 setModeLed();
                 setModeZigZag();
             }
+
+            if(mouseAction.value=="edit")
+            {
+                if(e.keyCode==38)//up
+                    leds.filter(l => (l.selected)).forEach(l => l.ptY--);
+                else if(e.keyCode==40)//down
+                    leds.filter(l => (l.selected)).forEach(l => l.ptY++);
+                else if(e.keyCode==37)//left
+                    leds.filter(l => (l.selected)).forEach(l => l.ptX--);
+                else if(e.keyCode==39)//right
+                    leds.filter(l => (l.selected)).forEach(l => l.ptX++);
+                
+                drawSelect();
+                drawLedsAndWires();
+                recalculateIndices();
+            }
+
             //console.log(e.keyCode);
         });
 
@@ -2760,7 +2827,7 @@
 
             if(s)
             {
-                if(s.lineIndex==0 && (s.ledNext || s.ledPrev))
+                if(s.ledNext || s.ledPrev)
                 {
                     s.selected=true;
                     let k=s.ledNext;
@@ -2776,12 +2843,12 @@
                         k=k.ledPrev;
                     }
                 }
-                else if(s.lineIndex==0)
+                else //if(s.lineIndex==0)
                 {
                     leds.filter(l => (l.lineIndex==s.lineIndex)).forEach(l => (l.selected=true && !l.ledNext && !l.ledPrev));
                 }
-                else
-                    leds.filter(l => (l.lineIndex==s.lineIndex)).forEach(l => l.selected=true);
+                // else
+                //     leds.filter(l => (l.lineIndex==s.lineIndex)).forEach(l => l.selected=true);
             }
             else
                 leds.forEach(l => l.selected=true);
@@ -2813,6 +2880,7 @@
             let s=ledStart;
             while(s)
             {
+                //console.log(s);
                 if(!s.portIndex)  //never update port index values
                 {
                     s.lineIndex=lineIndex;
@@ -2824,7 +2892,19 @@
                     if(p)
                         p.portLed=s.ledIndex;
                 }
+                
+                if(s.ledNext==s)
+                    s.ledNext=null; //todo check how it could happend ?
+                if(s.ledPrev==s)
+                    s.ledPrev=null; //todo check how it could happend ?
+
                 s=s.ledNext;
+                if(ledIndex>2048)
+                {
+                    console.log("Linking error ");
+                    break; //there is an issue
+                }
+                    
             }
         }
 
@@ -2894,17 +2974,17 @@
         function esc()
         {
 
-            if(lastLed==null)
-                setModePan();
-
-            
             if(selectedLed && linkTarget && linkTarget.prevTarget)
             {
                 selectedLed.ledNext=linkTarget.prevTarget;
                 if(selectedLed.ledNext)
                     selectedLed.ledNext.ledPrev=selectedLed;
                 updateLink(linkTarget.prevTarget);
+                return;
             }
+
+             if(lastLed==null)
+                setModePan();
 
             isLinkFly = false;
 
@@ -3653,7 +3733,7 @@
                 const url = window.URL.createObjectURL(blobData);
                 const link = document.createElement('a');
                 link.href = url;
-                link.setAttribute('download', (this.filename+'.cxb'));
+                link.setAttribute('download', (this.filename+(new Date()).toLocaleString()+'.cxb'));
                 //document.body.appendChild(link);
                 link.click();
             }
@@ -3785,7 +3865,7 @@
                 const url = window.URL.createObjectURL(blobData);
                 const link = document.createElement('a');
                 link.href = url;
-                link.setAttribute('download', ('ledMapper.cxb'));
+                link.setAttribute('download', ('ledMapper'+(new Date()).toLocaleString()+'.cxb'));
                 //document.body.appendChild(link);
                 link.click();
             }
@@ -3823,8 +3903,185 @@
 
     <script>
 
+        let wsWled;
+        let wledInfo;
+
+        function wledUpdate(opt)
+        {
+            if(!wsWled)
+                return;
+
+            if(!wledInfo)
+                return;
+
+            let wledPortIndex=1;
+
+            let port=ports.find(l => (l.portIndex==wledPortIndex));
+            
+
+            if(!port)
+            {
+                wsWled.send(JSON.stringify({seg:{i:[0,wledInfo.leds.count,"00"]}}));
+                return;
+            }
+                
+            
+            let d=[];
+            d.push(0);
+            d.push(port.portLed);
+            d.push("ffffff");
+            //add selected
+            let selected=leds.filter(l => (l.selected && l.lineIndex==wledPortIndex)).map(l => (l.ledIndex-1));
+
+            if(selected.length)
+            {
+                selected.sort((a,b) => (a-b));
+                //console.log(selected);
+
+                let l=selected[0];
+                d.push(selected[0]);
+                for(let i in selected)
+                {
+                    if(selected[i]>l+1)
+                    {
+                        d.push(l+1);
+                        d.push("00FF00");
+                        d.push(selected[i]);
+                    }
+                    l=selected[i];
+                }
+                d.push(l+1);
+                d.push("00FF00");
+            }
+
+            d.push(port.portLed);
+            d.push(wledInfo.leds.count);
+            d.push("000000");
+
+            if(opt && opt.gen)
+            {
+                d.push(port.portLed);
+                d.push(port.portLed+opt.gen);
+                d.push("FF0000");
+            }
+
+            if(lastLed && lastLed.lineIndex==wledPortIndex)
+            {
+                d.push(lastLed.ledIndex-1);
+                d.push("0000FF");
+            }
+            //console.log(d);
+            //todo may divide send in 2 part
+            wsWled.send(JSON.stringify({seg:{i:d}}));
+
+        }
+
+
+        $("#wledPower").on("change",function(){
+
+            let v=parseInt($("#wledPower").val());
+
+            if(wsWled)
+            {
+                wsWled.send(JSON.stringify({v:true,time:Date.now()/1000,bri:v}));
+            }
+
+        });
+
+        function wledTestInterval(e) {
+            e.preventDefault();
+            let k=parseInt($("#WledTestInterval").val());
+
+            if(wsWled)
+            {
+                let d=[];
+                //
+                for(let i=0;i<wledInfo.leds.count;i+=k)
+                {
+                    d.push(i);
+                    d.push("0000FF");
+                    d.push(i+1);
+                    d.push(i+k);
+                    d.push("000000");
+                }
+                //console.log(d);
+                wsWled.send(JSON.stringify({seg:{i:d}}));
+            }
+
+        }
+
+        $("#WledTestInterval").on("change",wledTestInterval);
+        //$("#WledTestInterval").on("mousewheel",wledTestInterval);
+
+        function wledData(evt,ws)
+        {
+            //console.log(evt,ws);
+
+            let data=JSON.parse(evt.data);
+            
+            if(data.info && data.info.leds.count)
+            {
+                wledInfo=data.info;
+                //console.log(data);
+                $("#wledPower").val(data.state.bri);
+
+                $("#wledData").html(
+                    "Leds:"+data.info.leds.count+"\n"+
+                    "Wifi:"+data.info.wifi.signal+" "+data.info.wifi.rssi+"\n"
+                );
+            }
+        }
+
+        function wledConnect(e)
+        {
+            if(wsWled)
+            {
+                wsWled.close();
+                wsWled=null;
+                return;
+            }
+
+            let wledMdns=$("#wledAddr").val();
+
+            if ("WebSocket" in window)
+            {	
+                let websocket = new WebSocket("ws://"+wledMdns+".local/ws");
+                try {
+                    websocket.binaryType = "arraybuffer";//"blob";//
+                    websocket.onopen = function(evt) { wsWled=this; $("#btConnectWled").html("Disconnect");$("#btConnectWled").addClass("btn-danger"); };
+                    websocket.onclose = function(evt) {  $("#btConnectWled").html("Connect"); $("#btConnectWled").removeClass("btn-danger"); };
+                    websocket.onmessage = function(evt) { wledData(evt,websocket) };
+                } catch(exception) {
+                    alert('Error' + exception);  
+                }
+            }
+            else
+            {
+                // The browser doesn't support WebSocket
+                alert("WebSocket NOT supported by your Browser!");
+            }
+        }
+
+        $("#btConnectWled").on("click",wledConnect);
+
+
+
+    </script>
+    <script>
+
         $("#ledPower").on("change",e => {wsUpdate()});
         $("#ledPower").on("mousewheel",e => {wsUpdate()});
+
+        function ledTestInterval(){
+            if(!ws)
+                return;
+            
+            ws.send(JSON.stringify({ledPower:parseInt($("#ledPower").val()),ledTestInterval:parseInt($("#ledTestInterval").val())}));
+
+        }
+        $("#btTestInterval").on("click",ledTestInterval);
+        $("#ledTestInterval").on("change",ledTestInterval);
+        $("#ledTestInterval").on("mousewheel",ledTestInterval);
 
         let wsFullUpdateTimeout;
         function wsFullUpdate()
@@ -3853,6 +4110,9 @@
         
         function wsUpdate(opt)
         {
+            if(wledUpdate)
+                wledUpdate(opt);
+
             if(!ws)
                 return;
             if(opt)
@@ -3886,6 +4146,8 @@
                 //console.log("settimeout");
                 wsFullUpdateTimeout=setTimeout(wsFullUpdate,1000);
             }
+
+            
         }
 
         function jsonToMap(mapping)
@@ -4026,6 +4288,10 @@
             }
         }
 
+        $("#btConnect").on("click",function(){
+            connectWS(prefix+location.host+location.pathname.slice(0, location.pathname.lastIndexOf("/")+1)+"ed",2);
+        });
+
         let prefix="ws://";
         console.log(location);
         if (window.location.protocol == "https:")
@@ -4060,5 +4326,6 @@
         drawSelect();
         */
     </script>
+
 </body>
 </html>
