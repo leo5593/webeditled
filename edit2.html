@@ -490,8 +490,16 @@
                     <button id="btConnectWled">Connect</button>
                 </div>
                 <div class="row-group">
+                    <span>Selected Port:</span>
+                    <select id="wledPort">
+                        <option>IDx</option>
+                    </select>
+                </div>
+                 
+                <div class="row-group">
                     <span>WLed Power:</span>
                     <input type="number" id="wledPower" value="50" min="0" max="255" style="width: 40px;">
+                   
                 </div>
                 <div class="row-group">
                     <span>WLed Test Interval :</span>
@@ -3958,17 +3966,31 @@
 
         function wledUpdate(opt)
         {
+            if(opt && opt.fullUpdate)
+            {
+                $('#wledPort').html("");
+                ports.forEach(p => {
+                                    
+                $('#wledPort').append($('<option>', {
+                        value: p.portIndex,
+                        text: "ID"+p.portIndex+" "+(p.portName?p.portName:"")
+                        }));
+
+                });
+                 
+                return;
+            }
+
             if(!wsWled)
                 return;
 
             if(!wledInfo)
                 return;
 
-            let wledPortIndex=1;
+            let wledPortIndex=parseInt($("#wledPort").val()) || 1;
 
             let port=ports.find(l => (l.portIndex==wledPortIndex));
             
-
             if(!port)
             {
                 wsWled.send(JSON.stringify({seg:{i:[0,wledInfo.leds.count,"00"]}}));
@@ -4076,8 +4098,9 @@
                 $("#wledPower").val(data.state.bri);
 
                 $("#wledData").html(
-                    "Leds:"+data.info.leds.count+"\n"+
-                    "Wifi:"+data.info.wifi.signal+" "+data.info.wifi.rssi+"\n"
+                    "Leds: "+data.info.leds.count+" \n"+
+                    "Wifi: "+data.info.wifi.signal+" "+data.info.wifi.rssi+" \n"+
+                    "Current: "+data.info.leds.pwr/1000+"A\n"
                 );
             }
         }
