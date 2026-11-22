@@ -2863,8 +2863,6 @@
         //document.getElementById('btn-undo').addEventListener('click', undo);
 
         window.addEventListener('keydown', e => {
-            if(e.target.nodeName!="BODY")
-                return;
 
             if ((e.ctrlKey || e.metaKey) && e.key === 'z') undo();
             if ((e.ctrlKey || e.metaKey) && e.key === 'c') copy(e);
@@ -2872,6 +2870,50 @@
             if ((e.ctrlKey || e.metaKey) && e.key === 'a') selectAll(e);
             if (e.keyCode == 27) esc();
             if (e.keyCode == 46) suppr();
+
+            console.log(e,selectedLed);
+
+            if(mouseAction.value=="edit" && e.keyCode>=37 && e.keyCode<=40)
+            {
+                if(e.keyCode==38)//up
+                    leds.filter(l => (l.selected)).forEach(l => l.ptY--);
+                else if(e.keyCode==40)//down
+                    leds.filter(l => (l.selected)).forEach(l => l.ptY++);
+                else if(e.keyCode==37)//left
+                    leds.filter(l => (l.selected)).forEach(l => l.ptX--);
+                else if(e.keyCode==39)//right
+                    leds.filter(l => (l.selected)).forEach(l => l.ptX++);
+                
+                drawSelect();
+                drawLedsAndWires();
+                recalculateIndices();
+            }
+            else if(selectedLed)
+            {
+                if(selectedLed.ledNext && e.keyCode==33)
+                {
+                    selectedLed.selected=false;
+                    selectedLed = selectedLed.ledNext;
+                    selectedLed.selected=true;
+                    drawSelect();
+                    wsUpdate();
+                }
+                else if(selectedLed.ledPrev && e.keyCode==34)
+                {
+                    selectedLed.selected=false;
+                    selectedLed = selectedLed.ledPrev;
+                    selectedLed.selected=true;
+                    drawSelect();
+                    wsUpdate();
+                    console.log("down");
+                }
+                
+                //drawLedsAndWires();
+                //recalculateIndices();
+            }
+
+            if(!e.ctrlKey && e.target.nodeName!="BODY")
+                return;
 
             if (!e.ctrlKey && !e.metaKey && e.key === 's')
             {
@@ -2916,21 +2958,7 @@
                 setModeZigZag();
             }
 
-            if(mouseAction.value=="edit")
-            {
-                if(e.keyCode==38)//up
-                    leds.filter(l => (l.selected)).forEach(l => l.ptY--);
-                else if(e.keyCode==40)//down
-                    leds.filter(l => (l.selected)).forEach(l => l.ptY++);
-                else if(e.keyCode==37)//left
-                    leds.filter(l => (l.selected)).forEach(l => l.ptX--);
-                else if(e.keyCode==39)//right
-                    leds.filter(l => (l.selected)).forEach(l => l.ptX++);
-                
-                drawSelect();
-                drawLedsAndWires();
-                recalculateIndices();
-            }
+            
 
             //console.log(e.keyCode);
         });
@@ -3093,13 +3121,15 @@
         function esc()
         {
 
+            console.log("esc",selectedLed,linkTarget);
             if(selectedLed && linkTarget && linkTarget.prevTarget)
             {
                 selectedLed.ledNext=linkTarget.prevTarget;
                 if(selectedLed.ledNext)
                     selectedLed.ledNext.ledPrev=selectedLed;
                 updateLink(linkTarget.prevTarget);
-                return;
+                linkTarget=null;
+                //return;
             }
 
              if(lastLed==null)
@@ -4341,6 +4371,10 @@
                     let p = leds[k];
                     if(!p.ledNext)
                         continue;
+
+                    if(p.portIndex!=0)
+                        continue;  //port allready done above
+
                     dataLink[i*16+0]=170; //value for link
                     dataLink[i*16+2]=(p.ptX>>8)&0xFF;
                     dataLink[i*16+3]=p.ptX&0xFF;
