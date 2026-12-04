@@ -188,8 +188,9 @@
         .cursor-pan { cursor: grab !important; }
         .cursor-dlink { cursor: not-allowed !important; }
         .cursor-delete { cursor: crosshair !important; }
-        .cursor-size-h { cursor: w-resize !important; }
-        .cursor-size-v { cursor: n-resize !important; }
+        .cursor-size-a { cursor: move !important; }
+        .cursor-size-h { cursor: col-resize !important; }
+        .cursor-size-v { cursor: row-resize !important; }
 
         #instructions {
             font-size: 0.8rem;
@@ -264,11 +265,14 @@
                 </div>
             </div>
         </div>
-        <div class="control-group">
-            <div class="row-group">
-                <span >Port ID</span>
-                <input type="number" class="portIndex" id="portIndex" value="" min="1" max="255" placeholder="ID" style="width: 60px;">
-                <input type="text" id="portName" value="" title="Port Name" placeholder="Name" style="width: 60px;">
+        <div class="stat-box">
+            <div class="control-group">
+                
+                <div class="row-group">
+                    <span >Port ID</span>
+                    <input type="number" class="portIndex" id="portIndex" value="" min="1" max="255" placeholder="ID" style="width: 60px;">
+                    <input type="text" id="portName" value="" title="Port Name" placeholder="Name" style="width: 60px;">
+                </div>
             </div>
         </div>
 
@@ -673,6 +677,31 @@
             };
             return parseInt(`0x${f(0)}${f(8)}${f(4)}`, 16);
         }
+
+        function generateHash(string)
+        {
+            let hash = 0;
+            for (const char of string) {
+                hash = (hash << 5) - hash + char.charCodeAt(0);
+                hash |= 0; // Constrain to 32bit integer
+            }
+            return hash;
+        };
+
+        function localStorageSize()
+        {
+            let size=0;
+            let len=localStorage.length;
+            for(var i=0; i<len; i++) {
+                var key = localStorage.key(i);
+                var value = localStorage[key];
+                //console.log(key + " => " + value);
+                size+=localStorage.getItem(key).length;
+            }
+            console.log("localStorage usage",Math.ceil(100*size/(5*1024*1014)),"%");
+            return size;
+        }
+
     </script>
 
     <script class="VIEW">
@@ -765,8 +794,14 @@
 
             static setActiveMap(map)
             {
+
                 this.sMap=map;
+                viewport.addChildAt(gridGraphics,viewport.children.length-2); //use opacity to dim other maps
                 viewport.addChildAt(map.getGraphics(),viewport.children.length-1);  // -1 select graphic stays on top
+                viewport.addChildAt(selectGraphics,viewport.children.length);  //set on top
+                this.sMap.setSize();//force size update to dom object..
+                this.drawSelect();
+                this.drawGrid();
             }
 
             static addMap(map)
@@ -775,41 +810,85 @@
 
                 this.setActiveMap(map);
 
-                this.updateStats();
-                this.draw();
+                if(map.leds.length)
+                {
+                    this.updateStats();
+                    this.draw();
+                }
             }
 
             static toLocalStorage()
             {
-                let out={offsetX:this.offsetX,offsetY:this.offsetY,scale:this.scale};
-                localStorage.setItem("view",JSON.stringify(out));
+                //let out={offsetX:this.offsetX,offsetY:this.offsetY,scale:this.scale};
+                //localStorage.setItem("view",JSON.stringify(out));
+
+
+                let proj = {name:"DefProj",maps:[]};
+
+                for(let i in this.maps )
+                {
+                    proj.maps.push(this.maps[i].uuid);
+                }
+                let projs = [proj];
+
+                localStorage.setItem("projs",JSON.stringify(projs));
             }
 
             static setGrid(w,h)
             {
-                this.width=parseInt(w);
-                this.height=parseInt(h);
+                this.sMap.setSize(parseInt(w),parseInt(h));
+
                 this.drawGrid();
 
-                $("#grid-w").val(this.width);
-                $("#grid-h").val(this.height);
-
                 this.toLocalStorage();
+            }
+
+            static getMaxBoundary()
+            {
+                
+                let wMax=0;
+                let hMax=0;
+
+                let MapsMinMax=[];
+
+                for(let i in this.maps)
+                {
+                    wMax=Math.max(wMax,this.maps[i].offsetX+this.maps[i].width);
+                    hMax=Math.max(hMax,this.maps[i].offsetY+this.maps[i].height);
+
+                    MapsMinMax.push(this.maps[i].getMinMax());
+                }
+                
+
+                let xMin = Math.min.apply(null,MapsMinMax.map(e => e.xMin));
+                let xMax = Math.max.apply(null,MapsMinMax.map(e => e.xMax));
+                let yMin = Math.min.apply(null,MapsMinMax.map(e => e.yMin));
+                let yMax = Math.max.apply(null,MapsMinMax.map(e => e.yMax));
+
+                return {w:wMax,h:hMax,xMin:xMin,xMax:xMax,yMin:yMin,yMax:yMax};
             }
 
             static drawGrid()
             {
                 gridGraphics.clear();
-                const totalWidthPx = this.width * POINT_SPACING;
-                const totalHeightPx = this.height * POINT_SPACING;
+                if(this.maps.length==0)
+                    return;
+                let max = this.getMaxBoundary();
+                //console.log("bound",max);
+                const startXPx = Math.min(max.xMin,0)*POINT_SPACING;
+                const startYPx = Math.min(max.yMin,0)*POINT_SPACING;
+                const totalWidthPx = max.w*POINT_SPACING; //this.width * POINT_SPACING;
+                const totalHeightPx = max.h*POINT_SPACING;//this.height * POINT_SPACING;
 
                 // Fond noir de la zone
-                gridGraphics.rect(-POINT_SPACING/2, -POINT_SPACING/2, totalWidthPx+POINT_SPACING/2, totalHeightPx+POINT_SPACING/2);
+                gridGraphics.rect(-POINT_SPACING/2 + startXPx, -POINT_SPACING/2 +startYPx, totalWidthPx+POINT_SPACING/2, totalHeightPx+POINT_SPACING/2);
                 gridGraphics.fill({color:0x161616,alpha:0.8});
 
+
+
                 // Dessin des petits points d'intersection
-                for (let x = 0; x < this.width; x++) {
-                    for (let y = 0; y < this.height; y++) {
+                for (let x = Math.min(max.xMin,0); x < Math.max(max.w,max.xMax); x++) {
+                    for (let y = Math.min(max.yMin,0); y < Math.max(max.h,max.yMax); y++) {
                         // Pour préserver la mémoire WebGL sur de très grands plans,
                         // on espace les repères visuels si la grille est immense.
                         if (this.width > 1000 && (x % 2 !== 0 || y % 2 !== 0)) continue;
@@ -817,10 +896,18 @@
                     }
                 }
 
-
                 // Bordure
                 gridGraphics.rect(-POINT_SPACING/2, -POINT_SPACING/2, totalWidthPx +POINT_SPACING/2, totalHeightPx+POINT_SPACING/2);
                 gridGraphics.stroke({ width: 4, color: 0x00adb5, alpha: 1 });
+
+                // bordure Map
+                const mapXPx = this.sMap.offsetX * POINT_SPACING;
+                const mapYPx = this.sMap.offsetY * POINT_SPACING;
+                const mapWidthPx = this.sMap.width * POINT_SPACING;
+                const mapHeightPx =  this.sMap.height * POINT_SPACING;
+                
+                gridGraphics.rect(mapXPx-POINT_SPACING/2, mapYPx-POINT_SPACING/2, mapWidthPx +POINT_SPACING/2, mapHeightPx+POINT_SPACING/2);
+                gridGraphics.stroke({ width: 4, color: 0xb5ad00, alpha: 0.9 });
 
 
             }
@@ -1262,7 +1349,8 @@
                 viewport.scale.set(this.scale);
                 zoomTxt.innerText = `${Math.round(this.scale * 100)}%`;
 
-                localStorage.setItem("view",JSON.stringify({scale:this.scale,offsetX:Math.floor(this.offsetX),offsetY:Math.floor(this.offsetY)}));
+                let out={offsetX:this.offsetX,offsetY:this.offsetY,scale:this.scale};
+                localStorage.setItem("view",JSON.stringify(out));
             }
 
             static getEventCoords(e)
@@ -1288,9 +1376,83 @@
                 return {x:ptX, y:ptY, dx:dX, dy:dY, inRange:inRange };
             }
 
+            static updateLayerData()
+            {
+                let m=this.sMap;
+                $("#layerName").val(m.name);
+                $("#layerOffsetX").val(m.offsetX);
+                $("#layerOffsetY").val(m.offsetY);
+            }
+
+            static setLayer(e)
+            {
+                let uuid=$(e.target).val();
+                console.log("set layer",uuid);
+
+                let m=this.maps.find(e => e.uuid==uuid);
+                this.setActiveMap(m);
+
+                this.updateLayers();
+                this.updateStats();
+            }
+
+            static setLayerData(e)
+            {
+                let jqT = $(e.target);
+                let val = jqT.val();
+                if(jqT.attr("type")=="number")
+                {
+                    val=parseInt(val);
+                }
+                console.log(this.sMap,e.target,val);
+                switch (e.target.id) {
+                    case "layerName":
+                        this.sMap.setName(val);
+                        break;
+                    case "layerOffsetX":
+                        this.sMap.setOffset(val,null);
+                        break;
+                    case "layerOffsetY":
+                        this.sMap.setOffset(null,val);
+                        break;
+                    default:
+                        break;
+                }
+                
+            }
+
+            static addLayer()
+            {
+                let m=new MAP();
+                m.setName("Layer"+(this.maps.length+1));
+                this.updateLayers();
+                this.updateStats();
+            }
+
+            static updateLayers()
+            {
+                $("#layerID").html("");
+
+                this.maps.forEach((m,i) => {
+                    $('#layerID').append($('<option>', {
+                            value: m.uuid,
+                            text: "L"+i+" "+m.name,
+                            selected: (this.sMap===m)?true:false,
+                            }));
+                    });
+
+                if(this.merging)
+                    $(".layerConfig").hide();
+                else
+                    $(".layerConfig").show();
+
+                this.updateLayerData();
+        
+            }
+
             static updateStats(line)
             {
-                console.log("updatestats",line);
+                //console.log("updatestats",line);
                 /*
                 if(line)
                 {
@@ -1321,6 +1483,7 @@
                     totalCountTxt.innerText = this.sMap.getLedsCount();
 
                 }
+
             }
 
             static updateCursorStyle(e)
@@ -1349,9 +1512,11 @@
 
                 if (this.mode === 'pan')
                 {
-                    if(eCoords.x == this.width)
+                    if(eCoords.x == this.sMap.getBorder().left && eCoords.y == this.sMap.getBorder().top)
+                        container.classList.add("cursor-size-a");
+                    else if(eCoords.x == this.sMap.getBorder().left || eCoords.x == this.sMap.getBorder().right)
                         container.classList.add("cursor-size-h");
-                    else if(eCoords.y == this.height)
+                    else if(eCoords.y == this.sMap.getBorder().bottom || eCoords.y == this.sMap.getBorder().top)
                         container.classList.add("cursor-size-v");
                     else
                         container.classList.add("cursor-pan");
@@ -1424,13 +1589,27 @@
 
             static panStart(e)
             {
-                if(this.eCoords.x == this.width)
+                let border=this.sMap.border;
+                let bt=e.button==0;
+                if(bt && this.eCoords.x == border.right)
                 {
-                    this.startPan={w:this.width};
+                    this.startPan={w:border.right};
                 }
-                else if(this.eCoords.y == this.height)
+                else if(bt && this.eCoords.y == border.bottom)
                 {
-                    this.startPan={h:this.height};
+                    this.startPan={h:border.bottom};
+                }
+                else if(bt && this.eCoords.x == border.left && this.eCoords.y == border.top)
+                {
+                    this.startPan={offx:border.left,offy:border.top};
+                }
+                else if(bt && this.eCoords.x == border.left)
+                {
+                    this.startPan={offx:border.left,offw:this.sMap.width};
+                }
+                else if(bt && this.eCoords.y == border.top)
+                {
+                    this.startPan={offy:border.top,offh:this.sMap.height};
                 }
                 else
                 {
@@ -1443,13 +1622,36 @@
 
             static panMove(e)
             {
-                if(this.startPan.w)
+                if(this.startPan.offx!=null && this.startPan.offy!=null)
                 {
-                    this.setGrid(this.eCoords.x,this.height);
+                    this.sMap.setOffset(this.eCoords.x,this.eCoords.y);
+                    //this.setGrid(this.eCoords.x-this.sMap.offsetX,null);
+                    this.drawGrid();
+                    
+                }
+                else if(this.startPan.w)
+                {
+                    this.setGrid(this.eCoords.x-this.sMap.offsetX,null);
+                }
+                else if(this.startPan.offx!=null)
+                {
+                    let inc=this.startPan.offx-this.eCoords.x;
+                    this.sMap.setOffset(this.eCoords.x,null);
+                    this.setGrid(this.startPan.offw+inc,null);
+                    //this.setGrid(this.eCoords.x-this.sMap.offsetX,null);
+                    //this.drawGrid();
+                    
                 }
                 else if(this.startPan.h)
                 {
-                    this.setGrid(this.width,this.eCoords.y);
+                    this.setGrid(null,this.eCoords.y-this.sMap.offsetY);
+                }
+                else if(this.startPan.offy!=null)
+                {
+                    let inc=this.startPan.offy-this.eCoords.y;
+                    this.sMap.setOffset(null,this.eCoords.y);
+                    this.setGrid(null,this.startPan.offh+inc);
+                    
                 }
                 else 
                 {
@@ -1643,6 +1845,9 @@
                 {
                     let eCoords = this.getEventCoords(e);
                     this.sMap.addPort(eCoords.x,eCoords.y);
+
+                    this.draw(); //todo check
+                    VIEW.updateStats();
                 }
                 else if(this.mode=="elink")
                 {
@@ -1653,10 +1858,34 @@
                 else if( this.eCoordsDragStart)
                 {
                     this.draw();
+                    this.sMap.hasChange();
                 }
 
                 //this.isPanning = false;
-                this.startPan=null;
+                if(this.startPan)
+                {
+                    if(this.startPan.offx!=undefined || this.startPan.offy!=undefined)
+                    {
+                        if(e.shiftKey)
+                        {
+                            let eCoords = this.getEventCoords(e);
+                            if(this.startPan.offx!=undefined)
+                            {
+                                let inc=this.startPan.offx-eCoords.x;
+                                this.sMap.offsetLeds(inc,0);
+                            }
+                            else if(this.startPan.offy!=undefined)
+                            {
+                                let inc=this.startPan.offy-eCoords.y;
+                                this.sMap.offsetLeds(0,inc);
+                            }
+                        }
+                        this.draw();
+                    }
+                        
+                    this.startPan=null;
+                }
+                
 
                 this.selectionBox=null;
 
@@ -1704,6 +1933,19 @@
             static suppr()
             {
                 this.sMap.suppr();
+                this.drawSelect();
+            }
+
+            static esc()
+            {
+                this.selectionBox=null;
+                this.eCoordsDragStart=null;
+
+                this.sMap.linkFlyOff();
+                this.startPan=null;
+                this.sMap.setLastLed(null);
+                this.sMap.deselectLeds();
+                this.draw();
                 this.drawSelect();
             }
 
@@ -1873,6 +2115,7 @@
                     default:
                         break;
                 }
+                this.sMap.hasChange();
             }
 
             static setShape(s)
@@ -1910,22 +2153,60 @@
                 if(strView!=null)
                 {
                     let view=JSON.parse(strView);
+                    this.scale=view.scale;
+                    this.offsetX=view.offsetX;
+                    this.offsetY=view.offsetY;
+                    /*
                     for(let k in view)
                     {
                         this[k]=view[k];
                     }
+                        */
                 }
 
                 this.setMode('btEdit');
                 this.setShape("serpentine");
 
+                this.storageImport();
+
+                if(!this.sMap)
+                    new MAP();
+
                 this.drawGrid();
                 this.updateViewportTransform();
+
+                this.updateLayers();
+
+                localStorageSize();
+            }
+
+            static storageImport()
+            {
+                MAP.v2Import();
+
+                //return;
+                
+                let projActiveStr=localStorage.getItem("projActive");
+                let projActive=0;
+                if(projActiveStr)
+                    projActive=parseInt(projActiveStr);
+                
+                let projsStr=localStorage.getItem("projs");
+                if(projsStr)
+                {
+                    
+                    let projs=JSON.parse(projsStr);
+                    let maps=projs[0].maps;
+                    MAP.loadMAPS(maps);
+                }
+
+                VIEW.updateStats();
             }
 
             static cxbImport(data)
             {
                 VIEW.sMap.cxbImport(data);
+                VIEW.updateStats();
             }
 
             static cxbExport()
@@ -1934,7 +2215,7 @@
             }
         }
 
-        VIEW.init();
+        
 
     </script>
 
@@ -2080,7 +2361,8 @@
             {
                 this.port=num;
                 this.lineIndex=num;
-                
+                if(!this.name)
+                    this.name=""; //force name only on port
                 this.setPortGraphics();
             }
             
@@ -2301,12 +2583,16 @@
         class MAP
         {
             name="";
+            id=0; //
 
             offsetX=0;
             offsetY=0;
 
             width=100;
             height=100;
+
+            border={};
+            ledMinMax={};
 
             ports=[];
             leds=[];
@@ -2317,12 +2603,12 @@
 
             constructor()
             {
-                
+                /*
                 let k = this.addPort(10,10,6);
                 k = this.addLed(20,20,k);
                 k = this.addLed(30,20,k);
                 k = this.addLed(30,30,k);
-/*
+
                 this.addLed(41,1);
                 this.addLed(41,2);
                 this.addLed(41,3);
@@ -2332,7 +2618,20 @@
                 k=this.addLed(45,3,k);
                 this.addLed(46,3,k);
                 */
+                this.uuid=self.crypto.randomUUID();
+
                 this.graphics=new PIXI.Graphics();
+                VIEW.addMap(this);
+            }
+
+            hasChange()
+            {
+                console.trace();
+                //there has been a change
+                if(this.saveTimeout)
+                    clearTimeout(this.saveTimeout);
+
+                this.saveTimeout = setTimeout(this.toLocalStorage.bind(this), 2000);
             }
 
             getGraphics()
@@ -2340,22 +2639,142 @@
                 return this.graphics;
             }
 
+            setName(name,id)
+            {
+                console.log("MAP name",name,id);
+                this.name=name;
+                if(id)
+                    this.id=id;
+                this.hasChange();
+            }
+
+            setSize(w,h)
+            {
+                if(w)
+                    this.width=w;
+                if(h)
+                    this.height=h;
+
+                $("#grid-w").val(this.width);
+                $("#grid-h").val(this.height);
+
+                this.updateBorder();
+                if(w || h)
+                    this.hasChange();
+            }
+
+            updateBorder()
+            {
+                this.border.left=this.offsetX;
+                this.border.right=this.offsetX+this.width;
+                this.border.top=this.offsetY;
+                this.border.bottom=this.offsetY+this.height;
+            }
+
+            offsetLeds(xInc,yInc)
+            {
+                if(xInc==null)
+                    xInc==0;
+                if(yInc==null)
+                    yInc==0;
+
+                this.leds.forEach( (l) => {
+                    l.x+=xInc;
+                    l.y+=yInc;
+                });
+                this.hasChange();
+            }
+
+            updateMinMax()
+            {
+                let X=this.leds.map( l => this.offsetX+l.x);
+                this.ledMinMax.xMin = Math.min.apply(null,X);
+                this.ledMinMax.xMax = Math.max.apply(null,X);
+                let Y=this.leds.map( l => this.offsetY+l.y);
+                this.ledMinMax.yMin = Math.min.apply(null,Y);
+                this.ledMinMax.yMax = Math.max.apply(null,Y);
+                //console.log("ledMinMax",this.ledMinMax);
+                
+            }
+
+            getMinMax()
+            {
+                this.updateMinMax(); //may do in other place
+                return this.ledMinMax;
+            }
+
+
+            getBorder()
+            {
+                return this.border;
+            }
+
+            setOffset(x,y)
+            {
+                if(x!=null)
+                    this.offsetX=x;
+                if(y!=null)
+                    this.offsetY=y;
+                
+                $("#layerOffsetX").val(this.offsetX);
+                $("#layerOffsetY").val(this.offsetY);
+
+                if(x!=null || y!=null)
+                {
+                    this.updateBorder();
+                    this.hasChange();
+                }
+                //this.draw(); //?
+            }
+
             draw()
             {
+                
                 if(!this.graphics)
                     return;
+
                 const {viewLeft, viewTop, viewRight, viewBottom} = VIEW.getView();
              
-                this.graphics.clear();
-                
+                //console.log("MAP DRAW",this.leds.length);
+
+                let leds = this.leds;
+
+                if(0 && this.lastDrawIsFull)
+                {
+                    //no tools for now to clear usb zone
+
+                    //link crossing zone will not be redrawn, artefct will be visible
+
+                    const margin = POINT_SPACING * 3; // Marge de tolérance visuelle périphérique
+                    // get leds in view
+                    leds = this.leds.find(l => (l.x > viewLeft - margin && l.x < viewRight + margin && l.y > viewTop - margin && l.y <viewBottom + margin ));
+
+                    //clear zone only
+
+
+                    // Exclusion instantanée de la LED si elle est hors de l'écran (Sauve le CPU)
+                    /*
+                    if (0 && !this.forceDrawFull && (rX < viewLeft - margin || rX > viewRight + margin || rY < viewTop - margin || rY > viewBottom + margin)) {
+
+                    this.lastDrawIsFull=false;
+                    return; 
+                    }
+                    */
+                }
+                else
+                {
+                    this.graphics.clear();
+                    //this.lastDrawIsFull=true;
+                }
+
                 // 1. Tracé des liaisons (Fils)
-                if (this.leds.length > 1) {
-                    for (let i = 0; i < this.leds.length; i++) {
+                if (leds.length > 1) {
+                    for (let i = 0; i < leds.length; i++) {
                         
-                        let n = this.leds[i].getNext()
+                        let n = leds[i].getNext()
                         if (n)
                         {
-                            let {x,y}=this.leds[i].getCoords();
+                            let {x,y}=leds[i].getCoords();
                             let to=n.getCoords();
 
                             x+=this.offsetX;
@@ -2363,8 +2782,8 @@
                             to.x+=this.offsetX;
                             to.y+=this.offsetY;
                             
-                            const hue = (this.leds[i].lineIndex * 65) % 360;
-                            const colorHex = (this.leds[i].lineIndex)?hslToHex(hue, 85, 50):0x888888;
+                            const hue = (leds[i].lineIndex * 65) % 360;
+                            const colorHex = (leds[i].lineIndex)?hslToHex(hue, 85, 50):0x888888;
                             
                             this.graphics
                                 .moveTo(x * POINT_SPACING, y * POINT_SPACING)
@@ -2374,23 +2793,17 @@
                     }
                 }
 
-                const margin = POINT_SPACING * 3; // Marge de tolérance visuelle périphérique
 
-                this.lastDrawIsFull=true;
+                
                 // 2. Tracé des ronds (LEDs)
-                this.leds.forEach(led => {
+                leds.forEach(led => {
                     let {x,y} = led.getCoords();
                     x+=this.offsetX;
                     y+=this.offsetY;
                     const rX = x * POINT_SPACING;
                     const rY = y * POINT_SPACING;
 
-                    // Exclusion instantanée de la LED si elle est hors de l'écran (Sauve le CPU)
-                    if (0 && !this.forceDrawFull && (rX < viewLeft - margin || rX > viewRight + margin || rY < viewTop - margin || rY > viewBottom + margin)) {
-
-                        this.lastDrawIsFull=false;
-                        return; 
-                    }
+                    
 
                     //const hue = (led.lineIndex * 65) % 360;
                     let colorHex = 0x880000;//hslToHex(hue, 100, 60);
@@ -2469,8 +2882,8 @@
                 this.ports.sort((a,b)=> (a.port-b.port));
                 this.lastLed=l;
                 
-                this.draw();
-                VIEW.updateStats(this.leds.at(-1).lineIndex);
+                //this.draw();  //todo check force draw at each port ?
+                //VIEW.updateStats(this.leds.at(-1).lineIndex);
                 return l;
             }
 
@@ -2494,8 +2907,7 @@
 
             newLed(x,y,prev)
             {
-                x-=this.offsetX;
-                y-=this.offsetY;
+                
 
                 const target = this.getLedAt(x,y);
                 if(!target)
@@ -2525,6 +2937,7 @@
                 this.newLed(x,y);
                 VIEW.updateStats(this.leds.at(-1).lineIndex);
                 this.draw();  //?
+                this.hasChange();
             }
 
             genLed(a)
@@ -2536,7 +2949,7 @@
                     if(typeof(p)=="object")
                     {
                         if(this.leds.length==0 || (parseInt(k)>0 && parseInt(k)%1024===0))
-                            this.addPort(3,p.y+1,this.ports.length+1);
+                            this.addPort(this.offsetX+3,p.y+1,this.ports.length+1);
 
                         if(p.x!=null && p.y!=null)
                         {   
@@ -2550,13 +2963,14 @@
                 }
 
                 this.draw();
+                this.hasChange();
             }
 
             setLastLed(led)
             {
                 if(this.lastLed==led)
                    this.lastLed=null;
-                else if(this.lastLed && led.next && led.lineIndex==0)
+                else if(this.lastLed && led && led.next && led.lineIndex==0)
                 {
                     led.setHead();
                     this.lastLed.setLink(led);
@@ -2568,7 +2982,7 @@
                 }
                     
 
-                this.draw(); //todo optimise update only the color of the led ?
+                this.draw(led); //todo optimise update only the color of the led ?
             }
 
             setSelectedPort(p)
@@ -2587,10 +3001,13 @@
                     this.selectedPort.setPortName(d);
 
                 VIEW.updateStats(this.selectedPort.port);
+                this.hasChange();
             }
 
             addLed(x,y,prev)
             {
+                x-=this.offsetX;
+                y-=this.offsetY;
                 let l = new LED(x,y,prev);
                 this.leds.push(l);
                 this.lastLed=l;
@@ -2618,6 +3035,10 @@
 
             selectBox(e,x,y,X,Y)
             {
+                x-=this.offsetX;
+                y-=this.offsetY;
+                X-=this.offsetX;
+                Y-=this.offsetY;
                 let selectionCount=0;
                 this.leds.forEach(led => {
                     const inBox = led.x >= x && led.x <= X && led.y >= y && led.y <= Y;
@@ -2743,6 +3164,7 @@
 
                 this.pasteData=null;
                 this.draw();
+                this.hasChange();
             }
 
             removeLed(l)
@@ -2770,6 +3192,7 @@
                     this.removeLed(s[i]);
                 }
                 this.draw();
+                this.hasChange();
             }
 
             dlink()
@@ -2780,6 +3203,7 @@
                     s[i].detach();
                 }
                 this.draw();
+                this.hasChange();
             }
 
             linkFlyOff()
@@ -2855,7 +3279,7 @@
                     this.linkFly=true;
                 }
                 this.draw();
-                
+                this.hasChange();
             }
 
             getSelectedLeds()
@@ -3103,10 +3527,10 @@
                 let w = buffer1[4]*256 + buffer1[5];
                 let h = buffer1[6]*256 + buffer1[7];
                 console.log("cxb grid",w,h);
-                if(VIEW.width<w)
-                    VIEW.setGrid(w,VIEW.height);  //todo move to MAP size
-                if(VIEW.height<h)
-                    VIEW.setGrid(VIEW.width,h);
+                if(this.width<w)
+                    this.setSize(w,null);  //todo move to MAP size
+                if(this.height<h)
+                    this.setSize(null,h);
 
                 let numArray1 =[63,81,46,147,93,243,194,55,107,210,127,160,189,25,83,227];
                 let num1 = 0;
@@ -3452,13 +3876,256 @@
                 URL.revokeObjectURL(url);
             }
 
+            toJSON()
+            {
+                let map={name:this.name,h:this.height,w:this.height,x:this.offsetX,y:this.offsetY,id:this.id,uuid:this.uuid,ts:Date.now(),ports:[]};
+
+                for(let i in this.ports)
+                {
+                    let portArray=[];
+                    let s=this.ports[i].getNext();
+                    while(s)
+                    {
+                        portArray.push(s);
+                        s=s.getNext();
+                    }
+
+                    map.ports.push(portArray.map(l => ([l.x,l.y])));
+                    map.ports.at(-1).unshift([this.ports[i].x,this.ports[i].y,this.ports[i].port,this.ports[i].name]);
+                }
+
+                map.unmap=this.leds.filter(l => (l.lineIndex==0)).map(function(l){let r=[l.x,l.y]; if(l.next){r.push(l.next.x); r.push(l.next.y)} return r;});
+
+                return map;
+            }
+            
+            toLocalStorage()
+            {
+                console.log("MAP to localstorage",this.name,this.id,this.uuid);
+                
+                if(this.leds.length===0)
+                    return;
+                let out="";
+                out=JSON.stringify(this.toJSON());
+                localStorage.setItem("MAP-"+this.uuid,out);
+                
+            }
+
+            loadJSONV3(data)
+            {
+                this.offsetX = data.x;
+                this.offsetY = data.y;
+                //this will trigger the update border with the offset configured above
+                this.width=data.w;
+                this.height=data.h;
+                this.updateBorder();
+                
+                this.uuid = data.uuid;
+                this.id = data.id;
+                this.name = data.name;
+
+           
+                for(let key in data.ports)
+                {
+                    let prev;
+                    let port=data.ports[key];
+                    for(let idx in port)  //for each ?
+                    {
+                        let l=port[idx];
+                        if(idx==="0")//&& l.length==3)
+                        {
+                            prev=this.addPort(l[0],l[1],l[2]);
+                            if(l.length>3 && typeof(l[3])=="string")
+                                prev.setPortName=l[3];                        
+                        }
+                        else 
+                        {
+                            prev=this.addLed(l[0],l[1],prev);
+                        }
+                    }
+                }
+
+                this.lastLed=null;
+                for(let idx in data.unmap)
+                {
+                    let link = data.unmap[idx];
+
+                    if(this.lastLed && this.lastLed.x!=link[0] && this.lastLed.y!=link[1] && this.lastLed.lineIndex!==0)
+                        this.lastLed=leds.find(l => l.x === link[0] && l.y === link[1] && l.lineIndex==0);
+                    //else
+                    //    this.lastLed=null;
+
+                    //let prev=null;
+                    if(!this.lastLed)
+                        this.addLed(link[0],link[1]);
+                    
+                    if(link.length===4)
+                    {
+                        let to=this.leds.find(l => l.x === link[2] && l.y === link[3] && l.lineIndex==0);
+
+                        if(to)
+                        {
+                            //link
+                            to.setLink(to);
+                            //this.lastLed.ledNext=to;
+                            //to.ledPrev=lastLed;   
+                        }
+                        else
+                            this.addLed(link[2],link[3],this.lastLed);
+                    }
+                }
+                this.draw();
+
+                console.log("Loaded MAP ",this.id,this.name,this.uuid);
+            }
+
+            loadJSONV2(mapping)
+            {
+                this.setSize(mapping.grid.w,mapping.grid.h);
+
+                for(let key in mapping.map)
+                {
+                    let prev;
+                    let port=mapping.map[key];
+                    for(let idx in port)  //for each ?
+                    {
+                        let l=port[idx];
+                        if(idx==="0")//&& l.length==3)
+                        {
+                            prev=this.addPort(l[0],l[1],l[2]);
+                            if(l.length>3 && typeof(l[3])=="string")
+                                prev.setPortName=l[3];                        
+                        }
+                        else 
+                        {
+                            prev=this.addLed(l[0],l[1],prev);
+                        }
+                    }
+                }
+
+                this.lastLed=null;
+                for(let idx in mapping.unmap)
+                {
+                    let link = mapping.unmap[idx];
+
+                    if(this.lastLed && this.lastLed.x!=link[0] && this.lastLed.y!=link[1] && this.lastLed.lineIndex!==0)
+                        this.lastLed=leds.find(l => l.x === link[0] && l.y === link[1] && l.lineIndex==0);
+                    //else
+                    //    this.lastLed=null;
+
+                    //let prev=this.lastLed;
+                    if(!this.lastLed)
+                        this.addLed(link[0],link[1]);
+                    
+                    if(link.length===4)
+                    {
+                        let to=this.leds.find(l => l.x === link[2] && l.y === link[3] && l.lineIndex==0);
+
+                        if(to)
+                        {
+                            //link
+                            to.setLink(to);
+                            //this.lastLed.ledNext=to;
+                            //to.ledPrev=lastLed;   
+                        }
+                        else
+                            this.addLed(link[2],link[3],this.lastLed);
+                    }
+                }
+                this.draw();
+                this.toLocalStorage();
+            }
+
+            static loadMAPS(maps)
+            {
+                console.log(maps);
+                maps.forEach( uuid => {
+                    let mapStr=localStorage.getItem("MAP-"+uuid);
+                    if(mapStr)
+                    {
+                        MAP.loadJSON(JSON.parse(mapStr));
+                    }
+                    else
+                        console.log("Error loading MAP-"+uuid);
+                });
+
+                //console.log(VIEW.maps)
+            }
+
             static loadJSON(data)
             {
-                console.log("Todo load data");
+                let map=new MAP();
+                map.loadJSONV3(data);
+            }
+
+            static v2Import()
+            {
+                let layersStr=localStorage.getItem("layers");
+
+
+                let layers;
+                if(layersStr!=null && layersStr!="")
+                {
+                    let hash = generateHash(layersStr);
+                    
+                    if(hash==parseInt(localStorage.getItem("layersHashStr")))
+                    {
+                        
+                    }
+                    else
+                    {
+                        layers=JSON.parse(layersStr);
+                        
+                        for(let i in layers)
+                        {
+                            //console.log("layer",i,typeof(i));
+                            let l=layers[i];
+                            l.leds=[];
+                            
+                            let ledsStr=localStorage.getItem("layerID"+i);
+                            if(ledsStr)
+                            {
+                                //setGrid(mapping.grid.w,mapping.grid.h); //force grid ?
+                                //jsonToMap(JSON.parse(ledsStr));
+                                let map = new MAP();
+                                map.setName(l.name,i);
+                                map.setOffset(l.offset.x,l.offset.y);
+                                map.loadJSONV2(JSON.parse(ledsStr));
+                                //editToLayer();
+                            }
+                        }
+                        localStorage.setItem("layersHashStr",hash);
+                    }
+                }
+
+                //read from localstorage
+                let selectedLayerStr=localStorage.getItem("selectedLayer");
+                let selectedLayer=parseInt(JSON.parse(selectedLayerStr));
+                let mapStr=localStorage.getItem("map");
+                let mapHashStr=localStorage.getItem("mapHashStr");
+                if(mapStr!=null && mapStr!="") // prevent from load map to Merge
+                {
+                    let hash = generateHash(mapStr);
+                   
+                    if(hash==parseInt(mapHashStr))
+                        return;
+
+                    let m = JSON.parse(mapStr);
+
+                    let map = new MAP();
+                    if(layers && selectedLayer && layers[selectedLayer])
+                    {
+                       map.setName(layers[selectedLayer].name,selectedLayer);
+                       map.setOffset(layers[selectedLayer].offset.x,layers[selectedLayer].offset.y);
+                    }
+                    map.loadJSONV2(m);
+                    localStorage.setItem("mapHashStr",hash);  //prevent remove old V2 mapping data
+                }
             }
         }
 
-        VIEW.addMap(new MAP());
+        //VIEW.addMap(new MAP());
+        VIEW.init();
 
     </script>
 
@@ -5466,6 +6133,10 @@
         //$("#control-panel").find
         $(".portIndex").on("change",VIEW.setPortData.bind(VIEW));
         $("#portName").on("change",VIEW.setPortData.bind(VIEW));
+
+        $("#layerID").on("change",VIEW.setLayer.bind(VIEW));
+        $("#btLayerAdd").on("click",VIEW.addLayer.bind(VIEW));
+        $(".layerConfig").find("input").on("change",VIEW.setLayerData.bind(VIEW));
 
         $("#btn-import").on("click",(e) => {
             $("#input-file").trigger("click");
