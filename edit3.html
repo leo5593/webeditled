@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- <title>LED Mapping Editor</title> -->
+    <title>LED Mapping Editor</title>
 
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/8.6.6/pixi.min.js"></script>
@@ -175,6 +175,13 @@
             overflow: hidden;
         }
 
+        #png-container {
+            flex-grow: 1;
+            position: relative;
+            background: #141414;
+            overflow: auto;
+        }
+
         #tool-container {
             flex-grow: 1;
             position: relative;
@@ -246,7 +253,7 @@
 <body>
     
     <div id="control-panel">
-        <!-- <h2>LED Mapper</h2> -->
+        <h2>LED Mapper</h2>
 
         <div class="stat-box" style="display: none;">
             <!--
@@ -279,20 +286,36 @@
         <div class="stat-box">
             <div class="control-group">
                 <div class="row-group">
-                    <span>Layer :</span>
-                    <select id="layerID" style="width: 120px;">
-                        <option value="0">Main</option>
-                    </select>
-                    <button id="btLayerAdd">New</button>
+                    <span>Map</span>
+                    <select id="layerID" style="width: 160px;">
+                            <option value="0">Main</option>
+                        </select>
+                    <div class="">
+                        
+                    <!--
+                     -->
+                    <button id="btLayerAdd" class="btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-circle" viewBox="0 0 16 16">
+                            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+                            <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"/>
+                          </svg>
+                    </button>
+                    </div>
                 </div>
                 
                 <div class="row-group layerConfig">
-                    <span>Name :</span>
-                    <input type="text" id="layerName" value="" title="Layer Name" placeholder="Name" style="width: 160px;">
+                    
+                    <input type="text" id="layerName" value="" title="Layer Name" placeholder="Name" style="width: 170px;">
+                    <button id="btLayerRem" class="btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-dash-circle" viewBox="0 0 16 16">
+                            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+                            <path d="M4 8a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7A.5.5 0 0 1 4 8"/>
+                          </svg>
+                    </button>
                 </div>
             
                 <div class="row-group layerConfig">
-                    <span >Offset X: </span>
+                    <span >X: </span>
                     <input type="number" id="layerOffsetX" value="0" min="0" max="8000" placeholder="X" style="width: 50px;">
                     <span>Y: </span>
                     <input type="number" id="layerOffsetY" value="0" min="0" max="8000" placeholder="Y" style="width: 50px;">
@@ -357,24 +380,14 @@
             </div>
         </div>
 
-        <div class="stat-box">
-            <div class="control-group">
-                <div class="row-group">
-                    <span>PNG Size:</span>
-                    <input type="number" id="gridPNG" value="4" min="1" max="10" style="width: 30px;">
-                    <button id="btPNG">Show</button>
-                </div>
-            </div>
-        </div>
+        
 
     </div>
 
 
 
 
-    <div id="png-container" style="display: none;" >
-        <canvas id="canvasPNG" width="100" height="100" ></canvas>
-    </div>
+    
     <div id="container">
     <div id="tools-container" style="border-color: white; " >
         <div class="row" id="rowMode">
@@ -566,8 +579,21 @@
                           
                     </button>
                 </div>
+                <div class="btn-group" role="group" >
+                    <div class="row-group">
+                    <input type="number" id="gridPNG" value="4" min="1" max="10" style="width: 30px;">
+                    <button type="button" id="btPNG" class="btn" title="Image">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-filetype-png" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M14 4.5V14a2 2 0 0 1-2 2v-1a1 1 0 0 0 1-1V4.5h-2A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v9H2V2a2 2 0 0 1 2-2h5.5zm-3.76 8.132q.114.23.14.492h-.776a.8.8 0 0 0-.097-.249.7.7 0 0 0-.17-.19.7.7 0 0 0-.237-.126 1 1 0 0 0-.299-.044q-.427 0-.665.302-.234.301-.234.85v.498q0 .351.097.615a.9.9 0 0 0 .304.413.87.87 0 0 0 .519.146 1 1 0 0 0 .457-.096.67.67 0 0 0 .272-.264q.09-.164.091-.363v-.255H8.82v-.59h1.576v.798q0 .29-.097.55a1.3 1.3 0 0 1-.293.458 1.4 1.4 0 0 1-.495.313q-.296.111-.697.111a2 2 0 0 1-.753-.132 1.45 1.45 0 0 1-.533-.377 1.6 1.6 0 0 1-.32-.58 2.5 2.5 0 0 1-.105-.745v-.506q0-.543.2-.95.201-.406.582-.633.384-.228.926-.228.357 0 .636.1.281.1.48.275.2.176.314.407Zm-8.64-.706H0v4h.791v-1.343h.803q.43 0 .732-.172.305-.177.463-.475a1.4 1.4 0 0 0 .161-.677q0-.374-.158-.677a1.2 1.2 0 0 0-.46-.477q-.3-.18-.732-.179m.545 1.333a.8.8 0 0 1-.085.381.57.57 0 0 1-.238.24.8.8 0 0 1-.375.082H.788v-1.406h.66q.327 0 .512.182.185.181.185.521m1.964 2.666V13.25h.032l1.761 2.675h.656v-3.999h-.75v2.66h-.032l-1.752-2.66h-.662v4z"/>
+                        </svg>
+                    </button>
+                    </div>
+                </div>
             </div>
         </div>
+    </div>
+    <div id="png-container" style="display: none;" >
+        <canvas id="canvasPNG" width="100" height="100" ></canvas>
     </div>
     <div id="canvas-container" class="cursor-draw">
         <div id="statusBar" >
@@ -665,6 +691,222 @@
 
     </div>
 
+        <script id="wledScript">
+
+        let wsWled;
+        let wledInfo;
+
+        function wledUpdate(opt)
+        {
+            
+            if(opt && opt.ports)
+            {
+                let wledPortIndex=parseInt($("#wledPort").val()) || 1;
+                $('#wledPort').html("");
+                opt.ports.forEach(p => {
+                   
+                $('#wledPort').append($('<option>', {
+                        value: p,
+                        text: "ID"+p+" "+(p.portName?p.portName:""),
+                        selected: p==wledPortIndex
+                        }));
+
+                });
+                return;
+            }
+            
+            if(!wsWled)
+                return;
+
+            if(!wledInfo)
+                return;
+            
+            
+
+            let wledPortIndex=parseInt($("#wledPort").val()) || 1;
+
+            let port=VIEW.sMap.ports.find(l => (l.port==wledPortIndex));
+            
+            if(!port)
+            {
+                wsWled.send(JSON.stringify({seg:{i:[0,wledInfo.leds.count,"00"]}}));
+                return;
+            }
+                
+            
+            let d=[];
+            d.push(0);
+            d.push(port.ledCount);
+            d.push("ffffff");
+            //add selected
+            let selected=VIEW.sMap.getSelectedLeds().filter(l => (l.port==0 && l.lineIndex==wledPortIndex)).map(l => (l.ledIndex-1));
+
+            if(selected.length)
+            {
+                selected.sort((a,b) => (a-b));
+                //console.log(selected);
+
+                let l=selected[0];
+                d.push(selected[0]);
+                for(let i in selected)
+                {
+                    if(selected[i]>l+1)
+                    {
+                        d.push(l+1);
+                        d.push("00FF00");
+                        d.push(selected[i]);
+                    }
+                    l=selected[i];
+                }
+                d.push(l+1);
+                d.push("00FF00");
+            }
+
+            d.push(port.ledCount);
+            d.push(wledInfo.leds.count);
+            d.push("000000");
+
+            if(opt && opt.gen)
+            {
+                d.push(port.ledCount);
+                d.push(port.ledCount+opt.gen);
+                d.push("FF0000");
+            }
+
+            if(VIEW.sMap.lastLed && VIEW.sMap.lastLed.lineIndex==wledPortIndex)
+            {
+                d.push(VIEW.sMap.lastLed.ledIndex-1);
+                d.push("0000FF");
+            }
+            console.log(d);
+            //todo may divide send in 2 part
+            wsWled.send(JSON.stringify({seg:{i:d}}));
+
+        }
+
+
+        $("#wledPower").on("change",function(){
+
+            let v=parseInt($("#wledPower").val());
+
+            if(wsWled)
+            {
+                wsWled.send(JSON.stringify({v:true,time:Date.now()/1000,bri:v}));
+            }
+
+        });
+
+        function wledTestInterval(e) {
+            e.preventDefault();
+            let k=parseInt($("#WledTestInterval").val());
+
+            if(wsWled)
+            {
+                let d=[];
+                //
+                for(let i=0;i<wledInfo.leds.count;i+=k)
+                {
+                    d.push(i);
+                    d.push("0000FF");
+                    d.push(i+1);
+                    d.push(i+k);
+                    d.push("000000");
+                }
+                //console.log(d);
+                wsWled.send(JSON.stringify({seg:{i:d}}));
+            }
+
+        }
+
+        $("#WledTestInterval").on("change",wledTestInterval);
+
+        function wledData(evt,ws)
+        {
+            //console.log(evt,ws);
+
+            let data=JSON.parse(evt.data);
+            
+            if(data.info && data.info.leds.count)
+            {
+                wledInfo=data.info;
+                //console.log(data);
+                $("#wledPower").val(data.state.bri);
+
+                $("#wledData").html(
+                    "Leds: "+data.info.leds.count+" \n"+
+                    "Wifi: "+data.info.wifi.signal+" "+data.info.wifi.rssi+" \n"+
+                    "Current: "+data.info.leds.pwr/1000+"A\n"
+                );
+            }
+        }
+
+        function wledConnect(addr)
+        {
+            if(wsWled)
+            {
+                wsWled.close();
+                wsWled=null;
+                return;
+            }
+
+            //let wledAddr=$("#wledAddr").val();
+
+            if ("WebSocket" in window)
+            {	
+                let websocket = new WebSocket("ws://"+addr+"/ws");
+                try {
+                    websocket.binaryType = "arraybuffer";//"blob";//
+                    websocket.onopen = function(evt) { wsWled=this; $("#btConnectWled").html("Disconnect");$("#btConnectWled").addClass("btn-danger"); };
+                    websocket.onclose = function(evt) {  $("#btConnectWled").html("Connect"); $("#btConnectWled").removeClass("btn-danger"); };
+                    websocket.onmessage = function(evt) { wledData(evt,websocket) };
+                } catch(exception) {
+                    alert('Error' + exception);  
+                }
+            }
+            else
+            {
+                // The browser doesn't support WebSocket
+                alert("WebSocket NOT supported by your Browser!");
+            }
+        }
+
+        function wledCheck()
+        {
+            if(wsWled)
+            {
+                wsWled.close();
+                wsWled=null;
+                return;
+            }
+
+            let wledAddr=$("#wledAddr").val();
+
+            localStorage.setItem("wledAddr",wledAddr);
+
+            $.get("http://"+wledAddr+"/json/info", function(data, status){
+                console.log(data,status);
+                if(status=="success")
+                    wledConnect(wledAddr);
+            });
+
+            $.get("http://"+wledAddr+".local/json/info", function(data, status){
+                console.log(data,status);
+                if(status=="success")
+                    wledConnect(wledAddr+".local");
+                
+            });
+
+            
+           
+        }
+
+        $("#wledAddr").val(localStorage.getItem("wledAddr"));
+
+        $("#btConnectWled").on("click",wledCheck);//wledConnect);
+
+
+
+    </script>
     <script class="scTools">
         // Convertisseur de couleur pour le moteur PixiJS (HSL vers Hexadécimal numérique)
         function hslToHex(h, s, l) {
@@ -794,7 +1036,8 @@
 
             static setActiveMap(map)
             {
-
+                if(map==null)
+                    return;
                 this.sMap=map;
                 viewport.addChildAt(gridGraphics,viewport.children.length-2); //use opacity to dim other maps
                 viewport.addChildAt(map.getGraphics(),viewport.children.length-1);  // -1 select graphic stays on top
@@ -802,6 +1045,7 @@
                 this.sMap.setSize();//force size update to dom object..
                 this.drawSelect();
                 this.drawGrid();
+                this.toLocalStorage(); //update active map
             }
 
             static addMap(map)
@@ -817,13 +1061,33 @@
                 }
             }
 
+            static removeMap(m)
+            {
+                if(!m)
+                    m=this.sMap;
+
+                viewport.removeChild(m.getGraphics());
+                this.maps.splice(this.maps.indexOf(m),1);
+
+                m.remove();
+
+                if(this.maps.length>0)
+                    this.setActiveMap(this.maps[0]);
+                else
+                {
+                    let n = new MAP();
+                    this.setActiveMap(n);
+                }
+                this.updateLayers();
+                this.draw();
+                this.toLocalStorage();
+            }
+
             static toLocalStorage()
             {
                 //let out={offsetX:this.offsetX,offsetY:this.offsetY,scale:this.scale};
                 //localStorage.setItem("view",JSON.stringify(out));
-
-
-                let proj = {name:"DefProj",maps:[]};
+                let proj = {name:"DefProj",maps:[],active:this.sMap.uuid};
 
                 for(let i in this.maps )
                 {
@@ -840,7 +1104,7 @@
 
                 this.drawGrid();
 
-                this.toLocalStorage();
+                //this.toLocalStorage();
             }
 
             static getMaxBoundary()
@@ -868,7 +1132,7 @@
                 return {w:wMax,h:hMax,xMin:xMin,xMax:xMax,yMin:yMin,yMax:yMax};
             }
 
-            static drawGrid()
+            static drawGrid(opt)
             {
                 gridGraphics.clear();
                 if(this.maps.length==0)
@@ -881,23 +1145,50 @@
                 const totalHeightPx = max.h*POINT_SPACING;//this.height * POINT_SPACING;
 
                 // Fond noir de la zone
-                gridGraphics.rect(-POINT_SPACING/2 + startXPx, -POINT_SPACING/2 +startYPx, totalWidthPx+POINT_SPACING/2, totalHeightPx+POINT_SPACING/2);
+                gridGraphics.rect(-POINT_SPACING/2 + startXPx, -POINT_SPACING/2 +startYPx, totalWidthPx+POINT_SPACING, totalHeightPx+POINT_SPACING);
                 gridGraphics.fill({color:0x161616,alpha:0.8});
 
 
-
+                
                 // Dessin des petits points d'intersection
-                for (let x = Math.min(max.xMin,0); x < Math.max(max.w,max.xMax); x++) {
-                    for (let y = Math.min(max.yMin,0); y < Math.max(max.h,max.yMax); y++) {
-                        // Pour préserver la mémoire WebGL sur de très grands plans,
-                        // on espace les repères visuels si la grille est immense.
-                        if (this.width > 1000 && (x % 2 !== 0 || y % 2 !== 0)) continue;
-                        gridGraphics.rect(x * POINT_SPACING, y * POINT_SPACING, 2, 2).fill(0x333366);
+                if(0)
+                {
+                    let xm=Math.min(max.xMin,0);
+                    let xM=Math.max(max.w,max.xMax);
+                    let ym=Math.min(max.yMin,0);
+                    let yM=Math.max(max.h,max.yMax);
+                    for (let x = xm; x < xM; x++) {
+                        for (let y = ym; y < yM; y++) {
+                            // Pour préserver la mémoire WebGL sur de très grands plans,
+                            // on espace les repères visuels si la grille est immense.
+                            if (Math.max(max.w,max.xMax) > 400 && (x % 2 !== 0 || y % 2 !== 0)) continue;
+                            gridGraphics.rect(x * POINT_SPACING, y * POINT_SPACING, 2, 2).fill(0x333366);
+                        }
                     }
                 }
+                else
+                {
+                    let xm=Math.min(max.xMin,0);
+                    let xM=Math.max(max.w,max.xMax);
+                    let ym=Math.min(max.yMin,0);
+                    let yM=Math.max(max.h,max.yMax);
+                    //points are heavy to generate, try lines
+                    for (let x = xm; x < xM; x++)
+                    {
+                        gridGraphics.moveTo(x * POINT_SPACING+POINT_SPACING/2, ym * POINT_SPACING-POINT_SPACING/2)
+                                    .lineTo(x * POINT_SPACING+POINT_SPACING/2, yM * POINT_SPACING+POINT_SPACING/2).stroke({ width: 2, color: 0x333366, alpha:0.2});
+                    }
+
+                    for (let y = ym; y < yM; y++)
+                    {
+                        gridGraphics.moveTo(xm * POINT_SPACING-POINT_SPACING/2, y * POINT_SPACING+POINT_SPACING/2)
+                                    .lineTo(xM * POINT_SPACING+POINT_SPACING/2, y * POINT_SPACING+POINT_SPACING/2).stroke({ width: 2, color: 0x333366, alpha:0.2});
+                    }
+
+                }  
 
                 // Bordure
-                gridGraphics.rect(-POINT_SPACING/2, -POINT_SPACING/2, totalWidthPx +POINT_SPACING/2, totalHeightPx+POINT_SPACING/2);
+                gridGraphics.rect(-POINT_SPACING/2, -POINT_SPACING/2, totalWidthPx +POINT_SPACING, totalHeightPx+POINT_SPACING);
                 gridGraphics.stroke({ width: 4, color: 0x00adb5, alpha: 1 });
 
                 // bordure Map
@@ -906,7 +1197,7 @@
                 const mapWidthPx = this.sMap.width * POINT_SPACING;
                 const mapHeightPx =  this.sMap.height * POINT_SPACING;
                 
-                gridGraphics.rect(mapXPx-POINT_SPACING/2, mapYPx-POINT_SPACING/2, mapWidthPx +POINT_SPACING/2, mapHeightPx+POINT_SPACING/2);
+                gridGraphics.rect(mapXPx-POINT_SPACING/2, mapYPx-POINT_SPACING/2, mapWidthPx +POINT_SPACING, mapHeightPx+POINT_SPACING);
                 gridGraphics.stroke({ width: 4, color: 0xb5ad00, alpha: 0.9 });
 
 
@@ -1344,6 +1635,33 @@
                 this.sMap.draw();
             }
 
+            static drawPNG()
+            {
+                let grid=parseInt($("#gridPNG").val());
+                const canvas = document.getElementById("canvasPNG");
+                canvas.width=this.sMap.width*grid;
+                canvas.height=this.sMap.height*grid;
+
+                let ctx = canvas.getContext("2d");
+                ctx.fillStyle = "black";
+                ctx.fillRect(0,0,canvas.width, canvas.height);
+                ctx.fillStyle = "white";
+
+                this.sMap.leds.forEach(l => {
+
+                    if(l.lineIndex==0 || l.portIndex>0)
+                        return;
+
+                    if(grid>=3)
+                        ctx.fillRect(l.x*grid+1, l.y*grid+1, grid-2, grid-2);
+                    else if(grid==2)
+                        ctx.fillRect(l.x*grid+1, l.y*grid+1, 1, 1);
+                    else
+                        ctx.fillRect(l.x*grid, l.y*grid, grid, grid);
+
+                });
+            }
+
             static updateViewportTransform() {
                 viewport.position.set(this.offsetX, this.offsetY);
                 viewport.scale.set(this.scale);
@@ -1418,25 +1736,35 @@
                     default:
                         break;
                 }
-                
+                this.updateLayers();
+                this.drawGrid();
+                this.draw();   
             }
 
             static addLayer()
             {
                 let m=new MAP();
-                m.setName("Layer"+(this.maps.length+1));
+                //m.setName("Layer"+(this.maps.length+1));
                 this.updateLayers();
                 this.updateStats();
+                this.toLocalStorage();
+            }
+
+            static remLayer()
+            {
+                this.removeMap();
             }
 
             static updateLayers()
             {
                 $("#layerID").html("");
 
+                this.maps.sort((a,b)=> { if(a.name>b.name) return 1; else if(a.name<b.name) return -1});
+
                 this.maps.forEach((m,i) => {
                     $('#layerID').append($('<option>', {
                             value: m.uuid,
-                            text: "L"+i+" "+m.name,
+                            text: (m.name=="")?"L"+i:m.name,  //"L"+i+" "+
                             selected: (this.sMap===m)?true:false,
                             }));
                     });
@@ -1476,13 +1804,18 @@
 
                         let jqItem=$("<div class='stat-value-over'>P"+stats[i].line+"."+stats[i].count+"&nbsp;&nbsp;&nbsp;"+(stats[i].name?stats[i].name:"")+"</div>");
                         jqItem.data("portID",stats[i].line);
-                        jqItem.on("click",e => VIEW.zoomToPort($(e.target).data("portID")));
+                        jqItem.on("click",e => VIEW.zoomToPort(stats[i].p));
                         $("#port-list").append(jqItem);
                     }
                     //currentCountTxt.innerText=out;
                     totalCountTxt.innerText = this.sMap.getLedsCount();
 
+
+                    wledUpdate({ports:stats.map(e => e.line)});
+
                 }
+
+                
 
             }
 
@@ -1626,7 +1959,7 @@
                 {
                     this.sMap.setOffset(this.eCoords.x,this.eCoords.y);
                     //this.setGrid(this.eCoords.x-this.sMap.offsetX,null);
-                    this.drawGrid();
+                    this.drawGrid({skipDot:true}); //todo check latency with dot drawing
                     
                 }
                 else if(this.startPan.w)
@@ -1694,11 +2027,12 @@
 
                     //this.selectedLed=null;
                     this.sMap.select(null);
+                    
 
                     if (!e.shiftKey) {
                         this.sMap.deselectLeds();
                     }
-
+                    wledUpdate();
                 }
                 else if(this.mode==='edit')  //and over a led
                 {
@@ -1721,7 +2055,7 @@
                 {
                     this.sMap.deselectLeds();
                     this.sMap.select(hoverLed);
-                
+                    console.log("dlink down");
                     //this.sMap.suppr();
                 }
                 else if(this.mode==="draw")
@@ -1752,11 +2086,11 @@
                 }
                 this.lasteCoords=this.eCoords;
 
-                if (this.eCoords.x >= 0 && this.eCoords.x < this.width && this.eCoords.y >= 0 && this.eCoords.y < this.height) {
+                //if (this.eCoords.x >= 0 && this.eCoords.x < this.width && this.eCoords.y >= 0 && this.eCoords.y < this.height) {
                     coordTxt.innerText = `X: ${this.eCoords.x}, Y: ${this.eCoords.y}`;
-                } else {
-                    coordTxt.innerText = `Hors limites`;
-                }
+                //} else {
+                //    coordTxt.innerText = `Hors limites`;
+                //}
 
                 if(this.startPan)
                 {
@@ -1803,7 +2137,14 @@
                         this.selectionBox.count=this.sMap.selectBox(e,xMin,yMin,xMax,yMax);
                     }
 
+                   
+
                     this.drawSelect();
+
+                    if(this.selectionBox.gen)
+                        wledUpdate({gen:this.selectionBox.gen.length});
+                    else
+                        wledUpdate();
                 }
                 else if(this.mode==="elink" ) //&& e.buttons===1)    
                 {
@@ -1824,10 +2165,12 @@
                 if(this.mode=="delete")
                 {
                     this.sMap.suppr();
+                    wledUpdate();
                 }
                 else if(this.mode=="dlink")
                 {
                     this.sMap.dlink();
+                   
                 }
                 else if(this.mode=="draw")
                 {
@@ -1840,8 +2183,9 @@
                             this.sMap.genLed(this.selectionBox.gen);
                         }
                     }
+                    wledUpdate();
                 }
-                else if(this.mode=="dport")
+                else if(this.mode=="dport" && e.button==0)
                 {
                     let eCoords = this.getEventCoords(e);
                     this.sMap.addPort(eCoords.x,eCoords.y);
@@ -1853,32 +2197,32 @@
                 {
                     this.sMap.linkFlyOff();
                     //this.sMap.deselectLeds(); //?
-                    return;
+                    //return;
                 }
                 else if( this.eCoordsDragStart)
                 {
-                    this.draw();
                     this.sMap.hasChange();
+                    this.draw();
+                    
                 }
 
                 //this.isPanning = false;
                 if(this.startPan)
                 {
+                   
                     if(this.startPan.offx!=undefined || this.startPan.offy!=undefined)
                     {
-                        if(e.shiftKey)
+                        if( (e.shiftKey && this.startPan.offx!=undefined && this.startPan.offy!=undefined) || (!e.shiftKey && !(this.startPan.offx!=undefined && this.startPan.offy!=undefined)) )
                         {
                             let eCoords = this.getEventCoords(e);
+
+                            let xInc=0;
+                            let yInc=0;
                             if(this.startPan.offx!=undefined)
-                            {
-                                let inc=this.startPan.offx-eCoords.x;
-                                this.sMap.offsetLeds(inc,0);
-                            }
-                            else if(this.startPan.offy!=undefined)
-                            {
-                                let inc=this.startPan.offy-eCoords.y;
-                                this.sMap.offsetLeds(0,inc);
-                            }
+                                xInc=this.startPan.offx-eCoords.x;
+                            if(this.startPan.offy!=undefined)
+                                yInc=this.startPan.offy-eCoords.y;
+                            this.sMap.offsetLeds(xInc,yInc);
                         }
                         this.draw();
                     }
@@ -1941,6 +2285,7 @@
                 this.selectionBox=null;
                 this.eCoordsDragStart=null;
 
+                this.sMap.linkTarget=null;//tod review with metho
                 this.sMap.linkFlyOff();
                 this.startPan=null;
                 this.sMap.setLastLed(null);
@@ -1949,14 +2294,24 @@
                 this.drawSelect();
             }
 
+            static undo()
+            {
+                this.sMap.undo();
+            }
+
             static selectAll(e)
             {
                 this.sMap.selectAll();
             }
 
-            static keydown(e)
+            static keyup(e)
             {
                 if ((e.ctrlKey || e.metaKey) && e.key === 'z') this.undo();
+            }
+
+            static keydown(e)
+            {
+                
                 if ((e.ctrlKey || e.metaKey) && e.key === 'c') this.copy(e);
                 if ((e.ctrlKey || e.metaKey) && e.key === 'v') this.paste(e);
                 if ((e.ctrlKey || e.metaKey) && e.key === 'a') this.selectAll(e);
@@ -1991,7 +2346,7 @@
                             break;
                     }
                 }
-                console.log(e);
+                //console.log(e);
             }
 
             static zoomOut()
@@ -2008,11 +2363,11 @@
                 
             }
 
-            static zoomToPort(num)
+            static zoomToPort(p)
             {
-                console.log("ZoomToPort",num);
+                console.log("ZoomToPort",p);
 
-                let p=this.sMap.getPort(num)
+                //let p=coords;//this.sMap.getPort(num)
 
                 const rect = container.getBoundingClientRect();
 
@@ -2028,16 +2383,20 @@
             static zoomFull()
             {
                 const rect = container.getBoundingClientRect();
-                this.scale=Math.min(rect.width/((this.width+6)*POINT_SPACING),rect.height/((this.height+4)*POINT_SPACING));
-                this.offsetX=20;
-                this.offsetY=20;
+                
+                let B = this.sMap.getMinMax();
+                console.log(B);
+                this.scale=Math.min(rect.width/((B.xMax-B.xMin+6)*POINT_SPACING),rect.height/((B.yMax-B.yMin+4)*POINT_SPACING));
+                //Math.min(rect.width/((this.width+6)*POINT_SPACING),rect.height/((this.height+4)*POINT_SPACING));
+                this.offsetX=-B.xMin*POINT_SPACING*this.scale+20;
+                this.offsetY=-B.yMin*POINT_SPACING*this.scale+20;
                 this.updateViewportTransform();
             }
 
             static setMode(btId)
             {
                 let oldMode=this.mode;
-                console.log(btId,oldMode);
+               
                 switch (btId) {
                     case "btZoomFull":
                         this.zoomFull();
@@ -2071,6 +2430,7 @@
 
                     case "btLink":
                         this.mode="elink";
+                        this.sMap.deselectLeds();
                         break;
 
                     case "btDelLink":
@@ -2093,6 +2453,7 @@
             static transform(t)
             {
                 selectGraphics.clear(); //need to clear
+                this.sMap.hasChange();
                 switch (t) {
                     case 'btTransExpand':
                         this.sMap.transformExpand();
@@ -2115,7 +2476,7 @@
                     default:
                         break;
                 }
-                this.sMap.hasChange();
+                
             }
 
             static setShape(s)
@@ -2170,7 +2531,12 @@
                 this.storageImport();
 
                 if(!this.sMap)
+                {
                     new MAP();
+                    this.toLocalStorage();
+                    
+                }
+                    
 
                 this.drawGrid();
                 this.updateViewportTransform();
@@ -2182,7 +2548,7 @@
 
             static storageImport()
             {
-                MAP.v2Import();
+                
 
                 //return;
                 
@@ -2198,14 +2564,19 @@
                     let projs=JSON.parse(projsStr);
                     let maps=projs[0].maps;
                     MAP.loadMAPS(maps);
+
+                    this.setActiveMap(this.maps.find(m => m.uuid==projs[0].active));
                 }
+
+                if(MAP.v2Import()>0)
+                    this.toLocalStorage();
 
                 VIEW.updateStats();
             }
 
-            static cxbImport(data)
+            static cxbImport(data,fileName)
             {
-                VIEW.sMap.cxbImport(data);
+                VIEW.sMap.cxbImport(data,fileName);
                 VIEW.updateStats();
             }
 
@@ -2250,7 +2621,7 @@
                 else if(p && typeof(p)==="object" && p.x!=null && p.y!=null)
                 {
                     //p is previous
-                    p.setLink(this);// no work this is not created yet ?
+                    p.setLink(this,0);// no work this is not created yet ?
                     //this.lineIndex=p.lineInex;
                     //this.linePos=p.linePos+1;
                     
@@ -2291,7 +2662,7 @@
 
             getPortStat()
             {
-                return {line:this.port,name:this.name,count:this.ledCount};
+                return {line:this.port,name:this.name,count:this.ledCount,p:this};
             }
 
             setCoords(x,y)
@@ -2373,6 +2744,9 @@
 
             updateDownstream()
             {
+                if(!this.next)
+                    return;
+                console.log("downstream check");
                 if(!this.prev)
                 {
                     if(this.port)
@@ -2390,7 +2764,7 @@
                 let led = this.next;
                 let pos = this.ledIndex;
                 let last=null;
-                while(led && pos<4096)
+                while(led && pos<1050)
                 {
                     led.lineIndex=this.lineIndex;
                     led.head=this.head;
@@ -2404,8 +2778,8 @@
                     last.head.ledCount=last.ledIndex;
                     //VIEW.updateStats(last.lineIndex);
                 }
-                if(pos>=4096)
-                    console.log("Downstream loop");
+                if(pos>=1050)
+                    console.log("Downstream loop > 1050");
             }
 
             removePrev()
@@ -2451,8 +2825,8 @@
                     }
                     to.prev=this;
                     //updateDownstream
-                    //if(check) //?
-                    this.updateDownstream();
+                    if(check) //?
+                        this.updateDownstream();
                 }
                 //console.log("setlink set end",{x:this.x,y:this.y},"=>",{x:this.next.x,y:this.next.y});
             }
@@ -2597,7 +2971,11 @@
             ports=[];
             leds=[];
 
+            undoData=[];
+
             lastLed=null;
+
+            changes=0;
 
             graphics;
 
@@ -2622,16 +3000,12 @@
 
                 this.graphics=new PIXI.Graphics();
                 VIEW.addMap(this);
+                this.toLocalStorage();
             }
 
             hasChange()
             {
-                console.trace();
-                //there has been a change
-                if(this.saveTimeout)
-                    clearTimeout(this.saveTimeout);
-
-                this.saveTimeout = setTimeout(this.toLocalStorage.bind(this), 2000);
+                this.changes++;
             }
 
             getGraphics()
@@ -2645,7 +3019,8 @@
                 this.name=name;
                 if(id)
                     this.id=id;
-                this.hasChange();
+                //this.hasChange();
+                this.toLocalStorage();
             }
 
             setSize(w,h)
@@ -2687,14 +3062,30 @@
 
             updateMinMax()
             {
+                if(this.leds.length==0)
+                {
+                    this.ledMinMax.xMin=this.offsetX;
+                    this.ledMinMax.xMax=this.offsetX+this.width;
+                    this.ledMinMax.yMin=this.offsetY;
+                    this.ledMinMax.yMax=this.offsetY+this.height;
+                    return;
+                }     
                 let X=this.leds.map( l => this.offsetX+l.x);
-                this.ledMinMax.xMin = Math.min.apply(null,X);
-                this.ledMinMax.xMax = Math.max.apply(null,X);
+                this.ledMinMax.xMin = Math.min(this.offsetX,Math.min.apply(null,X));
+                this.ledMinMax.xMax = Math.max(this.offsetX+this.width,Math.max.apply(null,X));
                 let Y=this.leds.map( l => this.offsetY+l.y);
-                this.ledMinMax.yMin = Math.min.apply(null,Y);
-                this.ledMinMax.yMax = Math.max.apply(null,Y);
+                this.ledMinMax.yMin = Math.min(this.offsetY,Math.min.apply(null,Y));
+                this.ledMinMax.yMax = Math.max(this.offsetY+this.height,Math.max.apply(null,Y));
                 //console.log("ledMinMax",this.ledMinMax);
+
                 
+                
+            }
+
+            updateStats()
+            {
+                this.ports.forEach(p => p.updateDownstream());
+                VIEW.updateStats();
             }
 
             getMinMax()
@@ -2832,6 +3223,18 @@
 
                     //ledsGraphics.endFill();
                 });
+
+                if(this.changes)
+                {
+                    
+                    //there has been a change
+                    if(this.saveTimeout)
+                        clearTimeout(this.saveTimeout);
+
+                    this.saveTimeout = setTimeout(this.toLocalStorage.bind(this), 1000);
+                    
+                }
+                
             }
 
             drawSelect(eCoords)
@@ -2862,11 +3265,11 @@
 
             addPort(x,y,num)
             {
-                x-=this.offsetX;
-                y-=this.offsetY;
-
                 if(this.getLedAt(x,y))
                     return ;
+
+                x-=this.offsetX;
+                y-=this.offsetY;
 
                 if(!num || typeof(num)!="number")
                 {
@@ -2902,6 +3305,9 @@
 
             getPortsStats()
             {
+
+                this.leds.filter(l => l.prev==null).forEach(l => l.updateDownstream());
+
                 return this.ports.map((e) => e.getPortStat());
             }
 
@@ -2931,17 +3337,19 @@
 
             pushLed(x,y)
             {
-                x-=this.offsetX;
-                y-=this.offsetY;
+                //x-=this.offsetX;
+                //y-=this.offsetY;
 
                 this.newLed(x,y);
                 VIEW.updateStats(this.leds.at(-1).lineIndex);
-                this.draw();  //?
                 this.hasChange();
+                this.draw();  //?
+                
             }
 
             genLed(a)
             {
+                let first;
                 let last;
                 for(let k in a)
                 {
@@ -2949,21 +3357,24 @@
                     if(typeof(p)=="object")
                     {
                         if(this.leds.length==0 || (parseInt(k)>0 && parseInt(k)%1024===0))
-                            this.addPort(this.offsetX+3,p.y+1,this.ports.length+1);
+                            last=this.addPort(this.offsetX+3,p.y+1,this.ports.length+1);
 
                         if(p.x!=null && p.y!=null)
                         {   
                             last=this.newLed(p.x,p.y);
                         }
                     }
+                    if(k==0)
+                        first=last;
                 }
+
                 if(last)
                 {
                     VIEW.updateStats(last.lineIndex);
                 }
-
-                this.draw();
                 this.hasChange();
+                this.draw();
+                
             }
 
             setLastLed(led)
@@ -2973,7 +3384,7 @@
                 else if(this.lastLed && led && led.next && led.lineIndex==0)
                 {
                     led.setHead();
-                    this.lastLed.setLink(led);
+                    this.lastLed.setLink(led,1);
                     //connect to 
                 }
                 else
@@ -3078,7 +3489,11 @@
                         s.selectLine();
                     }
                     else
+                    {
+                        console.log("Select all line",s.lineIndex);
                         this.leds.filter(l => (l.lineIndex==s.lineIndex)).forEach(l => (l.select()));
+                    }
+                        
                 }
                 else
                     this.leds.forEach(l => l.select());
@@ -3158,13 +3573,14 @@
                     }
 
                     if(n)
-                        p.setLink(n);
+                        p.setLink(n,1);
                     //pushLedLinked(led.x + positionCopy.x,led.y+ positionCopy.y,(led.toX!=null)?(led.toX+ positionCopy.x):null,(led.toY!=null)?(led.toY+ positionCopy.y):null);
                 }
 
                 this.pasteData=null;
-                this.draw();
                 this.hasChange();
+                this.draw();
+                
             }
 
             removeLed(l)
@@ -3191,19 +3607,25 @@
                 {
                     this.removeLed(s[i]);
                 }
-                this.draw();
+
+                this.updateStats();
                 this.hasChange();
+                this.draw();
+                
             }
 
             dlink()
             {
+                
                 let s=this.getSelectedLeds();
+                
                 for(let i in s)
                 {
                     s[i].detach();
                 }
-                this.draw();
                 this.hasChange();
+                this.draw();
+                
             }
 
             linkFlyOff()
@@ -3222,18 +3644,18 @@
                     this.deselectLeds();
                     l.select();
                     this.selectedLed=l;
-                    if(l.lineIndex==0)
+                    if(l.next && !l.prev)//l.lineIndex==0)
                     {
                        l.setTail();
                     }
                     this.linkTarget={t:l.next};
-                    l.setLink(null);
+                    l.setLink(null,0);
                     this.drawSelect();
                 }
                 else if(this.linkTarget && l===this.selectedLed)
                 {
                     //relink
-                    l.setLink(this.linkTarget.t);
+                    l.setLink(this.linkTarget.t,1);
                     this.linkTarget=null;
 
                     this.deselectLeds();
@@ -3249,14 +3671,14 @@
                     if(this.selectedLed.lineIndex==0 && l.lineIndex && l.isTail())
                     {
                         this.selectedLed.setHead();
-                        l.setLink(this.selectedLed);
+                        l.setLink(this.selectedLed,1);
                     }
                     else
                     {
                         if(l.lineIndex==0 && l.isTail())
                             l.setHead();
 
-                        this.selectedLed.setLink(l);
+                        this.selectedLed.setLink(l,1);
                     }
                         
                     if(!l.getNext())
@@ -3278,8 +3700,9 @@
                 {
                     this.linkFly=true;
                 }
-                this.draw();
                 this.hasChange();
+                this.draw();
+                
             }
 
             getSelectedLeds()
@@ -3314,7 +3737,7 @@
                     {
                         if(this.lastTarget)
                         {
-                            this.lastTarget.setLink(target);
+                            this.lastTarget.setLink(target,1);
                         }
                         target.select();
                         this.lastTarget=target;
@@ -3527,11 +3950,17 @@
                 let w = buffer1[4]*256 + buffer1[5];
                 let h = buffer1[6]*256 + buffer1[7];
                 console.log("cxb grid",w,h);
-                if(this.width<w)
-                    this.setSize(w,null);  //todo move to MAP size
-                if(this.height<h)
-                    this.setSize(null,h);
-
+                if(this.leds.length==0)
+                {
+                    this.setSize(w,h);
+                }
+                else
+                {
+                    if(this.width<w)
+                        this.setSize(w,null);  
+                    if(this.height<h)
+                        this.setSize(null,h);
+                }
                 let numArray1 =[63,81,46,147,93,243,194,55,107,210,127,160,189,25,83,227];
                 let num1 = 0;
                 for (let index = 114; index < 246; ++index)
@@ -3563,7 +3992,7 @@
                 return 512;
             }
             
-            cxbPaseLinks=[];
+            
             cxbParseData(buffer,offset)
             {
                 var buffer2 = new Uint8Array(buffer);
@@ -3600,14 +4029,14 @@
                         let L1={x:x1,y:y1};
                         let L2={x:x2,y:y2};
 
-                        // let t = this.cxbPaseLinks.find( d => ((d.L1.x==x1 && d.L1.y==y1) || (d.L1.x==x2 && d.L1.y==y2) || (d.L2.x==x1 && d.L2.y==y1) || (d.L2.x==x2 && d.L2.y==y2)) );
+                        // let t = this.cxbParseLinks.find( d => ((d.L1.x==x1 && d.L1.y==y1) || (d.L1.x==x2 && d.L1.y==y2) || (d.L2.x==x1 && d.L2.y==y1) || (d.L2.x==x2 && d.L2.y==y2)) );
                         // if(t)
                         // {
                         //     console.log("Found previous",t,L1,L2);
-                        //     this.cxbPaseLinks.push({L1:L2,L2:L1});
+                        //     this.cxbParseLinks.push({L1:L2,L2:L1});
                         // }
                         // else
-                            this.cxbPaseLinks.push({L1:L1,L2:L2});
+                            this.cxbParseLinks.push({L1:L1,L2:L2});
                     }
                     else
                     {
@@ -3624,26 +4053,32 @@
             {
                 let lostLinks=[];
                 //do Links
-                for(let i in this.cxbPaseLinks)
+                for(let i in this.cxbParseLinks)
                 {
-                    let L=this.cxbPaseLinks[i];
+                    let L=this.cxbParseLinks[i];
                     let f=this.getLedAt(L.L1.x,L.L1.y);
                     let t=this.getLedAt(L.L2.x,L.L2.y);
 
-                    if(!f.next && !t.prev)
+                    if(!t || !f)
                     {
-                        f.setLink(t);
+                        console.log("Missing led",L,f,t);
+                    }
+                    else if(!f.next && !t.prev && !t.port)
+                    {
+                        f.setLink(t,0);
                     }
                     else
                     {
-                        lostLinks.push(L); //post pone later to reduce head tail swtich
+                        lostLinks.push(L); //post pone later to reduce head tail switch
                     }
                 }
+                //console.log("X=O",this.cxbParseLinks.filter( e => (e.L1.x==0 || e.L2.x==0)));
+                //console.log("X=O",JSON.stringify(this.cxbParseLinks.filter( e => (e.L1.x==0 || e.L2.x==0))));
+                console.log("LostLinkst",lostLinks.length,lostLinks);
 
-                //console.log("X=O",this.cxbPaseLinks.filter( e => (e.L1.x==0 || e.L2.x==0)));
-                //console.log("X=O",JSON.stringify(this.cxbPaseLinks.filter( e => (e.L1.x==0 || e.L2.x==0))));
-
-                console.log("LostLinkst",lostLinks.length);
+                this.leds.filter(l => !l.prev).forEach(p => p.updateDownstream());
+                
+                //if(0)
                 for(let i in lostLinks)
                 {
                     let L=lostLinks[i];
@@ -3651,92 +4086,58 @@
                     let f=this.getLedAt(L.L1.x,L.L1.y);
                     let t=this.getLedAt(L.L2.x,L.L2.y);
 
-                    if(t.lineIndex && f.lineIndex==0)
+                    if( (t.lineIndex && f.lineIndex==0))
                     {
                         f.setHead();
                         t.setTail();
-                        t.setLink(f);
+                        t.setLink(f,1); //force update downstream
                         console.log("Revse",JSON.stringify(L));
                     }
                     else //if(f.lineIndex && t.lineIndex==0)
                     {
-                        //console.log("F set head",L);
                         t.setHead();
                         f.setTail();
-                        f.setLink(t);
+                        f.setLink(t,1);
                     }
                 }
 
+                //this.ports.forEach(p => p.updateDownstream());
+                VIEW.updateStats();
+                this.cxbParseLinks=[]; //clear links
                 this.draw();
             }
 
             cxbParseBuffer(buffer)
             {
-                console.log(this); 
+                //console.log(this); 
                 let size=buffer.byteLength;
-                console.log("file size",size);
+                //console.log("file size",size);
                 let offset=this.cxbParseHeader(buffer);
+                this.cxbParseLinks=[];
                 while(offset<size)
                 {
                     //console.log("offset",offset);
                     let rv=this.cxbParseData(buffer,offset);
                     offset+=rv;
                 }
-
                 setTimeout(this.cxbLoadLink.bind(this),100); //draw point and finish loading link ...
 
                 VIEW.zoomFull();
-
-                //todo show modal loading XXX Links
-
-                // for(let i in this.points)
-                // {
-                //     let p = this.points[i];
-                //     if(!p.prev)
-                //     {
-                //         let count=0;
-                //         while(p)
-                //         {
-                //             count++;
-                //             p=p.next;
-                //         }
-                //         console.log("There is a dead tail size ",count);
-                //     }
-                // }
-                for(let i in this.outputs)
-                {
-                    let o=this.outputs[i];
-                    if(!o.link)
-                    {
-                        console.log("Output",o.o," has no link",o);
-                        /*
-                        let l=this.link.find((e) => (e.x==o.x && e.y==o.y));
-                        console.log("Found link ",l);
-                        l=this.link.find((e) => (e.X==o.x && e.Y==o.y));
-                        console.log("Found link tail ",l);
-                        */
-
-                    }
-                }
-                
-                // console.log("Points loaded",this.getPointsCount());
-                // console.log("Output Counts",this.getOutputsCount());
-                // console.log("Outpus ",this.getOutputsDetails());
-                // console.log(this);
-
                 this.draw();
-
-                // //this.export();
-
-                // this.save();
-                //this.linkClean();
-                //console.log(this);
             }
 
 
-            cxbImport(data)
+            cxbImport(data,fileName)
             {
+               
+                if(this.name=="")
+                {
+                    this.setName(fileName);
+                    VIEW.updateLayers();
+                }
                 this.cxbParseBuffer(data);
+                //clear all data
+                
             }
 
             cxbExport()
@@ -3878,13 +4279,14 @@
 
             toJSON()
             {
-                let map={name:this.name,h:this.height,w:this.height,x:this.offsetX,y:this.offsetY,id:this.id,uuid:this.uuid,ts:Date.now(),ports:[]};
+                let map={name:this.name,h:this.height,w:this.width,x:this.offsetX,y:this.offsetY,id:this.id,uuid:this.uuid,ts:Date.now(),ports:[]};
 
                 for(let i in this.ports)
                 {
                     let portArray=[];
                     let s=this.ports[i].getNext();
-                    while(s)
+                    
+                    while(s && portArray.length<1050)
                     {
                         portArray.push(s);
                         s=s.getNext();
@@ -3894,31 +4296,98 @@
                     map.ports.at(-1).unshift([this.ports[i].x,this.ports[i].y,this.ports[i].port,this.ports[i].name]);
                 }
 
-                map.unmap=this.leds.filter(l => (l.lineIndex==0)).map(function(l){let r=[l.x,l.y]; if(l.next){r.push(l.next.x); r.push(l.next.y)} return r;});
+                let unmapHead=this.leds.filter(l => (l.lineIndex==0 && l.prev==null));
+
+                map.unmap=[];
+                for(let i in unmapHead)
+                {
+                    let s=unmapHead[i];
+                    let count=0;
+                    while(s && count<65000)  //??
+                    {
+                        let r=[s.x,s.y];
+                        if(s.next)
+                            {r.push(s.next.x); r.push(s.next.y)}
+                        map.unmap.push(r);
+                        s=s.getNext();
+                        count++;
+                    }
+                }
+
+                //map.unmap=this.leds.filter(l => (l.lineIndex==0)).map(function(l){let r=[l.x,l.y]; if(l.next){r.push(l.next.x); r.push(l.next.y)} return r;});
 
                 return map;
+            }
+
+            clear()
+            {
+                this.leds.forEach(l => l.remove());
+                this.leds=[];
+                this.ports=[];
+                //draw ?
+            }
+
+            undo()
+            {
+                console.log("undo",this.undoData.length);
+
+                if(this.changes==0 && this.undoData.length<2)
+                    return;
+
+                if(this.changes>0 && this.undoData.length==0)
+                    return;
+
+                if(this.changes==0)  //last data has been saved
+                    this.undoData.shift(); //move to RedoData ?
+
+                let str=this.undoData.shift();
+                let data=JSON.parse(str);
+
+                console.log(data);
+                //clear
+                this.clear();
+
+
+                //undoIndex=1;
+                this.loadJSONV3(data);
+                
             }
             
             toLocalStorage()
             {
+                this.changes=0;
                 console.log("MAP to localstorage",this.name,this.id,this.uuid);
                 
-                if(this.leds.length===0)
-                    return;
+                //if(this.leds.length===0)
+                //    return;
                 let out="";
                 out=JSON.stringify(this.toJSON());
+
+                if(this.leds.length>0)
+                {
+                    this.undoData.unshift(out);
+                    if(this.undoData.length>10)
+                        this.undoData.pop();
+                }
                 localStorage.setItem("MAP-"+this.uuid,out);
                 
             }
 
+            removeStorage()
+            {
+                localStorage.removeItem("MAP-"+this.uuid);
+            }
+
+            remove()
+            {
+                this.leds.forEach(l => l.remove());//may not needed 
+                this.removeStorage();
+            }
+
             loadJSONV3(data)
             {
-                this.offsetX = data.x;
-                this.offsetY = data.y;
-                //this will trigger the update border with the offset configured above
-                this.width=data.w;
-                this.height=data.h;
-                this.updateBorder();
+                
+                this.removeStorage();
                 
                 this.uuid = data.uuid;
                 this.id = data.id;
@@ -3935,7 +4404,7 @@
                         if(idx==="0")//&& l.length==3)
                         {
                             prev=this.addPort(l[0],l[1],l[2]);
-                            if(l.length>3 && typeof(l[3])=="string")
+                            if(prev && l.length>3 && typeof(l[3])=="string")
                                 prev.setPortName=l[3];                        
                         }
                         else 
@@ -3945,35 +4414,39 @@
                     }
                 }
 
-                this.lastLed=null;
+                let prev=null;
                 for(let idx in data.unmap)
                 {
                     let link = data.unmap[idx];
 
-                    if(this.lastLed && this.lastLed.x!=link[0] && this.lastLed.y!=link[1] && this.lastLed.lineIndex!==0)
-                        this.lastLed=leds.find(l => l.x === link[0] && l.y === link[1] && l.lineIndex==0);
-                    //else
-                    //    this.lastLed=null;
-
-                    //let prev=null;
-                    if(!this.lastLed)
-                        this.addLed(link[0],link[1]);
-                    
                     if(link.length===4)
                     {
-                        let to=this.leds.find(l => l.x === link[2] && l.y === link[3] && l.lineIndex==0);
-
-                        if(to)
-                        {
-                            //link
-                            to.setLink(to);
-                            //this.lastLed.ledNext=to;
-                            //to.ledPrev=lastLed;   
-                        }
+                        if(!prev)
+                            prev=this.addLed(link[0],link[1]);
+                       
+                        prev=this.addLed(link[2],link[3],prev);
+                    }
+                    else
+                    {
+                        if(prev && prev.x==link[0] && prev.y == link[1])
+                            prev=null;
                         else
-                            this.addLed(link[2],link[3],this.lastLed);
+                            this.addLed(link[0],link[1]);
+
                     }
                 }
+
+                this.leds.filter(l => l.prev==null).forEach( p => p.updateDownstream());
+                //this.ports.forEach( p => p.updateDownstream());
+
+                this.lastLed=null;
+
+                //points are loaded without offset set
+                this.offsetX = data.x;
+                this.offsetY = data.y;
+                //this will trigger the update border with the offset configured above
+                this.setSize(data.w,data.h);
+
                 this.draw();
 
                 console.log("Loaded MAP ",this.id,this.name,this.uuid);
@@ -4032,6 +4505,7 @@
                             this.addLed(link[2],link[3],this.lastLed);
                     }
                 }
+                this.leds.filter(l => l.prev==null).forEach( p => p.updateDownstream());
                 this.draw();
                 this.toLocalStorage();
             }
@@ -4061,7 +4535,7 @@
             static v2Import()
             {
                 let layersStr=localStorage.getItem("layers");
-
+                let rv=0;
 
                 let layers;
                 if(layersStr!=null && layersStr!="")
@@ -4087,6 +4561,7 @@
                             {
                                 //setGrid(mapping.grid.w,mapping.grid.h); //force grid ?
                                 //jsonToMap(JSON.parse(ledsStr));
+                                rv++;
                                 let map = new MAP();
                                 map.setName(l.name,i);
                                 map.setOffset(l.offset.x,l.offset.y);
@@ -4111,7 +4586,7 @@
                         return;
 
                     let m = JSON.parse(mapStr);
-
+                    rv++;
                     let map = new MAP();
                     if(layers && selectedLayer && layers[selectedLayer])
                     {
@@ -4121,6 +4596,7 @@
                     map.loadJSONV2(m);
                     localStorage.setItem("mapHashStr",hash);  //prevent remove old V2 mapping data
                 }
+                return rv;
             }
         }
 
@@ -4129,1899 +4605,8 @@
 
     </script>
 
-    <!--
-    <script>
-        
 
 
-        // Dimensions initiales
-        let gridWidthPoints = 20;
-        let gridHeightPoints = 10;
-        
-
-        let undoData = [];
-        //let undoIndex = 0;
-
-        let leds = [];
-        let ports = [];
-        let currentLine = 1;
-
-        // Navigation
-        let scale = 1.5;//0.4;
-        let offsetX = 40;
-        let offsetY = 40;
-        let isPanning = false;
-        let startPanX = 0;
-        let startPanY = 0;
-
-        let isImporting=false;
-
-        let forceDrawFull=true;
-        let lastDrawIsFull=false;
-        let lastLed = null;
-        let selectedLed = null;
-        let isDraggingLed = false;
-        let hasDraggedLed = false;
-        let isLinkFly = false;
-
-        // Mode Sélection Multiple
-        let isSelectingBox = false;
-        let selectionBox = null; // {startX, startY, currentX, currentY}
-        let selectionCount = 0;
-        let selectionGradiant = null;
-        let selectionShift = false;
-        let selectedLedsBeforeDrag = []; // Positions initiales des leds sélectionnées lors d'un déplacement groupé
-        let groupDragStart = { x: 0, y: 0 };
-        let linkTarget = null;
-
-        let positionCopy = null;
-        let selectedCopy = null;
-        let pasteStep = false;
-
-        
-/*
-        // Initialisation de l'application PixiJS
-        const app = new PIXI.Application({
-            resizeTo: container,
-            backgroundColor: 0x141414,
-            antialias: true
-        });
-
-        app.ticker.maxFPS = 20;
-
-        container.appendChild(app.view);
-
-        // Conteneurs Pixi pour organiser la scène (comme des calques)
-        const viewport = new PIXI.Container();
-        app.stage.addChild(viewport);
-
-        const gridGraphics = new PIXI.Graphics();
-        const wiresGraphics = new PIXI.Graphics();
-        const ledsGraphics = new PIXI.Graphics();
-        const selectGraphics = new PIXI.Graphics();
-        const layerGraphics = new PIXI.Graphics();
-
-        viewport.addChild(layerGraphics);
-        viewport.addChild(gridGraphics);
-        viewport.addChild(wiresGraphics);
-        viewport.addChild(ledsGraphics);
-        viewport.addChild(selectGraphics);
-    */
-        // Appliquer les transformations géométriques de vue (Zoom / Déplacement)
-        function updateViewportTransform() {
-            viewport.position.set(offsetX, offsetY);
-            viewport.scale.set(scale);
-            zoomTxt.innerText = `${Math.round(scale * 100)}%`;
-
-            localStorage.setItem("view",JSON.stringify({scale:scale,offsetX:Math.floor(offsetX),offsetY:Math.floor(offsetY)}));
-        }
-
-        // Dessin de la grille matricielle fixe de fond
-        function drawGrid() {
-            
-        }
-
-        function serpentinePoint_old()
-        {
-            let out=[];
-            if(selectionBox && selectionGradiant)
-            {
-                let X=selectionBox.currentX - selectionBox.startX;
-                let Y=selectionBox.currentY - selectionBox.startY;
-
-                if(X===0 && Y===0)
-                    return null;
-
-                if(selectionBox.currentX < selectionBox.startX)
-                    X=selectionBox.startX - selectionBox.currentX;
-                if(selectionBox.currentY < selectionBox.startY)
-                    Y=selectionBox.startY - selectionBox.currentY;
-
-                //compute septentine
-                let lx=selectionBox.startX;
-                let ly=selectionBox.startY;
-                let ix=1;
-                let iy=1;
-                if(selectionBox.currentX < selectionBox.startX)
-                    ix=-1;
-                if(selectionBox.currentY < selectionBox.startY)
-                    iy=-1;
-
-                let mY=Y;
-                let mX=X;
-                if(selectionGradiant.gX<selectionGradiant.gY)
-                {
-                    mY=X;
-                    mX=Y;
-                }
-                let count=0;
-                out.push({x:lx, y:ly});
-                for (let sy=0;sy<=mY;sy++)
-                {
-                    for (let sx=0;sx<mX;sx++)
-                    {
-                        if(selectionGradiant.gX>selectionGradiant.gY)
-                            lx+=ix;
-                        else
-                            ly+=iy;
-
-                        out.push({x:lx, y:ly});
-                    }
-
-                    //end line change direction
-                    if(selectionGradiant.gX>selectionGradiant.gY)
-                    {
-                        ix*=-1;
-                        ly+=iy;
-                    }
-                    else
-                    {
-                        iy*=-1;
-                        lx+=ix;
-                    }
-                    if(sy<mY)
-                        out.push({x:lx, y:ly});
-                }
-                return out;
-            }
-            return null;
-        }
-
-        
-
-        function drawSelect() {
-            selectGraphics.clear();
-            
-            if(selectedLed && linkTarget)
-            {
-                selectGraphics.lineStyle(2, 0xFFFFFF, 1);
-                    
-                selectGraphics.moveTo(selectedLed.ptX * POINT_SPACING, selectedLed.ptY * POINT_SPACING);
-            
-                selectGraphics.lineTo(linkTarget.x * POINT_SPACING, linkTarget.y * POINT_SPACING);
-            }
-            else if(selectionBox)
-            {
-                selectGraphics.lineStyle(2, 0x00adb5, 0.5);
-
-                let x=selectionBox.startX;
-                let X=selectionBox.currentX - selectionBox.startX;
-                let y=selectionBox.startY;
-                let Y=selectionBox.currentY - selectionBox.startY;
-                if(selectionBox.currentX < selectionBox.startX)
-                {
-                    x=selectionBox.currentX;
-                    X=selectionBox.startX - selectionBox.currentX;
-                }
-                if(selectionBox.currentY < selectionBox.startY)
-                {
-                    y=selectionBox.currentY;
-                    Y=selectionBox.startY - selectionBox.currentY;
-                }
-
-                selTxt.innerText = `${X+1}x${Y+1} ${selectionCount}`;
-
-                if(selectionShift && !isSelectingBox) //force SQARE
-                {
-                    let M=Math.min(Math.abs(X),Math.abs(Y));
-                    if(X<0)
-                        X=-M;
-                    else
-                        X=M;
-                    if(Y<0)
-                        Y=-M;
-                    else
-                        Y=M;
-                }
-
-                if(shapeType.value === 'circle' && !isSelectingBox)
-                {
-                    //selectGraphics.drawEllipse( (x+X/2) * POINT_SPACING, (y+Y/2) * POINT_SPACING, Math.abs(X)/2*POINT_SPACING,Math.abs(Y)/2*POINT_SPACING);
-                    selectGraphics.drawEllipse( (x) * POINT_SPACING, (y) * POINT_SPACING, POINT_SPACING,POINT_SPACING);
-                    selectGraphics.drawEllipse( (x) * POINT_SPACING, (y) * POINT_SPACING, Math.abs(X)*POINT_SPACING,Math.abs(Y)*POINT_SPACING);
-                }
-                else
-                    selectGraphics.drawRect( (x-0.5) * POINT_SPACING, (y-0.5) * POINT_SPACING, 
-                                (X+1) * POINT_SPACING, (Y+1) * POINT_SPACING);
-
-
-
-                if(!isSelectingBox)
-                {
-                   
-
-                    //compute generation
-                    const s=generatePoint();
-                    for(let idx in s)
-                    {
-                        const colorHex = hslToHex(idx/s.length*360, 85, 50);
-                        selectGraphics.lineStyle(2, colorHex, 1);
-                        if(idx==0)
-                            selectGraphics.moveTo(s[idx].x * POINT_SPACING, s[idx].y * POINT_SPACING);
-                        else
-                            selectGraphics.lineTo(s[idx].x * POINT_SPACING, s[idx].y * POINT_SPACING);
-                    }
-
-                    if(s)
-                        wsUpdate({gen:s.length});
-                    
-                    selTxt.innerText = `${X+1}x${Y+1} ${s?s.length:""}`;
-                }
-                else
-                    selTxt.innerText = `${X+1}x${Y+1} ${selectionCount}`;
-            }
-            else if(selectedCopy && positionCopy)
-            {
-
-                selectedCopy.forEach(led => {
-
-                    selectGraphics.lineStyle(1, 0xffffff, 0.5); // Bordure blanche classique
-                    //ledsGraphics.beginFill(colorHex);
-                    selectGraphics.drawCircle((led.x + positionCopy.x ) * POINT_SPACING, (led.y + positionCopy.y) * POINT_SPACING, 5);
-                    selectGraphics.endFill();
-
-                });
-
-            }
-            // else if(selectedLed)
-            // {
-            //     selTxt.innerHTML="ID "+selectedLed.lineIndex+"."+selectedLed.ledIndex;
-
-            //     selectGraphics.lineStyle(2, 0xffea00, 1); // Bordure selection
-            //     selectGraphics.drawCircle(selectedLed.ptX * POINT_SPACING, selectedLed.ptY* POINT_SPACING, 8);
-            //     //selectGraphics.endFill();
-            // }
-            else if(isDraggingLed && selectedLedsBeforeDrag)
-            {
-                selectedLedsBeforeDrag.forEach(led => {
-
-                    selectGraphics.lineStyle(2, 0xff00ea, 1); // Bordure selection
-                    selectGraphics.beginFill(0xff0000);
-                    selectGraphics.drawCircle(led.initialX * POINT_SPACING, led.initialY* POINT_SPACING, 5);
-                    selectGraphics.endFill();
-                });
-            }
-            else
-                selTxt.innerText ="";
-
-
-            //allways show selected leds
-            leds.filter(l => l.selected).forEach(led => {
-
-                selectGraphics.lineStyle(2, 0xffea00, 1); // Bordure selection
-                selectGraphics.drawCircle(led.ptX * POINT_SPACING, led.ptY* POINT_SPACING, 8);
-
-            });
-
-        }
-
-        // Dessin combiné des connexions de fils et des cercles des LEDs (Rendu Batché WebGL)
-        function drawLedsAndWires() {
-            //drawLedsAndWiresTempo=undefined;
-            wiresGraphics.clear();
-            ledsGraphics.clear();
-
-            // Calcul des coordonnées de cadrage de l'écran par rapport à la grille locale
-            const viewLeft = -offsetX / scale;
-            const viewTop = -offsetY / scale;
-            const viewRight = (app.screen.width - offsetX) / scale;
-            const viewBottom = (app.screen.height - offsetY) / scale;
-
-            const margin = POINT_SPACING * 3; // Marge de tolérance visuelle périphérique
-            
-            // 1. Tracé des liaisons (Fils)
-            if (leds.length > 1) {
-                for (let i = 0; i < leds.length; i++) {
-                    if (leds[i].ledNext){
-                        const hue = (leds[i].lineIndex * 65) % 360;
-                        const colorHex = (leds[i].lineIndex)?hslToHex(hue, 85, 50):0x888888;
-                        wiresGraphics.lineStyle(2, colorHex, 1);
-                        wiresGraphics.moveTo(leds[i].ptX * POINT_SPACING, leds[i].ptY * POINT_SPACING);
-                        wiresGraphics.lineTo(leds[i].ledNext.ptX * POINT_SPACING, leds[i].ledNext.ptY * POINT_SPACING);
-                    }
-                }
-                
-            }
-            
-
-            lastDrawIsFull=true;
-            // 2. Tracé des ronds (LEDs)
-            leds.forEach(led => {
-                const rX = led.ptX * POINT_SPACING;
-                const rY = led.ptY * POINT_SPACING;
-
-                // Exclusion instantanée de la LED si elle est hors de l'écran (Sauve le CPU)
-                if (!forceDrawFull && (rX < viewLeft - margin || rX > viewRight + margin || rY < viewTop - margin || rY > viewBottom + margin)) {
-
-                    lastDrawIsFull=false;
-                    return; 
-                }
-
-                //const hue = (led.lineIndex * 65) % 360;
-                let colorHex = 0x880000;//hslToHex(hue, 100, 60);
-
-                let color=0xffffff; // Bordure blanche classique
-                let border=1;
-                let size=5;
-
-                //selection is moved to drawSelect
-                // if (led.selected) {
-                //     color=0xffea00; // Bordure de sélection jaune
-                //     size=8; 
-                //     border=2;
-                // }
-
-                if(led==lastLed)
-                    colorHex = 0x0000FF;
-                else if(led.ledIndex==1 && led.ledNext)
-                    colorHex = 0x00FF00;
-                else if(!led.ledNext && led.ledPrev)
-                    colorHex = 0x00FFFF;
-                else if(led.lineIndex==0)
-                    colorHex = 0x888888;
-
-
-                ledsGraphics.lineStyle(border, color, 1); 
-                ledsGraphics.beginFill(colorHex);
-                if(led.portIndex==0)
-                    ledsGraphics.drawCircle(led.ptX * POINT_SPACING, led.ptY * POINT_SPACING, size);
-                else
-                {
-                    ledsGraphics.beginFill(0x000000); //port square is black
-                    ledsGraphics.drawRect(led.ptX * POINT_SPACING - 10, led.ptY * POINT_SPACING - 10, 20,20);
-
-                    led.label.anchor.set(0.5);
-                    led.label.x = led.ptX * POINT_SPACING;
-                    led.label.y = led.ptY * POINT_SPACING;
-                }
-
-                ledsGraphics.endFill();
-            });
-        }
-
-        // Convertir les pixels de l'écran en index de point de grille matriciel
-        function getGridCoords(clientX, clientY) {
-            const rect = container.getBoundingClientRect();
-            const mouseX = clientX - rect.left;
-            const mouseY = clientY - rect.top;
-
-            const localX = (mouseX - offsetX) / scale;
-            const localY = (mouseY - offsetY) / scale;
-
-            const ptX = Math.round(localX / POINT_SPACING);
-            const ptY = Math.round(localY / POINT_SPACING);
-
-            return { ptX, ptY };
-        }
-
-        function getGridCoordsDelta(clientX, clientY) {
-            const rect = container.getBoundingClientRect();
-            const mouseX = clientX - rect.left;
-            const mouseY = clientY - rect.top;
-
-            const localX = (mouseX - offsetX) / scale;
-            const localY = (mouseY - offsetY) / scale;
-
-            const ptX = Math.round(localX / POINT_SPACING);
-            const ptY = Math.round(localY / POINT_SPACING);
-
-            const dX = Math.abs(localX / POINT_SPACING - ptX);
-            const dY = Math.abs(localY / POINT_SPACING - ptY);
-
-            return { ptX, ptY, dX, dY };
-        }
-
-        // --- GESTION ET FORCE DES CURSEURS ---
-        function updateCursorStyle(e) {
-            //const { ptX, ptY } = getGridCoords(e.clientX, e.clientY);
-            const { ptX, ptY, dX, dY } = getGridCoordsDelta(e.clientX, e.clientY); //get values from previous event and computed values
-            // Retirer toutes les classes de curseur existantes
-            container.className = "";
-
-            if (isPanning) {
-                container.classList.add("cursor-dragging");
-                return;
-            }
-            if (isDraggingLed) {
-                container.classList.add("cursor-dragging");
-                return;
-            }
-
-            const currentAction = mouseAction.value;
-            
-            const isHoveringLed = leds.find(l => l.ptX === ptX && l.ptY === ptY);
-
-
-            if (currentAction === 'draw' || currentAction === 'dport') {
-                container.classList.add("cursor-draw");
-            } else if (currentAction === 'pan') {
-                container.classList.add("cursor-pan");
-            } else if (currentAction === 'edit' || currentAction === 'elink') {
-                // Vérifier s'il y a une LED sous le curseur
-                //leds.some(l => l.ptX === ptX && l.ptY === ptY);
-                //console.log(isHoveringLed,dX,dY);
-                if (isHoveringLed && dX<0.33 && dY<0.33) {
-                    container.classList.add("cursor-pointer-mode"); // Curseur de sélection (main)
-                    
-                } else {
-                    container.classList.add("cursor-edit"); // Curseur par défaut
-                }
-            } else if (currentAction === 'delete' || currentAction === 'dlink') {
-                const isHoveringLed = leds.some(l => l.ptX === ptX && l.ptY === ptY);
-                container.classList.add(isHoveringLed ? "cursor-delete" : "cursor-edit");
-            }
-
-            if(isHoveringLed && !selectedLed && !selectionBox)
-                selTxt.innerHTML="ID "+isHoveringLed.lineIndex+"."+isHoveringLed.ledIndex;
-            else if(selectedLed)
-                selTxt.innerHTML="ID "+selectedLed.lineIndex+"."+selectedLed.ledIndex;
-        }
-
-        // --- ENREGISTREMENT DES ACTIONS SOURIS ---
-
-        let mouseMoveTimer=undefined;
-        function mouseMouveTimed(e) {
-            mouseMove(e);
-            // console.log("mouveMouveTimed");
-            // if(mouseMoveTimer)
-            //     clearTimeout(mouseMoveTimer);
-
-            // mouseMoveTimer=setTimeout(function (){mouseMove(e)},20);
-        }
-
-        let lastMoveX=-1;
-        let lastMoveY=-1;
-
-        function mouseMove(e)
-        {
-            //console.log("mouveMouve");
-            //const { ptX, ptY } = getGridCoords(e.clientX, e.clientY);
-            const { ptX, ptY, dX, dY } = getGridCoordsDelta(e.clientX, e.clientY);
-
-            if(lastMoveX==ptX && lastMoveY==ptY)
-            {
-                //console.log("move skip");
-                updateCursorStyle(e);
-                return ;
-            }
-            lastMoveX=ptX;
-            lastMoveY=ptY;
-
-            if (ptX >= 0 && ptX < gridWidthPoints && ptY >= 0 && ptY < gridHeightPoints) {
-                coordTxt.innerText = `X: ${ptX}, Y: ${ptY}`;
-            } else {
-                coordTxt.innerText = `Hors limites`;
-            }
-
-            if (isPanning) {
-                offsetX = e.clientX - startPanX;
-                offsetY = e.clientY - startPanY;
-                updateViewportTransform();
-                updateCursorStyle(e);
-                return;
-            }
-
-            if (isDraggingLed && selectedLedsBeforeDrag.length>0) {
-                // Déplacement coordonné et relatif de TOUT le groupe sélectionné
-                const dx = ptX - groupDragStart.x;
-                const dy = ptY - groupDragStart.y;
-                
-                selectedLedsBeforeDrag.forEach(item => {
-                    item.led.ptX = item.initialX + dx;
-                    item.led.ptY = item.initialY + dy;
-                });
-
-                hasDraggedLed=true;
-                //drawLedsAndWires();
-                drawSelect();
-
-            }
-            /*
-            else if (isDraggingLed && selectedLed) {
-                if (ptX >= 0 && ptX < gridWidthPoints && ptY >= 0 && ptY < gridHeightPoints) {
-                    const duplicate = leds.find(l => l !== selectedLed && l.ptX === ptX && l.ptY === ptY);
-                    if (!duplicate) {
-                        selectedLed.ptX = ptX;
-                        selectedLed.ptY = ptY;
-                        drawLedsAndWires();
-                    }
-                }
-                updateCursorStyle(e);
-                return;
-            }*/
-            else if (isSelectingBox && selectionBox) {
-                selectionBox.currentX = ptX;
-                selectionBox.currentY = ptY;
-
-                // Calcul dynamique et mise à jour des éléments contenus dans la boîte en temps réel
-                const xMin = Math.min(selectionBox.startX, selectionBox.currentX);
-                const xMax = Math.max(selectionBox.startX, selectionBox.currentX);
-                const yMin = Math.min(selectionBox.startY, selectionBox.currentY);
-                const yMax = Math.max(selectionBox.startY, selectionBox.currentY);
-
-                selectionCount=0;
-                leds.forEach(led => {
-                    const inBox = led.ptX >= xMin && led.ptX <= xMax && led.ptY >= yMin && led.ptY <= yMax;
-                    if (e.shiftKey) {
-                        if (inBox)
-                        {
-                            led.selected = true;
-                            selectionCount++;
-                        }
-                    } else {
-                        led.selected = inBox;
-                        if(inBox)
-                            selectionCount++;
-                    }
-                });
-
-                //drawLedsAndWires();
-                drawSelect();
-                wsUpdate();
-            }
-            else if(selectedLed && linkTarget)
-            {
-                linkTarget.x=ptX;
-                linkTarget.y=ptY;
-                drawSelect();
-            }
-            else if(isLinkFly)
-            {
-                const target=leds.find(l => l.ptX === ptX && l.ptY === ptY);
-                if(target && !target.selected)
-                {
-                    target.select();
-                    if(selectedLed && target!=selectedLed)
-                    {
-                        if(selectedLed.ledNext)
-                        {
-                            selectedLed.ledNext.ledPrev=null
-                            updateLink(selectedLed.ledNext);
-                        }
-                        selectedLed.ledNext=target;
-                        if(target.ledPrev)
-                            target.ledPrev.ledNext=null;
-
-                        if(target.ledNext == selectedLed)
-                            target.ledNext=null;
-
-                        target.ledPrev=selectedLed;
-                        updateLink(selectedLed); //may update at the end 
-                    }
-                    selectedLed=target;
-                    drawSelect();
-                }
-               
-            }
-            
-            if (selectionBox)
-            {
-                selectionBox.currentX = ptX;
-                selectionBox.currentY = ptY;
-
-                selectionShift = e.shiftKey;
-            
-                //compute selection gradient
-                if(selectionGradiant)
-                {
-                    selectionGradiant.step++;
-                    selectionGradiant.gX+=Math.abs(ptX - selectionBox.startX)/selectionGradiant.step;
-                    selectionGradiant.gY+=Math.abs(ptY - selectionBox.startY)/selectionGradiant.step;
-                }
-                drawSelect();
-            }
-
-            if(selectedCopy && pasteStep==true)
-            {
-                positionCopy={x:ptX,y:ptY};
-                drawSelect();
-            }
-
-            updateCursorStyle(e);
-        }
-
-        container.addEventListener('mousemove_M',mouseMouveTimed);
-
-        let moveTimeout = undefined;
-        let fullUptadeTimeout = 500;
-
-        container.addEventListener('dblclick_M', (e) => { console.log(e) });
-
-
-        container.addEventListener('mousedown_M', (e) => {
-            //const { ptX, ptY } = getGridCoords(e.clientX, e.clientY);
-            const { ptX, ptY, dX, dY } = getGridCoordsDelta(e.clientX, e.clientY);
-
-            if (e.button === 2 || e.button === 1 || mouseAction.value === 'pan') {
-                isPanning = true;
-                startPanX = e.clientX - offsetX;
-                startPanY = e.clientY - offsetY;
-                updateCursorStyle(e);
-
-                //if(moveTimeout)
-                //    clearTimeout(moveTimeout);
-                if(!lastDrawIsFull)
-                    drawLedsAndWires();
-                //    setTimeout(drawLedsAndWires,fullUptadeTimeout);
-
-                e.preventDefault();
-                return;
-            }
-
-            if (e.button === 0) {
-                if(selectedCopy && pasteStep==1)
-                {
-                    //selectedCopy.forEach(led => pushLed(led.x + positionCopy.x, led.y + positionCopy.y) );
-                    for(let i in selectedCopy)
-                    {
-                        let led = selectedCopy[i];
-                        console.log(led);
-                        pushLedLinked(led.x + positionCopy.x,led.y+ positionCopy.y,(led.toX!=null)?(led.toX+ positionCopy.x):null,(led.toY!=null)?(led.toY+ positionCopy.y):null);
-                    }
-                    
-                    //selectedCopy=null;
-                    positionCopy=null;
-                    pasteStep=false;
-                    recalculateIndices();
-                    forceDrawFull=false;
-                    drawLedsAndWires();
-                    forceDrawFull=true;
-                }
-                else if (mouseAction.value === 'draw') {
-                    
-                    selectionBox = { startX: ptX, startY: ptY, currentX: ptX, currentY: ptY };
-                    
-                    selectionGradiant = { gX:0, gY:0, step:0 };
-                    /*
-                    pushLed(ptX, ptY);
-                    updateStats();
-                    drawLedsAndWires();
-                    */
-                } 
-                else if (mouseAction.value === 'edit') {
-                    const target = leds.find(l => l.ptX === ptX && l.ptY === ptY);
-                    if (target && dX<0.33 && dY<0.33) {
-
-                        let targetPrevState=target.selected;
-
-                        if (!e.shiftKey && !target.selected)
-                        {
-                            leds.forEach(l => l.selected = false);
-                        }
-
-                        selectedLed = target;
-                        selectedLed.select();
-                        isDraggingLed = true;
-
-                        // Deselect previously selected
-                        if (e.shiftKey && targetPrevState)
-                        {
-                            selectedLed=null;
-                            target.selected = false;
-                        }
-                        // Préparation au déplacement du groupe complet de LEDs sélectionnées
-                        
-                        groupDragStart = { x: ptX, y: ptY };
-                        selectedLedsBeforeDrag = leds.filter(l => l.selected).map(l => ({
-                            led: l,
-                            initialX: l.ptX,
-                            initialY: l.ptY
-                        }));
-                        
-                        
-
-                    } else {
-                        selectedLed = null;
-
-                         // Clic dans le vide -> Lancement de l'outil de sélection par rectangle (Bounding box)
-                        isSelectingBox = true;
-                        if (!e.shiftKey) {
-                            leds.forEach(l => l.selected = false);
-                        }
-                        selectionBox = { startX: ptX, startY: ptY, currentX: ptX, currentY: ptY };
-
-                    }
-                    //drawLedsAndWires();
-                    drawSelect();
-                    
-                } else if (mouseAction.value === 'delete') {
-                    const target = leds.find(l => l.ptX === ptX && l.ptY === ptY);
-                    if(target)
-                    {
-                        target.select();
-                        //suppr();
-                    }
-                    else
-                    {
-                        selectedLed = null;
-                        isSelectingBox = true;
-                        if (!e.shiftKey) {
-                            leds.forEach(l => l.selected = false);
-                        }
-                        selectionBox = { startX: ptX, startY: ptY, currentX: ptX, currentY: ptY };
-                    }
-                } else if (mouseAction.value === 'elink') {
-                    lastLed=null;
-                    if(selectedLed)
-                    {
-                        let target = leds.find(l => l.ptX === ptX && l.ptY === ptY);
-                        if(target === selectedLed)
-                        {
-                            //revert link edit
-                            //esc();
-
-                            if(selectedLed && linkTarget && linkTarget.prevTarget)
-                            {
-                                selectedLed.ledNext=linkTarget.prevTarget;
-                                if(selectedLed.ledNext)
-                                    selectedLed.ledNext.ledPrev=selectedLed;
-                                updateLink(linkTarget.prevTarget);
-                            }
-                            //updateLink(target);
-                            
-                        }
-                        else if(target)
-                        {
-                            if(selectedLed.portIndex && target.portIndex )
-                                return ; //can't connect port to port
-
-                            //check if target is among previous
-                            let s = selectedLed;
-                            let max=0;
-                            while(s)
-                            {
-                                if(s==target)
-                                    return ;
-                                s=s.ledPrev;
-                                max++;
-                                if(max>2048)
-                                {
-                                    console.log(s);
-                                    console.log("Loop Error");
-                                    return ;
-                                }
-                            }
-                            //if(target.lineIndex!=0 && target.lineIndex == selectedLed.lineIndex && target.ledIndex<selectedLed.ledIndex)
-                            //    return ; //can't connect to itself, avoid loop to review with check if target is previous
-
-                            if(target.ledPrev || target.portIndex)
-                            {
-                                if(!target.ledNext)
-                                {
-                                    if(target.lineIndex)
-                                    {
-                                        //Join the line
-                                        if(selectedLed.ledPrev)
-                                        {
-                                            console.log("Reverse selected");
-                                            //reverse orientation of selected
-                                            let s = selectedLed;
-                                            let sPrev=null;
-                                            while(s)
-                                            {
-                                                s.ledNext=s.ledPrev;
-                                                s.ledPrev=sPrev;
-                                                sPrev=s;
-                                                s=s.ledNext;
-                                            }
-                                        }
-                                        selectedLed.deselect();
-                                        let tmp = selectedLed;
-                                        selectedLed = target;
-                                        target=tmp;
-                                        console.log("inverted target selected");
-                                    }
-                                    else
-                                    {
-                                        //reverse orientation of target
-                                        let s = target;
-                                        let sPrev=null;
-                                        while(s)
-                                        {
-                                            s.ledNext=s.ledPrev;
-                                            s.ledPrev=sPrev;
-                                            sPrev=s;
-                                            s=s.ledNext;
-                                        }
-                                    }
-                                }
-                                else
-                                    target.ledPrev.ledNext = null;
-                            }
-                            target.ledPrev=selectedLed;
-                            selectedLed.ledNext = target;
-
-                            //updateLink(target);     
-                            //saveData();                      
-                        }
-
-                        if(selectedLed)
-                        {
-                            updateLink(selectedLed);
-                            selectedLed.selected=null;
-                            selectedLed=null;
-                            saveData(); 
-                        }
-                        linkTarget=null;
-                        //drawLedsAndWires();
-                        drawSelect();
-                        wsUpdate();
-                    }
-                    else
-                    {
-                        const target = leds.find(l => l.ptX === ptX && l.ptY === ptY);
-                        if(target && dX<0.33 && dY<0.33)
-                        {
-                            target.select();
-                            selectedLed=target;
-                            
-                    
-                            if(target.ledNext)
-                            {
-                                if(target.lineIndex==0 && !target.ledPrev)
-                                {
-                                    //reverse orientation of target
-                                    console.log("Selected is a head reverse");
-                                    //head beacome tail
-                                    let s = target;
-                                    let p=null;
-                                    while(s)
-                                    {
-                                        s.ledPrev=s.ledNext;
-                                        s.ledNext=p;
-                                        p=s;
-                                        s=s.ledPrev;
-                                        //console.log(p);
-                                    }
-                                    updateLink(p);
-
-                                }
-                                else
-                                {
-                                    target.ledNext.ledPrev=null;  //disconnect and update
-                                    updateLink(target.ledNext);
-                                }
-                            }
-                            linkTarget={x:ptX,y:ptY,prevTarget:target.ledNext};
-                            target.ledNext=null;
-                            
-                            //drawLedsAndWires();
-                        }
-                        else
-                        {
-                            selectedLed=false;
-                            leds.forEach(l => l.deselect());
-                            isLinkFly=true;
-                        }
-                    }
-                    forceDrawFull=false;
-                    drawLedsAndWires();
-                    forceDrawFull=true;
-                } else if (mouseAction.value === 'dlink') {
-                    const target = leds.find(l => l.ptX === ptX && l.ptY === ptY);
-                    if(target)
-                    {
-                        target.select();
-                    }
-                    else
-                    {
-                        selectedLed = null;
-                        isSelectingBox = true;
-                        if (!e.shiftKey) {
-                            leds.forEach(l => l.selected = false);
-                        }
-                        selectionBox = { startX: ptX, startY: ptY, currentX: ptX, currentY: ptY };
-                    }
-                }
-                updateCursorStyle(e);
-            }
-            
-        });
-
-        container.addEventListener('mouseup_M', (e) => {
-            if (e.button === 0) 
-            {
-
-                forceDrawFull=false;
-
-                const { ptX, ptY } = getGridCoords(e.clientX, e.clientY);
-                if (mouseAction.value === 'draw') {
-                    
-                    const s=generatePoint();
-                    if(s)
-                    {
-                        //for(let idx in s)
-                        //    pushLed(s[idx].x, s[idx].y);
-                        s.forEach(p => pushLed(p.x,p.y));
-                    }
-                    else if(selectionGradiant) //only to check if the drawing has indeed beagan, use with esc()
-                        pushLed(ptX, ptY);
-
-
-                    recalculateIndices();
-                    drawLedsAndWires();
-                    
-                }
-                else if (mouseAction.value === 'dport') {
-                    pushPort(ptX, ptY);
-                    recalculateIndices();
-                    drawLedsAndWires();
-                }
-                else if (mouseAction.value === 'delete') {
-                    suppr();
-                }
-                else if (mouseAction.value === 'dlink') {
-                    dlink();
-                }
-                else if (isLinkFly)
-                {
-                    isLinkFly = false;
-                    selectedLed = null;
-                    let s = leds.filter(l => (l.selected));
-                    s.forEach(l => (l.selected=false));
-                    if(s.length)
-                    {
-                        recalculateIndices();
-                        drawLedsAndWires();
-                    }
-                }
-
-                if(selectedLed && selectedLed.portIndex>0)
-                {
-                    portIndexSet(selectedLed.portIndex,selectedLed.portName);
-                }
-                else    
-                    portIndexSet(0);
-                
-                selectionGradiant = null;
-                selectionBox = null;
-                drawSelect();
-
-                forceDrawFull=true;
-                
-            }
-            
-        });
-
-        window.addEventListener('mouseup_M', (e) => {
-
-            if(isDraggingLed)
-            {
-                selectedLedsBeforeDrag = [];
-                forceDrawFull=false;
-                drawLedsAndWires();
-                forceDrawFull=true;
-                drawSelect();
-
-                if(hasDraggedLed)
-                    saveData();
-            }
-
-            isPanning = false;
-            isDraggingLed = false;
-            hasDraggedLed = false;
-
-            if (isSelectingBox) {
-                isSelectingBox = false;
-                selectionBox = null;
-            }
-
-            updateCursorStyle(e);
-        });
-
-       
-
-        // Zoom via Molette
-        container.addEventListener('wheel_M', (e) => {
-            e.preventDefault();
-            const zoomFactor = 1.15;
-            const rect = container.getBoundingClientRect();
-            const mouseX = e.clientX - rect.left;
-            const mouseY = e.clientY - rect.top;
-
-            const localX = (mouseX - offsetX) / scale;
-            const localY = (mouseY - offsetY) / scale;
-
-            if (e.deltaY < 0) {
-                scale = Math.min(scale * zoomFactor, 25);
-            } else {
-                scale = Math.max(scale / zoomFactor, 0.01);
-            }
-
-            offsetX = mouseX - localX * scale;
-            offsetY = mouseY - localY * scale;
-
-            updateViewportTransform();
-            updateCursorStyle(e);
-
-
-            //if(moveTimeout)
-            //    clearTimeout(moveTimeout);
-            if(!lastDrawIsFull)
-                drawLedsAndWires();
-            //    setTimeout(drawLedsAndWires,fullUptadeTimeout);
-
-        }, { passive: false });
-
-        // Mise à jour instantanée du style si l'action change dans le menu déroulant
-        /*
-        mouseAction.addEventListener('change', (e) => {
-            container.className = "";
-            if (mouseAction.value === 'draw') container.classList.add("cursor-draw");
-            if (mouseAction.value === 'dport') container.classList.add("cursor-draw");
-            if (mouseAction.value === 'pan') container.classList.add("cursor-pan");
-            if (mouseAction.value === 'edit') container.classList.add("cursor-edit");
-            if (mouseAction.value === 'select') container.classList.add("cursor-edit");
-            if (mouseAction.value === 'dlink') container.classList.add("cursor-dlink");
-            if (mouseAction.value === 'delete') container.classList.add("cursor-delete");
-        });
-        */
-        // --- ALGORITHMES & LOGIQUE MÉTIER ---
-
-        function orderPort()
-        {
-            ports.sort((a,b)=> (a.portIndex-b.portIndex));
-        }
-
-        function portIndexChange(port,val)
-        {
-            if(!port || port.portIndex==0)
-                return;
-
-            ledsGraphics.removeChild(port.label);
-            port.portIndex=val;
-            port.lineIndex=val;
-
-            port.label = new PIXI.Text(port.portIndex, {
-                fontFamily: 'Arial',
-                fontSize: 18,
-                fill: 0xffffff
-            });
-            ledsGraphics.addChild(port.label);
-
-            orderPort();
-
-            updateLink(port);
-
-            recalculateIndices();
-            drawLedsAndWires();
-        }
-
-        function pushPort(ptX, ptY, portIndex) {
-            //port is not linked to prev
-            lastLed=null;
-            //add Led
-            pushLed(ptX,ptY);
-            const port = leds.at(-1);
-            ///let portIndex=1;
-            //console.log(portIndex,ports.length);
-            if(portIndex==undefined && ports.length==0)
-                portIndex=1;
-            if(portIndex==undefined && ports.length>0)
-                portIndex=ports.at(-1).portIndex+1;
-
-            //console.log(portIndex);
-
-            port.portIndex=portIndex;
-            port.lineIndex=portIndex;
-            port.ledIndex=0;
-            ports.push(port);
-            orderPort();
-            // 3. Créer le texte (syntaxe v7)
-
-            port.label = new PIXI.Text(port.portIndex, {
-                fontFamily: 'Arial',
-                fontSize: 18,
-                fill: 0xffffff
-            });
-            ledsGraphics.addChild(port.label);
-            return port;
-        }
-
-        function pushLedLinked(ptX, ptY, toX, toY)
-        {
-            console.log(ptX,ptY,toX,toY);
-            const from = leds.find(l => l.ptX === ptX && l.ptY === ptY && l.lineIndex==0);
-            
-            if(!from)
-            {
-                lastLed=null;
-                pushLed(ptX,ptY);
-            }
-            else
-                lastLed=from;
-            
-            if(toX)
-            {
-                const to = leds.find(l => l.ptX === toX && l.ptY === toY && l.lineIndex==0); // check limit lineIndex shearch
-            
-                if(to)
-                {
-                    //link
-                    lastLed.ledNext=to;
-                    to.ledPrev=lastLed;   
-                }
-                else
-                    pushLed(toX,toY);
-            }
-
-            lastLed=null;
-        }
-
-        function pushLed(ptX, ptY) {
-            if (ptX < 0 || ptX >= gridWidthPoints || ptY < 0 || ptY >= gridHeightPoints) return;
-            //const l= leds.some(l => l.ptX === ptX && l.ptY === ptY);
-            const target = leds.find(l => l.ptX === ptX && l.ptY === ptY);
-            if (target && !isImporting)  //this is not working for unmap
-            {
-                if(!lastLed)
-                {
-                    lastLed=target;
-                    if(target.ledNext && !target.ledPrev && target.portIndex==0)
-                    {
-                        //reverse order 
-                        console.log("Set lastLed reverse order");
-
-                        //head beacome tail
-                        let s = target;
-                        let p=null;
-                        while(s)
-                        {
-                            s.ledPrev=s.ledNext;
-                            s.ledNext=p;
-                            p=s;
-                            s=s.ledPrev;
-                            console.log(p);
-                        }
-                        updateLink(p);
-                    }
-                    //else if(target.ledNext)
-
-                }
-                return;
-            }
-
-            let newLedIndex = (lastLed)?lastLed.ledIndex+1:1;
-            let currentLine = (lastLed)?lastLed.lineIndex:0;
-
-            if(newLedIndex>1024)
-            {
-                pushPort(1,ptY+1);
-
-                newLedIndex=1;
-                currentLine=lastLed.lineIndex;//0; //do not associate to any port ?
-                //lastLed=null;
-            }
-
-            leds.push({ ptX, ptY, lineIndex: currentLine, ledIndex: newLedIndex, portIndex:0, ledPrev: lastLed, ledNext: null });
-
-            if(lastLed)
-            {
-                if(lastLed.ledNext)
-                {
-                    lastLed.ledNext.ledPrev=null;
-                    updateLink(lastLed.ledNext);
-                }
-                lastLed.ledNext = leds.at(-1);
-
-            }
-            lastLed = leds.at(-1);
-        }
-
-        function saveData()
-        {
-            //save to local storage, and undo data
-            let out=mapToJson();
-            let str=JSON.stringify(out);
-            localStorage.setItem("map",str);
-            //if(undoIndex==0)
-            {
-                undoData.unshift(str);
-                if(undoData.length>10)
-                    undoData.pop();
-            }
-            //else
-            {
-                //undoIndex=0; //do not save last update as it came from undo
-            }
-            //console.log(undoData.map(d => d.length));
-        }
-
-        function recalculateIndices() {
-            /*
-            let counters = {};
-            leds.forEach(led => {
-                if (!counters[led.lineIndex]) counters[led.lineIndex] = 0;
-                counters[led.lineIndex]++;
-                led.ledIndex = counters[led.lineIndex];
-            });*/
-            if(lastLed)
-            {
-                let p=ports.find(p => (p.lineIndex==lastLed.lineIndex));
-                if(p)
-                    p.portLed=lastLed.ledIndex;
-            }
-            else
-            {
-                //update all port
-                ports.forEach(p => updateLink(p));
-            }
-
-            saveData();
-
-            updateStats();
-        }
-
-        function getSelectionCenter(selected)
-        {
-            if(selected.length==0)
-                return null;
-
-            
-            let xMin=selected[0].ptX,xMax=selected[0].ptX,yMin=selected[0].ptY,yMax=selected[0].ptY;
-
-            for(let i in selected)
-            {
-                let l=selected[i];
-                if(xMin>selected[i].ptX)
-                    xMin=selected[i].ptX;
-                else if(xMax<selected[i].ptX)
-                    xMax=selected[i].ptX;
-
-                if(yMin>selected[i].ptY)
-                    yMin=selected[i].ptY;
-                else if(yMax<selected[i].ptY)
-                    yMax=selected[i].ptY;
-            }
-
-            let x=((xMax+xMin)/2);
-            let y=((yMax+yMin)/2);
-			
-            return {x:x,y:y};
-        }
-
-        function symH()
-        {
-            let selected=leds.filter(l => l.selected);
-            
-            let ref=getSelectionCenter(selected);
-
-            if(!ref)
-                return;
-            //let ref=this.getTopLeft();
-            //let ref=this.getBottomRight();
-            
-            for(let i in selected)
-            {
-                let p = selected[i];
-                let x = p.ptX;
-                let y = p.ptY;
-                
-                //p.ptX = ref.x-y+ref.y;
-                p.ptY = ref.y+(ref.y-y);
-            
-            }
-            
-            recalculateIndices();
-            drawLedsAndWires();
-            drawSelect();
-        }
-
-        function symV()
-        {
-            let selected=leds.filter(l => l.selected);
-            
-            let ref=getSelectionCenter(selected);
-
-            if(!ref)
-                return;
-            //let ref=this.getTopLeft();
-            //let ref=this.getBottomRight();
-            
-            for(let i in selected)
-            {
-                let p = selected[i];
-                let x = p.ptX;
-                let y = p.ptY;
-                
-                //p.ptX = ref.x-y+ref.y;
-                p.ptX = ref.x+(ref.x-x);
-            
-            }
-            
-            recalculateIndices();
-            drawLedsAndWires();
-            drawSelect();
-        }
-
-        function rotateClock()
-        {
-            let selected=leds.filter(l => l.selected);
-            
-            let ref=getSelectionCenter(selected);
-
-            if(!ref)
-                return;
-            //let ref=this.getTopLeft();
-            //let ref=this.getBottomRight();
-
-            if(ref.x!=Math.floor(ref.x) || ref.y!=Math.floor(ref.y))
-            {
-                ref.x=selected.at(0).ptX;
-                ref.y=selected.at(0).ptY;
-            }
-
-        
-            for(let i in selected)
-            {
-                let p = selected[i];
-                let x = p.ptX;
-                let y = p.ptY;
-                
-                p.ptX = (ref.x-y+ref.y);
-                p.ptY = (ref.y+x-ref.x);
-            
-            }
-            
-            recalculateIndices();
-            drawLedsAndWires();
-            drawSelect();
-        }
-
-        function rotateTrig()
-        {
-            let selected=leds.filter(l => l.selected);
-            
-            let ref=getSelectionCenter(selected);
-            if(!ref)
-                return;
-
-            if(ref.x!=Math.floor(ref.x) || ref.y!=Math.floor(ref.y))
-            {
-                ref.x=selected.at(0).ptX;
-                ref.y=selected.at(0).ptY;
-            }
-
-            
-            for(let i in selected)
-            {
-                let p = selected[i];
-                let x = p.ptX;
-                let y = p.ptY;
-                
-                p.ptX = ref.x+y-ref.y;
-                p.ptY = ref.y-x+ref.x;	
-                
-            }
-            
-            recalculateIndices();
-            drawLedsAndWires();
-            drawSelect();
-        }
-
-        function scaleLed(size)
-        {
-            let selected=leds.filter(l => l.selected);
-            
-            let ref=getSelectionCenter(selected);
-            if(!ref)
-                return;
-
-            if(ref.x!=Math.floor(ref.x) || ref.y!=Math.floor(ref.y))
-            {
-                ref.x=selected.at(0).ptX;
-                ref.y=selected.at(0).ptY;
-            }
-            
-            for(let i in selected)
-            {
-                let p = selected[i];
-                
-                p.ptX = Math.floor(size*p.ptX + ref.x*(1-size));
-                p.ptY = Math.floor(size*p.ptY + ref.y*(1-size));
-            }
-            
-            recalculateIndices();
-            drawLedsAndWires();
-            drawSelect();
-        }
-
-        function scaleExpand()
-        {
-            scaleLed(2);
-        }
-
-        function scaleContract()
-        {
-            scaleLed(0.5);
-        }
-
-        function zoomToPort(p)
-        {
-            let port=ports.find(e => e.portIndex==p);
-            if(port)
-            {
-                console.log(port);
-
-                const rect = container.getBoundingClientRect();
-
-                offsetX=rect.width/2-port.ptX*POINT_SPACING*scale;
-                offsetY=rect.height/2-port.ptY*POINT_SPACING*scale;
-
-                updateViewportTransform();
-
-                selectedLed=port;
-                portIndexSet(port.portIndex,port.portName);
-            }
-        }
-
-        function updateStats() {
-            if(lastLed)
-            {
-                //const currentLineLeds = leds.filter(l => l.lineIndex === lastLed.lineIndex).length;
-
-                currentLineTxt.innerText = lastLed.lineIndex;
-                //currentCountTxt.innerText = currentLineLeds;
-                
-            }
-            else
-                currentLineTxt.innerText=0;
-
-            let out="";
-
-            $("#port-list").html("");
-
-            for(let i in ports)
-            {
-                if(!ports[i].portLed)
-                    updateLink(ports[i]);
-
-                out+=ports[i].portIndex+"."+ports[i].portLed+"\n";
-
-                let jqItem=$("<div class='stat-value-over'>P"+ports[i].portIndex+"."+ports[i].portLed+"&nbsp;&nbsp;&nbsp;"+(ports[i].portName?ports[i].portName:"")+"</div>");
-                jqItem.data("portID",ports[i].portIndex);
-                jqItem.on("click",e => zoomToPort($(e.target).data("portID")));
-                $("#port-list").append(jqItem);
-            }
-            //currentCountTxt.innerText=out;
-            totalCountTxt.innerText = leds.length-ports.length;
-
-            wsUpdatePort();
-        }
-
-        // Stress test massif (50 000 LEDs d'un coup)
-        function generate50k()
-        {
-            setGrid(300,300);
-            leds = [];
-            currentLine = 1;
-            // 250 de large par 200 de haut = 50 000 points
-            for (let y = 0; y < 200; y++) {
-                if (y % 2 === 0) {
-                    for (let x = 0; x < 250; x++) pushLed(x+10, y+10);
-                } else {
-                    for (let x = 249; x >= 0; x--) pushLed(x+10, y+10);
-                }
-            }
-            lastLed=null;
-            recalculateIndices();
-            //drawLedsAndWires();
-            
-            // Ajustement automatique de la caméra pour tout voir
-            scale = 0.08;
-            offsetX = 20;
-            offsetY = 20;
-            updateViewportTransform();
-
-            drawLedsAndWires();
-        }
-
-        function generate8k()
-        {
-            leds = [];
-            currentLine = 1;
-            // 250 de large par 200 de haut = 50 000 points
-            for (let y = 0; y < 64; y++) {
-                if (y % 2 === 0) {
-                    for (let x = 0; x < 128; x++) pushLed(x+10, y+10);
-                } else {
-                    for (let x = 127; x >= 0; x--) pushLed(x+10, y+10);
-                }
-                /*
-		if(y%4==3)
-                    currentLine++;
-		*/
-            }
-            lastLed=null;
-            recalculateIndices();
-            //drawLedsAndWires();
-            
-            // Ajustement automatique de la caméra pour tout voir
-            scale = 0.50;
-            offsetX = 20;
-            offsetY = 20;
-            updateViewportTransform();
-
-            drawLedsAndWires();
-        }
-
-        //document.getElementById('btn-demo-8k').addEventListener('click',generate8k);
-
-        function setGrid(w,h)
-        {
-            gridWidthPoints = parseInt(w) || 200;
-            gridHeightPoints = parseInt(h) || 100;
-
-            document.getElementById('grid-w').value=gridWidthPoints;
-            document.getElementById('grid-h').value=gridHeightPoints;
-
-            drawGrid();
-            drawLedsAndWires();
-            drawSelect();
-        }
-
-        
-
-        // Événements boutons utilitaires
-        /*
-        document.getElementById('btn-reset-view').addEventListener('click', () => {
-            scale = 0.4; offsetX = 40; offsetY = 40;
-            updateViewportTransform();
-        });
-        */
-
-        //document.getElementById('btn-undo').addEventListener('click', undo);
-
-        window.addEventListener('keydownNONE', e => {
-            if(e.target.nodeName!="BODY")
-                return;
-
-            if ((e.ctrlKey || e.metaKey) && e.key === 'z') undo();
-            if ((e.ctrlKey || e.metaKey) && e.key === 'c') copy(e);
-            if ((e.ctrlKey || e.metaKey) && e.key === 'v') paste(e);
-            if ((e.ctrlKey || e.metaKey) && e.key === 'a') selectAll(e);
-            if (e.keyCode == 27) esc();
-            if (e.keyCode == 46) suppr();
-
-            if (!e.ctrlKey && !e.metaKey && e.key === 's')
-            {
-                setModeDel();
-                setModeLed();
-            }
-            else if (!e.ctrlKey && !e.metaKey && e.key === 'S')
-            {
-                setModeDel();
-                setModeLink();
-            }
-            
-            else if (!e.ctrlKey && !e.metaKey && e.key === 'e')
-            {
-                setModeEdit();
-                setModeLed();
-            }
-            else if (!e.ctrlKey && !e.metaKey && e.key === 'E')
-            {
-                setModeEdit();
-                setModeLink();
-            }
-            else if (!e.ctrlKey && !e.metaKey && e.key === 'w')
-            {
-                setModeEdit();
-                setModeLink();
-            }
-            else if (!e.ctrlKey && !e.metaKey && e.key === 'A')
-            {
-                setModeAdd();
-                setModePort();
-            }
-            else if (!e.ctrlKey && !e.metaKey && e.key === 'a')
-            {
-                setModeAdd();
-                setModeLed();
-            }
-            else if (!e.ctrlKey && !e.metaKey && e.key === 'z')
-            {
-                setModeAdd();
-                setModeLed();
-                setModeZigZag();
-            }
-
-            if(mouseAction.value=="edit")
-            {
-                if(e.keyCode==38)//up
-                    leds.filter(l => (l.selected)).forEach(l => l.ptY--);
-                else if(e.keyCode==40)//down
-                    leds.filter(l => (l.selected)).forEach(l => l.ptY++);
-                else if(e.keyCode==37)//left
-                    leds.filter(l => (l.selected)).forEach(l => l.ptX--);
-                else if(e.keyCode==39)//right
-                    leds.filter(l => (l.selected)).forEach(l => l.ptX++);
-                
-                drawSelect();
-                drawLedsAndWires();
-                recalculateIndices();
-            }
-
-            //console.log(e.keyCode);
-        });
-
-       
-
-        function updateLink(ledStart)
-        {
-            if(!ledStart)
-                return ;
-
-            let lineIndex=0;
-            let ledIndex=0;
-            if(ledStart.ledPrev)
-            {
-                lineIndex=ledStart.ledPrev.lineIndex;
-                ledIndex=ledStart.ledPrev.ledIndex;
-            } 
-            else if (ledStart.portIndex) 
-            {
-                lineIndex=ledStart.lineIndex;
-                ledIndex=ledStart.ledIndex;
-            }
-            let s=ledStart;
-            while(s)
-            {
-                //console.log(s);
-                if(!s.portIndex)  //never update port index values
-                {
-                    s.lineIndex=lineIndex;
-                    s.ledIndex=++ledIndex;
-                }
-                if(!s.ledNext)
-                {
-                    const p = ports.find(p => (p.lineIndex==s.lineIndex));
-                    if(p)
-                        p.portLed=s.ledIndex;
-                }
-                
-                if(s.ledNext==s)
-                    s.ledNext=null; //todo check how it could happend ?
-                if(s.ledPrev==s)
-                    s.ledPrev=null; //todo check how it could happend ?
-
-                s=s.ledNext;
-                if(ledIndex>2048)
-                {
-                    console.log("Linking error ");
-                    break; //there is an issue
-                }
-                    
-            }
-        }
-
-        function dlink()
-        {
-            let selectedLed = leds.filter(l => l.selected);
-            for(let idx in selectedLed)
-            {
-                let s=selectedLed[idx];
-                //remove link
-                if(s.ledPrev)
-                    s.ledPrev.ledNext=null;
-                
-                if(s.ledNext)
-                    s.ledNext.ledPrev=null;
-
-                updateLink(s.ledNext);
-
-                s.ledNext=null;
-
-                s.deselect();
-            }
-            recalculateIndices();
-            drawLedsAndWires();
-        }
-
-        function suppr()
-        {
-            let selectedLed = leds.filter(l => l.selected);
-            for(let idx in selectedLed)
-            {
-                let s=selectedLed[idx];
-                //update link
-                if(s.ledPrev)
-                {
-                    s.ledPrev.ledNext=s.ledNext;
-                }
-                if(s.ledNext)
-                {
-                    s.ledNext.ledPrev=s.ledPrev;
-                    updateLink(s.ledNext);
-                }
-
-                if(s.portIndex)
-                {
-                    ledsGraphics.removeChild(s.label);
-
-                    const targetIndex = ports.findIndex(l => l.ptX === s.ptX && l.ptY === s.ptY);
-                    if (targetIndex !== -1) {
-                        ports.splice(targetIndex, 1);
-                    }
-                }
-
-		        if(s==lastLed)
-                    lastLed=null;
-
-                const targetIndex = leds.findIndex(l => l.ptX === s.ptX && l.ptY === s.ptY);
-                if (targetIndex !== -1) {
-                    leds.splice(targetIndex, 1);
-                }
-            }
-            recalculateIndices();
-            drawLedsAndWires();
-            drawSelect();
-        }
-
-        function esc()
-        {
-
-            if(selectedLed && linkTarget && linkTarget.prevTarget)
-            {
-                selectedLed.ledNext=linkTarget.prevTarget;
-                if(selectedLed.ledNext)
-                    selectedLed.ledNext.ledPrev=selectedLed;
-                updateLink(linkTarget.prevTarget);
-                return;
-            }
-
-             if(lastLed==null)
-                setModePan();
-
-            isLinkFly = false;
-
-            selectionBox=null;
-            selectionGradiant=null;
-            selectedLed=null;
-            lastLed = null;
-            linkTarget=null;
-            selectedCopy = null;
-            currentLine=0;
-            leds.forEach(l => l.selected = false);
-            updateStats(); 
-            drawLedsAndWires();
-            drawSelect();
-            
-            
-        }
-
-        function undo() {
-            /*
-            if (leds.length === 0) return;
-            leds.pop(); selectedLed = null;
-            currentLine = leds.length > 0 ? leds[leds.length - 1].lineIndex : 1;
-            updateStats(); drawLedsAndWires();
-            */
-            if(undoData.length<2)
-                return;
-
-            undoData.shift(); //move to RedoData ?
-            let str=undoData.shift();
-            let map=JSON.parse(str);
-
-            console.log(map);
-            //clear
-            leds=[];
-            ports.forEach(p => ledsGraphics.removeChild(p.label));
-            ports=[];
-
-            //undoIndex=1;
-            jsonToMap(map);
-        }
-
-        function copy(e) {
-            selectedCopy = leds.filter(l => l.selected).map(l => ({
-                            x: l.ptX,
-                            y: l.ptY,
-                            toX : (l.ledNext)?l.ledNext.ptX:null,
-                            toY : (l.ledNext)?l.ledNext.ptY:null,
-                        }));
-            leds.forEach(l => l.selected = false);
-            let minX=8000;
-            let minY=8000;
-            for(let idx in selectedCopy)
-            {
-                let l=selectedCopy[idx];
-                if(l.x<minX) minX=l.x;
-                if(l.y<minY) minY=l.y
-            }
-            
-            for(let idx in selectedCopy)
-            {
-                let l=selectedCopy[idx];
-                l.x-=minX;
-                l.y-=minY;
-                if(l.toX && selectedCopy.some(k => (k.x==l.toX && k.y==l.toY)))
-                {
-                    l.toX-=minX;
-                    l.toY-=minY;
-                }
-                else
-                {
-                    l.toX=null;
-                    l.toY=null;
-                }
-            }
-
-            pasteStep=false;
-        }
-
-        function paste(e) {
-
-            pasteStep=true;
-
-            //drawSelect();
-        }
-
-        function clean()
-        {
-            
-            //clean
-            leds=[];
-            ports.forEach(p => ledsGraphics.removeChild(p.label));
-            ports=[];
-
-            recalculateIndices();
-        }
-
-    
-        //selectionBox = { startX: 2, startY: 2, currentX: 35, currentY: 21 };
-        //drawSelect();
-
-        function mapToJson()
-        {
-            let mapping={grid:{h:gridHeightPoints,w:gridWidthPoints},ts:Date.now(),map:[]};
-
-            let portArray=[];
-
-            for(let i in ports)
-            {
-                
-                let portArray=[];
-                let s=ports[i].ledNext;
-                while(s)
-                {
-                    portArray.push(s);
-                    s=s.ledNext;
-                }
-
-                mapping.map.push(portArray.map(l => ([l.ptX,l.ptY])));
-                mapping.map.at(-1).unshift([ports[i].ptX,ports[i].ptY,ports[i].portIndex,ports[i].portName]);
-            }
-
-            //mapping.unmap=leds.filter(l => (l.lineIndex==0)).map(l => ({x:l.ptX,y:l.ptY,X:(l.ledNext)?l.ledNext.ptX:undefined,Y:(l.ledNext)?l.ledNext.ptY:undefined}));
-            mapping.unmap=leds.filter(l => (l.lineIndex==0)).map(function(l){let r=[l.ptX,l.ptY]; if(l.ledNext){r.push(l.ledNext.ptX); r.push(l.ledNext.ptY)} return r;});
-
-            return mapping;
-        }
-
-    </script>
-    -->
     <script class="scDOM_Menu">
         const contextMenu = document.getElementById('context-menu');
        
@@ -6079,6 +4664,25 @@
             VIEW.transform(e.currentTarget.id);
         });
 
+        $("#gridPNG").on("change",VIEW.drawPNG.bind(VIEW));
+
+        $("#btPNG").on("click",function (){
+            
+            var isVisible = $('#png-container').is(':visible');
+            if(isVisible)
+            {
+                $("#png-container").hide();
+                $("#canvas-container").show();
+                return ;
+            }
+           
+            $("#canvas-container").hide();
+            $("#png-container").show();
+
+            VIEW.drawPNG();
+
+        });
+
     </script>
     <script class="scDOM">
         container.addEventListener('mousedown', (e) => {
@@ -6125,8 +4729,17 @@
             if(e.target.nodeName=="INPUT" || e.keyCode===116)
                 return;
             e.preventDefault();
-            console.log("keydown");
+            //console.log("keydown");
             VIEW.keydown(e);
+        });
+
+        window.addEventListener('keyup', e => {
+            
+            if(e.target.nodeName=="INPUT" || e.keyCode===116)
+                return;
+            e.preventDefault();
+            //console.log("keydown");
+            VIEW.keyup(e);
         });
 
 
@@ -6136,6 +4749,8 @@
 
         $("#layerID").on("change",VIEW.setLayer.bind(VIEW));
         $("#btLayerAdd").on("click",VIEW.addLayer.bind(VIEW));
+        $("#btLayerRem").on("click",VIEW.remLayer.bind(VIEW));
+        
         $(".layerConfig").find("input").on("change",VIEW.setLayerData.bind(VIEW));
 
         $("#btn-import").on("click",(e) => {
@@ -6164,13 +4779,14 @@
 
         function readCXB(pe)
         {
-            VIEW.cxbImport(pe.target.result);
+            var file = document.getElementById('input-file').files[0];
+            VIEW.cxbImport(pe.target.result,file.name);
         }
 
         function loadCXB(file)
         {
             var fr = new FileReader();
-            fr.onload = readCXB;//function(pe) { this.readFile(pe) }.bind(this);
+            fr.onload = readCXB//function(pe) { this.readFile(pe) }.bind(this);
             fr.readAsArrayBuffer(file);
         }
         
@@ -6184,7 +4800,7 @@
             else if(file.name.endsWith(".json"))
             {
                 var fr = new FileReader();
-                fr.onload = function readJson(evt){let data=JSON.parse(evt.target.result); MAP.loadJSON(data) };
+                fr.onload = function readJson(evt){let data=JSON.parse(evt.target.result); MAP.loadJSON(data) }; //todo add loading full project 
                 fr.readAsBinaryString(file);
             }
         });
