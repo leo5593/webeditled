@@ -180,6 +180,7 @@
             position: relative;
             background: #141414;
             overflow: auto;
+            overflow-y: auto;
         }
 
         #tool-container {
@@ -938,7 +939,7 @@
                 var key = localStorage.key(i);
                 var value = localStorage[key];
                 //console.log(key + " => " + value);
-                size+=localStorage.getItem(key).length;
+                size+=localStorage.getItem(key).length;                
             }
             console.log("localStorage usage",Math.ceil(100*size/(5*1024*1014)),"%");
             return size;
@@ -1045,7 +1046,8 @@
                 this.sMap.setSize();//force size update to dom object..
                 this.drawSelect();
                 this.drawGrid();
-                this.toLocalStorage(); //update active map
+                this.toLocalStorage(); //update active map*
+                this.updateLayers();
             }
 
             static addMap(map)
@@ -1087,12 +1089,17 @@
             {
                 //let out={offsetX:this.offsetX,offsetY:this.offsetY,scale:this.scale};
                 //localStorage.setItem("view",JSON.stringify(out));
-                let proj = {name:"DefProj",maps:[],active:this.sMap.uuid};
+                
+                let maps=[];
 
                 for(let i in this.maps )
                 {
-                    proj.maps.push(this.maps[i].uuid);
+                    maps.push(this.maps[i].uuid);
                 }
+
+                let proj = {name:"DefProj",maps:[],active:this.sMap.uuid};
+                proj.maps= [...new Set(maps)];
+
                 let projs = [proj];
 
                 localStorage.setItem("projs",JSON.stringify(projs));
@@ -1647,18 +1654,36 @@
                 ctx.fillRect(0,0,canvas.width, canvas.height);
                 ctx.fillStyle = "white";
 
-                this.sMap.leds.forEach(l => {
+                let outMaps;
 
-                    if(l.lineIndex==0 || l.portIndex>0)
-                        return;
+                if(this.sMap.ports.length==0)
+                {
+                    outMaps=this.maps;
+                }
+                else
+                {
+                    outMaps=[this.sMap];
+                }
 
-                    if(grid>=3)
-                        ctx.fillRect(l.x*grid+1, l.y*grid+1, grid-2, grid-2);
-                    else if(grid==2)
-                        ctx.fillRect(l.x*grid+1, l.y*grid+1, 1, 1);
-                    else
-                        ctx.fillRect(l.x*grid, l.y*grid, grid, grid);
+                console.log(outMaps);
 
+                outMaps.forEach(M => {
+                    M.leds.forEach( l => {
+                        
+                        if(l.lineIndex==0 || l.portIndex>0)
+                            return;
+
+                        const x = l.x+((outMaps.length==1)?0:M.offsetX);
+                        const y = l.y+((outMaps.length==1)?0:M.offsetY);
+
+                        if(grid>=3)
+                            ctx.fillRect(x*grid+1, y*grid+1, grid-2, grid-2);
+                        else if(grid==2)
+                            ctx.fillRect(x*grid+1, y*grid+1, 1, 1);
+                        else
+                            ctx.fillRect(x*grid, y*grid, grid, grid);
+
+                    });
                 });
             }
 
@@ -1991,6 +2016,28 @@
                     this.offsetX = e.clientX - this.startPan.x;
                     this.offsetY = e.clientY - this.startPan.y;
                     this.updateViewportTransform();
+                }
+            }
+
+            static mouseDblclick(e)
+            {
+                if(this.mode=="pan")
+                {
+                    let eCoords = this.getEventCoords(e);
+
+                    let bounds=this.maps.map( m => { let r=m.border; r.m=m; return r;});
+
+                    console.log(bounds);
+
+                    bounds.forEach( e => {e.area=(e.right-e.left)*(e.bottom-e.top)});
+
+                    bounds.sort((a,b) => a.area-b.area);
+
+                    let t=bounds.find( e => ( eCoords.x>e.left && eCoords.x<e.right && eCoords.y>e.top && eCoords.y<e.bottom ));
+
+                    //console.log(bounds,t.m);
+                    this.setActiveMap(t.m);
+
                 }
             }
 
@@ -2571,6 +2618,9 @@
                 if(MAP.v2Import()>0)
                     this.toLocalStorage();
 
+                if(MAP.v1Import()>0)
+                    this.toLocalStorage();
+
                 VIEW.updateStats();
             }
 
@@ -2584,6 +2634,24 @@
             {
                 VIEW.sMap.cxbExport();
             }
+
+            static jsonExport()
+            {
+                if(this.sMap.name.startsWith("000")) //may change this filter ...
+                {
+                    let data={type:"Project",version:3,name:"DefProj"};
+                    data.maps =this.maps.map(m => m.toJSON());
+                    return data;
+                }
+                else
+                {
+                    let data={type:"Map",version:3,projName:"DefProj"};
+                    data.map =this.sMap.toJSON();
+                    return data;
+                }
+
+            }
+
         }
 
         
@@ -3265,8 +3333,9 @@
 
             addPort(x,y,num)
             {
-                if(this.getLedAt(x,y))
-                    return ;
+                let k=this.getLedAt(x,y);
+                if(k)
+                    return k;
 
                 x-=this.offsetX;
                 y-=this.offsetY;
@@ -4466,7 +4535,7 @@
                         if(idx==="0")//&& l.length==3)
                         {
                             prev=this.addPort(l[0],l[1],l[2]);
-                            if(l.length>3 && typeof(l[3])=="string")
+                            if(prev && l.length>3 && typeof(l[3])=="string")
                                 prev.setPortName=l[3];                        
                         }
                         else 
@@ -4508,6 +4577,41 @@
                 this.leds.filter(l => l.prev==null).forEach( p => p.updateDownstream());
                 this.draw();
                 this.toLocalStorage();
+            }
+
+            loadJSONV1(data)
+            {
+
+                for( let k in data)
+                {
+                    let d=data[k];
+
+                    let n=null;
+                    if(d.X!=undefined && d.Y!=undefined)
+                    {
+                        n=this.getLedAt(d.X,d.Y);
+                        if(!n)
+                            n=this.addLed(d.X,d.Y);
+                    }
+
+                    if(d.o)
+                    {
+                        let l=this.addPort(d.x,d.y,d.o);
+                        if(n)
+                            l.setLink(n,1);
+                    }
+                    else
+                    {   
+                        let f=this.getLedAt(d.x,d.y);
+                        if(f)
+                            f.setLink(n,1);
+                        else
+                            this.addLed(d.x,d.y,n);
+                    }
+
+                }
+                
+
             }
 
             static loadMAPS(maps)
@@ -4598,9 +4702,45 @@
                 }
                 return rv;
             }
+
+            static v1Import()
+            {
+                
+                let optionStr=localStorage.getItem("option");
+
+                if(optionStr==null)
+                    return;
+
+                let option = JSON.parse(optionStr);
+
+                for( let k in option)
+                {
+                    console.log(k);
+                    let mapStr=localStorage.getItem(k);
+                    
+                    if(localStorage.getItem("MAP-V1-"+k)!=null)
+                        continue;
+
+                    let o=option[k];
+
+                    let m = new MAP();
+                    m.removeStorage(); //do not save for now
+                    m.uuid="V1-"+k;
+                    m.setName(k);
+                    
+                    m.loadJSONV1(JSON.parse(mapStr));
+
+                    m.setOffset(o.offsetX,o.offsetY);
+
+                    m.draw();
+                }
+
+
+            }
         }
 
         //VIEW.addMap(new MAP());
+        localStorageSize();
         VIEW.init();
 
     </script>
@@ -4760,11 +4900,11 @@
 
     
         document.getElementById('btn-export').addEventListener('click', () => {
-            if (leds.length === 0) return alert("Rien à exporter.");
-            // const exportData = leds.map(l => ({
-            //     ligne_univers: l.lineIndex, index_led: l.ledIndex, x_matrice: l.ptX, y_matrice: l.ptY
-            // }));
-            const exportData = mapToJson();
+           
+            const exportData = VIEW.jsonExport();
+            if(exportData==null || exportData=="")
+                return;
+
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(exportData));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
@@ -4774,7 +4914,7 @@
 
         document.getElementById('btn-export-cxb').addEventListener('click',VIEW.cxbExport);
 
-        container.addEventListener('dblclick', (e) => { console.log(e) });
+        container.addEventListener('dblclick', VIEW.mouseDblclick.bind(VIEW) );
 
 
         function readCXB(pe)
