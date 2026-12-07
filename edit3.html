@@ -42,8 +42,8 @@
             overflow-y: auto;
         }
 
-        h2 { margin-top: 0; color: var(--accent-color); font-size: 1.4rem; }
-        h3 { margin: 10px 0 5px 0; font-size: 1rem; color: #aaa; border-bottom: 1px solid #444; padding-bottom: 3px; }
+        h2 { margin-top: 0; margin-bottom: 0; color: var(--accent-color); font-size: 1.4rem; }
+        h3 { margin: 2px 0 10px 0; font-size: 1rem; color: #aaa; border-bottom: 1px solid #444; padding-bottom: 3px; }
         
         .stat-box {
             background: rgba(0,0,0,0.2);
@@ -273,13 +273,34 @@
                 </div>
             </div>
         </div>
+        
         <div class="stat-box">
-            <div class="control-group">
+            <div class="control-group projConfig">
+                <div class="row-group">
+                    <span>Projet</span>
+                        <select id="projID" style="width: 160px;">
+            
+                        </select>
+                    <div class="">
+                
+                    <button id="btProjAdd" class="btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-circle" viewBox="0 0 16 16">
+                            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+                            <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"/>
+                          </svg>
+                    </button>
+                    </div>
+                </div>
                 
                 <div class="row-group">
-                    <span >Port ID</span>
-                    <input type="number" class="portIndex" id="portIndex" value="" min="1" max="255" placeholder="ID" style="width: 60px;">
-                    <input type="text" id="portName" value="" title="Port Name" placeholder="Name" style="width: 60px;">
+                    
+                    <input type="text" id="projName" value="" title="Project Name" placeholder="Project Name" style="width: 170px;">
+                    <button id="btProjRem" class="btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-dash-circle" viewBox="0 0 16 16">
+                            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+                            <path d="M4 8a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7A.5.5 0 0 1 4 8"/>
+                          </svg>
+                    </button>
                 </div>
             </div>
         </div>
@@ -289,7 +310,7 @@
                 <div class="row-group">
                     <span>Map</span>
                     <select id="layerID" style="width: 160px;">
-                            <option value="0">Main</option>
+                            
                         </select>
                     <div class="">
                         
@@ -324,6 +345,17 @@
             </div>
             
         </div>
+
+        <div class="stat-box">
+            <div class="control-group">
+                
+                <div class="row-group">
+                    <span >Port ID</span>
+                    <input type="number" class="portIndex" id="portIndex" value="" min="1" max="255" placeholder="ID" style="width: 60px;">
+                    <input type="text" id="portName" value="" title="Port Name" placeholder="Name" style="width: 60px;">
+                </div>
+            </div>
+        </div>
         
         <div class="stat-box">
             <!-- <div>Ligne actuelle : <span id="current-line-txt" class="stat-value">1</span></div> -->
@@ -333,8 +365,9 @@
         </div>
 
         
-        <h3>Boitier</h3>
+        
         <div class="stat-box" id="boxDiv">
+            <h3>Boitier</h3>
             <div class="control-group">
                 <div class="row-group">
                     <span>Carte</span>
@@ -353,8 +386,9 @@
             </div>
         </div>
 
-        <h3>WLED</h3>
+        
         <div class="stat-box">
+            <h3>WLED</h3>
             <div class="control-group">
                 <div class="row-group">
                     <span>WLED:</span>
@@ -381,7 +415,12 @@
             </div>
         </div>
 
-        
+        <a href="" download  style="color: white;" title="Download to use WLED">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cloud-arrow-down" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M7.646 10.854a.5.5 0 0 0 .708 0l2-2a.5.5 0 0 0-.708-.708L8.5 9.293V5.5a.5.5 0 0 0-1 0v3.793L6.354 8.146a.5.5 0 1 0-.708.708z"/>
+            <path d="M4.406 3.342A5.53 5.53 0 0 1 8 2c2.69 0 4.923 2 5.166 4.579C14.758 6.804 16 8.137 16 9.773 16 11.569 14.502 13 12.687 13H3.781C1.708 13 0 11.366 0 9.318c0-1.763 1.266-3.223 2.942-3.593.143-.863.698-1.723 1.464-2.383m.653.757c-.757.653-1.153 1.44-1.153 2.056v.448l-.445.049C2.064 6.805 1 7.952 1 9.318 1 10.785 2.23 12 3.781 12h8.906C13.98 12 15 10.988 15 9.773c0-1.216-1.02-2.228-2.313-2.228h-.5v-.5C12.188 4.825 10.328 3 8 3a4.53 4.53 0 0 0-2.941 1.1z"/>
+            </svg>
+        </a>
 
     </div>
 
@@ -1097,12 +1136,14 @@
                     maps.push(this.maps[i].uuid);
                 }
 
-                let proj = {name:"DefProj",maps:[],active:this.sMap.uuid};
-                proj.maps= [...new Set(maps)];
+                //proj = {name:"DefProj",maps:[],active:this.sMap.uuid};
+                this.projs[this.sProj].maps= [...new Set(maps)];
+                if(this.sMap)
+                    this.projs[this.sProj].active=this.sMap.uuid;
+                //let projs = [proj];
 
-                let projs = [proj];
-
-                localStorage.setItem("projs",JSON.stringify(projs));
+                localStorage.setItem("projs",JSON.stringify(this.projs));
+                localStorage.setItem("projActive",this.sProj);
             }
 
             static setGrid(w,h)
@@ -1656,7 +1697,7 @@
 
                 let outMaps;
 
-                if(this.sMap.ports.length==0)
+                if(this.sMap.name.startsWith("000")) //may change this filter ...
                 {
                     outMaps=this.maps;
                 }
@@ -1780,6 +1821,72 @@
                 this.removeMap();
             }
 
+
+            static setProjData(e)
+            {
+                console.log(e,e.currentTarget.id);
+                if(e.currentTarget.id=="btProjAdd")
+                {
+                    this.projs.push({name:"Proj"+(this.projs.length+1),maps:[]});
+                    this.sProj=this.projs.length-1;
+                    this.maps=[];
+                    let m =new MAP;
+                    this.addMap(m);
+                }
+                else if(e.currentTarget.id=="btProjRem")
+                {
+                    // remove all maps ...
+                    let p=this.projs[this.sProj];
+                    p.maps.forEach(uuid => localStorage.removeItem("MAP-"+uuid));
+
+                    this.projs.splice(this.sProj,1);
+                    this.sProj=0;
+                }
+                this.updateProj();
+                
+            }
+
+            static setProjID(e)
+            {
+                this.toLocalStorage();
+                this.sProj=parseInt($(e.currentTarget).val());
+                localStorage.setItem("projActive",this.sProj);
+                location.reload();
+                /*
+                this.maps=[]; //reset maps
+                let maps=this.projs[this.sProj].maps;
+                MAP.loadMAPS(maps);
+
+                this.setActiveMap(this.maps.find(m => m.uuid==this.projs[0].active));
+                this.draw();
+                */
+            }
+
+            static setProjName(e)
+            {
+                this.projs[this.sProj].name=$(e.currentTarget).val();
+                this.updateProj();
+                
+            }
+
+            static updateProj()
+            {
+                $("#projID").html("");
+
+                //todo check sorting when selected is based on array index this.projs.sort((a,b)=> { if(a.name>b.name) return 1; else if(a.name<b.name) return -1});
+            
+                this.projs.forEach((p,i) => {
+                    $('#projID').append($('<option>', {
+                            value: i,
+                            text: (p.name=="")?"P"+i:p.name,
+                            selected: (this.sProj===i)?true:false,
+                            }));
+                    });
+
+                $("#projName").val(this.projs[this.sProj].name);
+                this.toLocalStorage();
+            }
+
             static updateLayers()
             {
                 $("#layerID").html("");
@@ -1793,11 +1900,6 @@
                             selected: (this.sMap===m)?true:false,
                             }));
                     });
-
-                if(this.merging)
-                    $(".layerConfig").hide();
-                else
-                    $(".layerConfig").show();
 
                 this.updateLayerData();
         
@@ -2595,25 +2697,29 @@
 
             static storageImport()
             {
-                
-
                 //return;
                 
                 let projActiveStr=localStorage.getItem("projActive");
-                let projActive=0;
+                this.sProj=0;
                 if(projActiveStr)
-                    projActive=parseInt(projActiveStr);
+                    this.sProj=parseInt(projActiveStr);
                 
                 let projsStr=localStorage.getItem("projs");
                 if(projsStr)
                 {
                     
-                    let projs=JSON.parse(projsStr);
-                    let maps=projs[0].maps;
+                    this.projs=JSON.parse(projsStr);
+                    let maps=this.projs[this.sProj].maps;
                     MAP.loadMAPS(maps);
 
-                    this.setActiveMap(this.maps.find(m => m.uuid==projs[0].active));
+                    this.setActiveMap(this.maps.find(m => m.uuid==this.projs[0].active));
                 }
+                else
+                {
+                    this.projs = [{name:"DefProj",maps:[]}];
+                }
+
+                this.updateProj();
 
                 if(MAP.v2Import()>0)
                     this.toLocalStorage();
@@ -4893,6 +4999,10 @@
         
         $(".layerConfig").find("input").on("change",VIEW.setLayerData.bind(VIEW));
 
+        $("#projName").on("change",VIEW.setProjName.bind(VIEW));
+        $("#projID").on("change",VIEW.setProjID.bind(VIEW));
+        $(".projConfig").find("button").on("click",VIEW.setProjData.bind(VIEW));
+
         $("#btn-import").on("click",(e) => {
             $("#input-file").trigger("click");
         });
@@ -4947,6 +5057,28 @@
 
         //need to choose between the 2 window.addEventListener('mouseup', (e) => {
 
+        let prefix="ws://";
+        console.log(location);
+        $("#boxDiv").hide();
+        if (window.location.protocol == "https:")
+        {
+            prefix="wss://";
+            console.log("no ws connect");
+
+            
+            $("#wledDiv").hide();
+            
+        } 
+        else if(location.protocol === "file:")
+        {
+            //todo add addr to connect to box
+            console.log("no ws connect");
+        }
+        else if(location.host.includes(".local") || location.host.includes(".lan") || location.host.includes("ID") || location.host.includes("192.168") || location.host.includes("localhost"))
+        {
+            $("#boxDiv").show();
+            connectWS(prefix+location.host+location.pathname.slice(0, location.pathname.lastIndexOf("/")+1)+"ed",10);
+        }
         
     </script>
 
