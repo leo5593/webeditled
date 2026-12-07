@@ -379,7 +379,7 @@
                     <input type="number" id="ledPower" value="50" min="0" max="255" style="width: 40px;">
                 </div>
                 <div class="row-group">
-                    <span>Led Test Interval :</span>
+                    <span>Test Interval :</span>
                     <input type="number" id="ledTestInterval" value="50" min="1" max="1024" style="width: 40px;">
                     <button id="btTestInterval">Test</button>
                 </div>
@@ -730,7 +730,166 @@
 
 
     </div>
+    <script class="Boitier">
 
+        function wsUpdate(opt)
+        {
+            if(!VIEW.sMap)
+                return;
+            if(!ws)
+                return;
+            /*
+            if(opt)
+            {
+                if(opt.gen)
+                {
+                    if(opt.gen == lastOptGen)
+                        return;
+                    else
+                        lastOptGen = opt.gen;
+                }
+            }
+            */
+
+            let ledPower=parseInt($("#ledPower").val());
+
+            let data={opt:opt,
+                    selected:VIEW.sMap.getSelectedLeds().map(l => ({l:l.lineIndex,i:l.ledIndex})),
+                    port:VIEW.sMap.ports.map(p => ({p:p.port,c:p.ledCount})),
+                    lastLed:null,
+                    ledPower:ledPower
+                };
+            if(VIEW.sMap.lastLed)
+                data.lastLed={l:VIEW.sMap.lastLed.lineIndex,i:VIEW.sMap.lastLed.ledIndex};
+            
+            ws.send(JSON.stringify(data));
+            
+            /*
+            if(wsFullUpdateTimeout)
+                clearTimeout(wsFullUpdateTimeout);
+            if(opt && opt.fullUpdate)
+            {
+                //console.log("settimeout");
+                wsFullUpdateTimeout=setTimeout(wsFullUpdate,1000);
+            }
+            */
+            
+        }
+
+        function onMessage(evt,ws)
+        {
+            if(typeof evt.data == "string")
+            {
+                let data = JSON.parse(evt.data);
+                console.log(data);
+
+                //if(data.mapping)
+                //    jsonToMap(data.mapping); //may ask import data from device 
+
+            }
+            else //binary data
+            {
+                let view = new Uint8Array(evt.data);
+                console.log(view);
+            }
+               
+        }
+
+        function onClose(evt,ws)
+        {
+        	console.log("close",ws);
+    
+        	
+        	if(ws.reconnect>0)
+        		setTimeout(function(){connectWS(ws.url,ws.reconnect-1)},5000);
+
+            $("#wsStatus").html("Disconnected");
+            $("#wsStatus").removeClass("btn-success");
+            $("#wsStatus").addClass("btn-danger");
+            $("#btConnect").show();
+        }
+
+        function onOpen(evt,ws){
+            $("#wsStatus").html("Connected"); 
+            $("#wsStatus").removeClass("btn-danger");
+            $("#wsStatus").addClass("btn-success");
+
+            $("#btConnect").hide(); 
+            
+            wsUpdate();
+        }
+
+        let ws;
+
+        function connectWS(wsUri,reconnect)
+        {
+            if ("WebSocket" in window)
+            {	
+            
+                let websocket = new WebSocket(wsUri);
+                try {
+                    websocket.binaryType = "arraybuffer";//"blob";//
+                    websocket.onopen = function(evt) { ws=this; onOpen(evt,websocket); };
+                    websocket.onclose = function(evt) {  websocket.reconnect=reconnect; onClose(evt,websocket) };
+                    websocket.onmessage = function(evt) {  websocket.reconnect=10; onMessage(evt,websocket) };
+                } catch(exception) {
+                    alert('Error' + exception);  
+                }
+            }
+            else
+            {
+                // The browser doesn't support WebSocket
+                alert("WebSocket NOT supported by your Browser!");
+            }
+        }
+
+                $("#ledPower").on("change",e => {wsUpdate()});
+        $("#ledPower").on("mousewheel",e => {wsUpdate()});
+
+        function ledTestInterval(){
+            if(!ws)
+                return;
+            
+            ws.send(JSON.stringify({ledPower:parseInt($("#ledPower").val()),ledTestInterval:parseInt($("#ledTestInterval").val())}));
+
+        }
+        $("#btTestInterval").on("click",ledTestInterval);
+        $("#ledTestInterval").on("change",ledTestInterval);
+        $("#ledTestInterval").on("mousewheel",ledTestInterval);
+
+        $("#btConnect").on("click",function(){
+            connectWS(prefix+location.host+location.pathname.slice(0, location.pathname.lastIndexOf("/")+1)+"ed",2);
+        });
+        
+        if (navigator.onLine) {
+        console.log("online");
+        } else {
+        console.log("offline");
+        }
+
+        let prefix="ws://";
+        console.log(location);
+        $("#boxDiv").hide();
+        if (window.location.protocol == "https:")
+        {
+            prefix="wss://";
+            console.log("no ws connect");
+            $("#wledDiv").hide();
+        } 
+        else if(location.protocol === "file:")
+        {
+            //todo add addr to connect to box
+            console.log("no ws connect");
+            $("#boxDiv").show();
+            connectWS("ws://192.168.60.50/ed");
+        }
+        else if(location.host.includes(".local") || location.host.includes(".lan") || location.host.includes("ID") || location.host.includes("192.168") || location.host.includes("localhost"))
+        {
+            $("#boxDiv").show();
+            connectWS(prefix+location.host+location.pathname.slice(0, location.pathname.lastIndexOf("/")+1)+"ed",10);
+        }
+        
+    </script>
         <script id="wledScript">
 
         let wsWled;
@@ -739,6 +898,8 @@
         function wledUpdate(opt)
         {
             
+            wsUpdate(opt);
+
             if(opt && opt.ports)
             {
                 let wledPortIndex=parseInt($("#wledPort").val()) || 1;
@@ -2044,7 +2205,7 @@
                     $(".portIndex").val(jqT.val());
                 }
                 else
-                    this.sMap.setPortName(jqT.val());
+                    this.sMap.setPortData(jqT.val());
             }
 
             static panStart(e)
@@ -2352,8 +2513,9 @@
                 {
                     this.sMap.hasChange();
                     this.draw();
-                    
                 }
+
+                wledUpdate();   
 
                 //this.isPanning = false;
                 if(this.startPan)
@@ -2427,6 +2589,7 @@
             {
                 this.sMap.suppr();
                 this.drawSelect();
+                this.updateStats();
             }
 
             static esc()
@@ -3588,6 +3751,7 @@
 
                 VIEW.updateStats(this.selectedPort.port);
                 this.hasChange();
+                this.toLocalStorage();
             }
 
             addLed(x,y,prev)
@@ -3813,8 +3977,8 @@
 
             elink(l)
             {
-                
-                if(l && !this.linkTarget)
+                console.log(l,this.linkTarget,this.selectedLed)
+                if(l && !this.linkTarget) //set link edit
                 {
                     this.deselectLeds();
                     l.select();
@@ -3835,7 +3999,7 @@
 
                     this.deselectLeds();
                 }
-                else if(l && this.linkTarget)
+                else if(l && this.linkTarget) //adjust link
                 {
                     if(this.selectedLed.checkPrev(l))
                     {
@@ -3865,11 +4029,15 @@
                     else
                         this.linkTarget=null;
                     this.deselectLeds();
+
+                    //VIEW.updateStats();
                 }
                 else if(this.linkTarget)
                 {
                     this.linkTarget=null;
+                    this.selectedLed.head.updateDownstream();
                     this.deselectLeds();
+                    //VIEW.updateStats();
                 }
                 else if(!l)
                 {
@@ -4580,7 +4748,7 @@
                         {
                             prev=this.addPort(l[0],l[1],l[2]);
                             if(prev && l.length>3 && typeof(l[3])=="string")
-                                prev.setPortName=l[3];                        
+                                prev.setPortName(l[3]);                        
                         }
                         else 
                         {
@@ -4642,7 +4810,7 @@
                         {
                             prev=this.addPort(l[0],l[1],l[2]);
                             if(prev && l.length>3 && typeof(l[3])=="string")
-                                prev.setPortName=l[3];                        
+                                prev.setPortName(l[3]);                        
                         }
                         else 
                         {
@@ -4932,6 +5100,7 @@
     </script>
     <script class="scDOM">
         container.addEventListener('mousedown', (e) => {
+            console.log(e.button)
             if (e.button === 2)
                 return; //context-menu
             
@@ -5056,31 +5225,8 @@
         });
 
         //need to choose between the 2 window.addEventListener('mouseup', (e) => {
-
-        let prefix="ws://";
-        console.log(location);
-        $("#boxDiv").hide();
-        if (window.location.protocol == "https:")
-        {
-            prefix="wss://";
-            console.log("no ws connect");
-
-            
-            $("#wledDiv").hide();
-            
-        } 
-        else if(location.protocol === "file:")
-        {
-            //todo add addr to connect to box
-            console.log("no ws connect");
-        }
-        else if(location.host.includes(".local") || location.host.includes(".lan") || location.host.includes("ID") || location.host.includes("192.168") || location.host.includes("localhost"))
-        {
-            $("#boxDiv").show();
-            connectWS(prefix+location.host+location.pathname.slice(0, location.pathname.lastIndexOf("/")+1)+"ed",10);
-        }
-        
     </script>
+
 
 </body>
 </html>
