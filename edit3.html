@@ -1289,19 +1289,21 @@
             {
                 //let out={offsetX:this.offsetX,offsetY:this.offsetY,scale:this.scale};
                 //localStorage.setItem("view",JSON.stringify(out));
-                
-                let maps=[];
-
-                for(let i in this.maps )
+            
+                if(this.maps.length) //in case the projet is deleted there is no maps
                 {
-                    maps.push(this.maps[i].uuid);
-                }
+                    let maps=[];
+                    for(let i in this.maps )
+                    {
+                        maps.push(this.maps[i].uuid);
+                    }
 
-                //proj = {name:"DefProj",maps:[],active:this.sMap.uuid};
-                this.projs[this.sProj].maps= [...new Set(maps)];
-                if(this.sMap)
-                    this.projs[this.sProj].active=this.sMap.uuid;
-                //let projs = [proj];
+                    //proj = {name:"DefProj",maps:[],active:this.sMap.uuid};
+                    this.projs[this.sProj].maps= [...new Set(maps)];
+                    if(this.sMap)
+                        this.projs[this.sProj].active=this.sMap.uuid;
+                    //let projs = [proj];
+                }
 
                 localStorage.setItem("projs",JSON.stringify(this.projs));
                 localStorage.setItem("projActive",this.sProj);
@@ -1982,26 +1984,37 @@
                 this.removeMap();
             }
 
+            static newProj(noMap)
+            {
+                this.maps.forEach(m => m.unload());
+                this.projs.push({name:"Proj"+(this.projs.length+1),maps:[]});
+                this.sProj=this.projs.length-1;
+                this.maps=[];
+                if(!noMap)
+                {
+                    let m =new MAP;
+                    this.addMap(m);
+                }
+            }
 
             static setProjData(e)
             {
                 console.log(e,e.currentTarget.id);
                 if(e.currentTarget.id=="btProjAdd")
                 {
-                    this.projs.push({name:"Proj"+(this.projs.length+1),maps:[]});
-                    this.sProj=this.projs.length-1;
-                    this.maps=[];
-                    let m =new MAP;
-                    this.addMap(m);
+                    this.newProj();
                 }
                 else if(e.currentTarget.id=="btProjRem")
                 {
                     // remove all maps ...
+                    this.maps.forEach(m => m.removeStorage());
+                    this.maps=[];
                     let p=this.projs[this.sProj];
-                    p.maps.forEach(uuid => localStorage.removeItem("MAP-"+uuid));
-
+                
                     this.projs.splice(this.sProj,1);
                     this.sProj=0;
+                    this.toLocalStorage(); 
+                    location.reload(); 
                 }
                 this.updateProj();
                 
@@ -2009,18 +2022,22 @@
 
             static setProjID(e)
             {
+                
                 this.toLocalStorage();
                 this.sProj=parseInt($(e.currentTarget).val());
+                /*
                 localStorage.setItem("projActive",this.sProj);
                 location.reload();
-                /*
+                */
+                this.maps.forEach(m => m.unload()); //remove graphics
                 this.maps=[]; //reset maps
                 let maps=this.projs[this.sProj].maps;
-                MAP.loadMAPS(maps);
+                MAP.loadMAPS(maps);;
 
                 this.setActiveMap(this.maps.find(m => m.uuid==this.projs[0].active));
                 this.draw();
-                */
+                this.updateProj();
+                this.updateLayers();
             }
 
             static setProjName(e)
@@ -2908,17 +2925,58 @@
             {
                 if(this.sMap.name.startsWith("000")) //may change this filter ...
                 {
-                    let data={type:"Project",version:3,name:"DefProj"};
+                    let data={type:"Project",version:3,name:this.projs[this.sProj].name,ts:Date.now()};
                     data.maps =this.maps.map(m => m.toJSON());
                     return data;
                 }
                 else
                 {
-                    let data={type:"Map",version:3,projName:"DefProj"};
+                    let data={type:"Map",version:3,name:this.sMap.name,projName:this.projs[this.sProj].name,ts:Date.now()};
                     data.map =this.sMap.toJSON();
                     return data;
                 }
 
+            }
+            
+
+            static jsonImport(data)
+            {
+                if(!data.type && !data.version)
+                    return;  //bad fild format
+
+                if(data.type=="Map")
+                {
+                    //may check projet
+                    MAP.loadJSON(data.map);
+
+                    if(localStorage.getItem("MAP-"+data.map.uuid)!=null)
+                    {
+                        //generate new uuid to avoid overwrite 
+                        data.map.uuid = self.crypto.randomUUID();
+                    }
+                    this.updateLayers();
+                }
+                else if(data.type=="Project")
+                {
+                    this.toLocalStorage();
+                    this.newProj(true);
+                    
+                    this.projs[this.sProj].name=data.name+"_"+data.ts;
+
+                    data.maps.forEach(m => m.uuid = self.crypto.randomUUID());
+
+                    //this.maps[0].removeStorage();
+
+                    this.maps=[];
+                    for(let k in data.maps)
+                    {
+                        MAP.loadJSON(data.maps[k]);
+                    }
+
+                    this.updateProj();
+                    this.updateLayers();
+                }
+                //MAP.loadJSON()
             }
 
         }
@@ -4613,6 +4671,7 @@
                 const url = window.URL.createObjectURL(blobData);
                 const link = document.createElement('a');
                 link.href = url;
+                let dt=new Date().toISOString().split('.')[0].replace(/[^\d]/gi,'');
                 link.setAttribute('download', ('ledMapper'+(new Date()).toLocaleString()+'.cxb'));
                 //document.body.appendChild(link);
                 link.click();
@@ -4725,6 +4784,11 @@
             {
                 this.leds.forEach(l => l.remove());//may not needed 
                 this.removeStorage();
+            }
+
+            unload()
+            {
+                viewport.removeChild(this.graphics);
             }
 
             loadJSONV3(data)
@@ -5184,11 +5248,14 @@
             if(exportData==null || exportData=="")
                 return;
 
+             
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(exportData));
             const dl = document.createElement('a');
             dl.setAttribute("href", dataStr);
-            dl.setAttribute("download", "led_mapping.json");
+            let dt=new Date().toISOString().split('.')[0].replace(/[^\d]/gi,'');
+            dl.setAttribute("download", "LED_"+exportData.type+"_"+exportData.name+"_"+dt+".json");
             dl.click();
+            
         });
 
         document.getElementById('btn-export-cxb').addEventListener('click',VIEW.cxbExport);
@@ -5219,7 +5286,7 @@
             else if(file.name.endsWith(".json"))
             {
                 var fr = new FileReader();
-                fr.onload = function readJson(evt){let data=JSON.parse(evt.target.result); MAP.loadJSON(data) }; //todo add loading full project 
+                fr.onload = function readJson(evt){let data=JSON.parse(evt.target.result); VIEW.jsonImport(data) }; //todo add loading full project 
                 fr.readAsBinaryString(file);
             }
         });
