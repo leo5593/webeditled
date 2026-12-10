@@ -278,10 +278,10 @@
             <div class="control-group projConfig">
                 <div class="row-group">
                     <span>Projet</span>
-                        <select id="projID" style="width: 160px;">
-            
-                        </select>
-                    <div class="">
+                    <select id="projID" style="width: 100px;">
+        
+                    </select>
+                    
                 
                     <button id="btProjAdd" class="btn">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-circle" viewBox="0 0 16 16">
@@ -289,17 +289,43 @@
                             <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"/>
                           </svg>
                     </button>
-                    </div>
+                    <button type="button" id="btn-export-full" class="btn btn-success btn-export" title="Export JSON">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-filetype-json" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M14 4.5V11h-1V4.5h-2A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v9H2V2a2 2 0 0 1 2-2h5.5zM4.151 15.29a1.2 1.2 0 0 1-.111-.449h.764a.58.58 0 0 0 .255.384q.105.073.25.114.142.041.319.041.245 0 .413-.07a.56.56 0 0 0 .255-.193.5.5 0 0 0 .084-.29.39.39 0 0 0-.152-.326q-.152-.12-.463-.193l-.618-.143a1.7 1.7 0 0 1-.539-.214 1 1 0 0 1-.352-.367 1.1 1.1 0 0 1-.123-.524q0-.366.19-.639.192-.272.528-.422.337-.15.777-.149.456 0 .779.152.326.153.5.41.18.255.2.566h-.75a.56.56 0 0 0-.12-.258.6.6 0 0 0-.246-.181.9.9 0 0 0-.37-.068q-.324 0-.512.152a.47.47 0 0 0-.185.384q0 .18.144.3a1 1 0 0 0 .404.175l.621.143q.326.075.566.211a1 1 0 0 1 .375.358q.135.222.135.56 0 .37-.188.656a1.2 1.2 0 0 1-.539.439q-.351.158-.858.158-.381 0-.665-.09a1.4 1.4 0 0 1-.478-.252 1.1 1.1 0 0 1-.29-.375m-3.104-.033a1.3 1.3 0 0 1-.082-.466h.764a.6.6 0 0 0 .074.27.5.5 0 0 0 .454.246q.285 0 .422-.164.137-.165.137-.466v-2.745h.791v2.725q0 .66-.357 1.005-.355.345-.985.345a1.6 1.6 0 0 1-.568-.094 1.15 1.15 0 0 1-.407-.266 1.1 1.1 0 0 1-.243-.39m9.091-1.585v.522q0 .384-.117.641a.86.86 0 0 1-.322.387.9.9 0 0 1-.47.126.9.9 0 0 1-.47-.126.87.87 0 0 1-.32-.387 1.55 1.55 0 0 1-.117-.641v-.522q0-.386.117-.641a.87.87 0 0 1 .32-.387.87.87 0 0 1 .47-.129q.265 0 .47.129a.86.86 0 0 1 .322.387q.117.255.117.641m.803.519v-.513q0-.565-.205-.973a1.46 1.46 0 0 0-.59-.63q-.38-.22-.916-.22-.534 0-.92.22a1.44 1.44 0 0 0-.589.628q-.205.407-.205.975v.513q0 .562.205.973.205.407.589.626.386.217.92.217.536 0 .917-.217.384-.22.589-.626.204-.41.205-.973m1.29-.935v2.675h-.746v-3.999h.662l1.752 2.66h.032v-2.66h.75v4h-.656l-1.761-2.676z"/>
+                        </svg>
+                    </button>
+                    
                 </div>
                 
                 <div class="row-group">
+                    <div class="btn-group" role="group" >
+                        <!--
+                        <button type="button" id="btn-export-full" class="btn btn-success btn-export" title="Export JSON">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-filetype-json" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd" d="M14 4.5V11h-1V4.5h-2A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v9H2V2a2 2 0 0 1 2-2h5.5zM4.151 15.29a1.2 1.2 0 0 1-.111-.449h.764a.58.58 0 0 0 .255.384q.105.073.25.114.142.041.319.041.245 0 .413-.07a.56.56 0 0 0 .255-.193.5.5 0 0 0 .084-.29.39.39 0 0 0-.152-.326q-.152-.12-.463-.193l-.618-.143a1.7 1.7 0 0 1-.539-.214 1 1 0 0 1-.352-.367 1.1 1.1 0 0 1-.123-.524q0-.366.19-.639.192-.272.528-.422.337-.15.777-.149.456 0 .779.152.326.153.5.41.18.255.2.566h-.75a.56.56 0 0 0-.12-.258.6.6 0 0 0-.246-.181.9.9 0 0 0-.37-.068q-.324 0-.512.152a.47.47 0 0 0-.185.384q0 .18.144.3a1 1 0 0 0 .404.175l.621.143q.326.075.566.211a1 1 0 0 1 .375.358q.135.222.135.56 0 .37-.188.656a1.2 1.2 0 0 1-.539.439q-.351.158-.858.158-.381 0-.665-.09a1.4 1.4 0 0 1-.478-.252 1.1 1.1 0 0 1-.29-.375m-3.104-.033a1.3 1.3 0 0 1-.082-.466h.764a.6.6 0 0 0 .074.27.5.5 0 0 0 .454.246q.285 0 .422-.164.137-.165.137-.466v-2.745h.791v2.725q0 .66-.357 1.005-.355.345-.985.345a1.6 1.6 0 0 1-.568-.094 1.15 1.15 0 0 1-.407-.266 1.1 1.1 0 0 1-.243-.39m9.091-1.585v.522q0 .384-.117.641a.86.86 0 0 1-.322.387.9.9 0 0 1-.47.126.9.9 0 0 1-.47-.126.87.87 0 0 1-.32-.387 1.55 1.55 0 0 1-.117-.641v-.522q0-.386.117-.641a.87.87 0 0 1 .32-.387.87.87 0 0 1 .47-.129q.265 0 .47.129a.86.86 0 0 1 .322.387q.117.255.117.641m.803.519v-.513q0-.565-.205-.973a1.46 1.46 0 0 0-.59-.63q-.38-.22-.916-.22-.534 0-.92.22a1.44 1.44 0 0 0-.589.628q-.205.407-.205.975v.513q0 .562.205.973.205.407.589.626.386.217.92.217.536 0 .917-.217.384-.22.589-.626.204-.41.205-.973m1.29-.935v2.675h-.746v-3.999h.662l1.752 2.66h.032v-2.66h.75v4h-.656l-1.761-2.676z"/>
+                            </svg>
+                        </button>
+                        <button type="button" id="btn-export-cxb-full" class="btn btn-danger" title="Export CXB">
+                            <svg xmlns="http://w3.org" width="16" height="16" fill="currentColor" class="bi bi-filetype-cxb" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd" d="M14 4.5V14a2 2 0 0 1-2 2v-1a1 1 0 0 0 1-1V4.5h-2A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v9H2V2a2 2 0 0 1 2-2h5.5z"/>
+                                <text x="0.8" y="15.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-weight="700" font-size="6" letter-spacing="-0.2">CXB</text>
+                            </svg>
+                        </button>
+                        -->
+                    </div>
                     
-                    <input type="text" id="projName" value="" title="Project Name" placeholder="Project Name" style="width: 170px;">
+                    <input type="text" id="projName" value="" title="Project Name" placeholder="Project Name" style="width: 150px;">
                     <button id="btProjRem" class="btn">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-dash-circle" viewBox="0 0 16 16">
                             <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
                             <path d="M4 8a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7A.5.5 0 0 1 4 8"/>
                           </svg>
+                    </button>
+                    <button type="button" id="btn-export-cxb-full" class="btn btn-danger" title="Export CXB">
+                        <svg xmlns="http://w3.org" width="16" height="16" fill="currentColor" class="bi bi-filetype-cxb" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M14 4.5V14a2 2 0 0 1-2 2v-1a1 1 0 0 0 1-1V4.5h-2A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v9H2V2a2 2 0 0 1 2-2h5.5z"/>
+                            <text x="0.8" y="15.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-weight="700" font-size="6" letter-spacing="-0.2">CXB</text>
+                        </svg>
                     </button>
                 </div>
             </div>
@@ -309,31 +335,63 @@
             <div class="control-group">
                 <div class="row-group">
                     <span>Map</span>
-                    <select id="layerID" style="width: 160px;">
+                    <select id="layerID" style="width: 100px;">
                             
                         </select>
-                    <div class="">
-                        
-                    <!--
-                     -->
+                    
+                    
                     <button id="btLayerAdd" class="btn">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-circle" viewBox="0 0 16 16">
                             <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
                             <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"/>
                           </svg>
                     </button>
-                    </div>
+                    <button type="button" id="btn-export" class="btn btn-success btn-export" title="Export JSON">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-filetype-json" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M14 4.5V11h-1V4.5h-2A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v9H2V2a2 2 0 0 1 2-2h5.5zM4.151 15.29a1.2 1.2 0 0 1-.111-.449h.764a.58.58 0 0 0 .255.384q.105.073.25.114.142.041.319.041.245 0 .413-.07a.56.56 0 0 0 .255-.193.5.5 0 0 0 .084-.29.39.39 0 0 0-.152-.326q-.152-.12-.463-.193l-.618-.143a1.7 1.7 0 0 1-.539-.214 1 1 0 0 1-.352-.367 1.1 1.1 0 0 1-.123-.524q0-.366.19-.639.192-.272.528-.422.337-.15.777-.149.456 0 .779.152.326.153.5.41.18.255.2.566h-.75a.56.56 0 0 0-.12-.258.6.6 0 0 0-.246-.181.9.9 0 0 0-.37-.068q-.324 0-.512.152a.47.47 0 0 0-.185.384q0 .18.144.3a1 1 0 0 0 .404.175l.621.143q.326.075.566.211a1 1 0 0 1 .375.358q.135.222.135.56 0 .37-.188.656a1.2 1.2 0 0 1-.539.439q-.351.158-.858.158-.381 0-.665-.09a1.4 1.4 0 0 1-.478-.252 1.1 1.1 0 0 1-.29-.375m-3.104-.033a1.3 1.3 0 0 1-.082-.466h.764a.6.6 0 0 0 .074.27.5.5 0 0 0 .454.246q.285 0 .422-.164.137-.165.137-.466v-2.745h.791v2.725q0 .66-.357 1.005-.355.345-.985.345a1.6 1.6 0 0 1-.568-.094 1.15 1.15 0 0 1-.407-.266 1.1 1.1 0 0 1-.243-.39m9.091-1.585v.522q0 .384-.117.641a.86.86 0 0 1-.322.387.9.9 0 0 1-.47.126.9.9 0 0 1-.47-.126.87.87 0 0 1-.32-.387 1.55 1.55 0 0 1-.117-.641v-.522q0-.386.117-.641a.87.87 0 0 1 .32-.387.87.87 0 0 1 .47-.129q.265 0 .47.129a.86.86 0 0 1 .322.387q.117.255.117.641m.803.519v-.513q0-.565-.205-.973a1.46 1.46 0 0 0-.59-.63q-.38-.22-.916-.22-.534 0-.92.22a1.44 1.44 0 0 0-.589.628q-.205.407-.205.975v.513q0 .562.205.973.205.407.589.626.386.217.92.217.536 0 .917-.217.384-.22.589-.626.204-.41.205-.973m1.29-.935v2.675h-.746v-3.999h.662l1.752 2.66h.032v-2.66h.75v4h-.656l-1.761-2.676z"/>
+                          </svg>
+                    </button>
+                    
                 </div>
                 
                 <div class="row-group layerConfig">
                     
-                    <input type="text" id="layerName" value="" title="Layer Name" placeholder="Name" style="width: 170px;">
+                    <!--
+                    <div class="btn-group" role="group" >         
+
+                    <button type="button" id="btn-export" class="btn btn-success btn-export" title="Export JSON">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-filetype-json" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M14 4.5V11h-1V4.5h-2A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v9H2V2a2 2 0 0 1 2-2h5.5zM4.151 15.29a1.2 1.2 0 0 1-.111-.449h.764a.58.58 0 0 0 .255.384q.105.073.25.114.142.041.319.041.245 0 .413-.07a.56.56 0 0 0 .255-.193.5.5 0 0 0 .084-.29.39.39 0 0 0-.152-.326q-.152-.12-.463-.193l-.618-.143a1.7 1.7 0 0 1-.539-.214 1 1 0 0 1-.352-.367 1.1 1.1 0 0 1-.123-.524q0-.366.19-.639.192-.272.528-.422.337-.15.777-.149.456 0 .779.152.326.153.5.41.18.255.2.566h-.75a.56.56 0 0 0-.12-.258.6.6 0 0 0-.246-.181.9.9 0 0 0-.37-.068q-.324 0-.512.152a.47.47 0 0 0-.185.384q0 .18.144.3a1 1 0 0 0 .404.175l.621.143q.326.075.566.211a1 1 0 0 1 .375.358q.135.222.135.56 0 .37-.188.656a1.2 1.2 0 0 1-.539.439q-.351.158-.858.158-.381 0-.665-.09a1.4 1.4 0 0 1-.478-.252 1.1 1.1 0 0 1-.29-.375m-3.104-.033a1.3 1.3 0 0 1-.082-.466h.764a.6.6 0 0 0 .074.27.5.5 0 0 0 .454.246q.285 0 .422-.164.137-.165.137-.466v-2.745h.791v2.725q0 .66-.357 1.005-.355.345-.985.345a1.6 1.6 0 0 1-.568-.094 1.15 1.15 0 0 1-.407-.266 1.1 1.1 0 0 1-.243-.39m9.091-1.585v.522q0 .384-.117.641a.86.86 0 0 1-.322.387.9.9 0 0 1-.47.126.9.9 0 0 1-.47-.126.87.87 0 0 1-.32-.387 1.55 1.55 0 0 1-.117-.641v-.522q0-.386.117-.641a.87.87 0 0 1 .32-.387.87.87 0 0 1 .47-.129q.265 0 .47.129a.86.86 0 0 1 .322.387q.117.255.117.641m.803.519v-.513q0-.565-.205-.973a1.46 1.46 0 0 0-.59-.63q-.38-.22-.916-.22-.534 0-.92.22a1.44 1.44 0 0 0-.589.628q-.205.407-.205.975v.513q0 .562.205.973.205.407.589.626.386.217.92.217.536 0 .917-.217.384-.22.589-.626.204-.41.205-.973m1.29-.935v2.675h-.746v-3.999h.662l1.752 2.66h.032v-2.66h.75v4h-.656l-1.761-2.676z"/>
+                          </svg>
+                    </button>
+                    <button type="button" id="btn-export-cxb" class="btn btn-danger btn.export-cxb" title="Export CXB">
+                        
+                        <svg xmlns="http://w3.org" width="16" height="16" fill="currentColor" class="bi bi-filetype-cxb" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M14 4.5V14a2 2 0 0 1-2 2v-1a1 1 0 0 0 1-1V4.5h-2A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v9H2V2a2 2 0 0 1 2-2h5.5z"/>
+                            <text x="0.8" y="15.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-weight="700" font-size="6" letter-spacing="-0.2">CXB</text>
+                          </svg>
+                          
+                    </button>
+                    </div>
+                    -->
+               
+
+                    <input type="text" id="layerName" value="" title="Layer Name" placeholder="Name" style="width: 150px;">
                     <button id="btLayerRem" class="btn">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-dash-circle" viewBox="0 0 16 16">
                             <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
                             <path d="M4 8a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7A.5.5 0 0 1 4 8"/>
                           </svg>
                     </button>
+                    <button type="button" id="btn-export-cxb" class="btn btn-danger btn.export-cxb" title="Export CXB">
+                        
+                        <svg xmlns="http://w3.org" width="16" height="16" fill="currentColor" class="bi bi-filetype-cxb" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M14 4.5V14a2 2 0 0 1-2 2v-1a1 1 0 0 0 1-1V4.5h-2A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v9H2V2a2 2 0 0 1 2-2h5.5z"/>
+                            <text x="0.8" y="15.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-weight="700" font-size="6" letter-spacing="-0.2">CXB</text>
+                          </svg>
+                          
+                    </button>
+                    
                 </div>
             
                 <div class="row-group layerConfig">
@@ -569,7 +627,7 @@
                         </svg>
                     </button>
                 </div>
-                <div class="btn-group mb-2 toolsGen" role="group" aria-label="Third group">
+                <div class="btn-group mb-2 toolsGen" role="group" aria-label="Third group" style="display: none;">
                    
                     <button type="button" class="btn btn-secondary" id="btn-demo-8k" title="Gen 8192 leds">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-badge-8k" viewBox="0 0 16 16">
@@ -601,7 +659,8 @@
                             <path d="M7.646 1.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1-.708.708L8.5 2.707V11.5a.5.5 0 0 1-1 0V2.707L5.354 4.854a.5.5 0 1 1-.708-.708z"/>
                           </svg>
                     </button>
-                    <!-- <button type="button" class="btn btn-secondary" id="btn-export" title="Export">Export</button> -->
+                    <!-- 
+                    <button type="button" class="btn btn-secondary" id="btn-export" title="Export">Export</button>
                     
                     <button type="button" id="btn-export" class="btn btn-success" title="Export JSON">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-filetype-json" viewBox="0 0 16 16">
@@ -609,26 +668,44 @@
                           </svg>
                     </button>
                     <button type="button" id="btn-export-cxb" class="btn btn-danger" title="Export CXB">
-                        <!--To CXB-->
+                        
                         <svg xmlns="http://w3.org" width="16" height="16" fill="currentColor" class="bi bi-filetype-cxb" viewBox="0 0 16 16">
-                            <!-- Contour de la feuille pliée (identique à filetype-json) -->
+                            
                             <path fill-rule="evenodd" d="M14 4.5V14a2 2 0 0 1-2 2v-1a1 1 0 0 0 1-1V4.5h-2A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v9H2V2a2 2 0 0 1 2-2h5.5z"/>
-                            <!-- Lettres CXB -->
+                            
                             <text x="0.8" y="15.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-weight="700" font-size="6" letter-spacing="-0.2">CXB</text>
                           </svg>
                           
                     </button>
+                    -->
+                    
                 </div>
                 <div class="btn-group" role="group" >
                     <div class="row-group">
-                    <input type="number" id="gridPNG" value="4" min="1" max="10" style="width: 30px;">
-                    <button type="button" id="btPNG" class="btn" title="Image">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-filetype-png" viewBox="0 0 16 16">
-                            <path fill-rule="evenodd" d="M14 4.5V14a2 2 0 0 1-2 2v-1a1 1 0 0 0 1-1V4.5h-2A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v9H2V2a2 2 0 0 1 2-2h5.5zm-3.76 8.132q.114.23.14.492h-.776a.8.8 0 0 0-.097-.249.7.7 0 0 0-.17-.19.7.7 0 0 0-.237-.126 1 1 0 0 0-.299-.044q-.427 0-.665.302-.234.301-.234.85v.498q0 .351.097.615a.9.9 0 0 0 .304.413.87.87 0 0 0 .519.146 1 1 0 0 0 .457-.096.67.67 0 0 0 .272-.264q.09-.164.091-.363v-.255H8.82v-.59h1.576v.798q0 .29-.097.55a1.3 1.3 0 0 1-.293.458 1.4 1.4 0 0 1-.495.313q-.296.111-.697.111a2 2 0 0 1-.753-.132 1.45 1.45 0 0 1-.533-.377 1.6 1.6 0 0 1-.32-.58 2.5 2.5 0 0 1-.105-.745v-.506q0-.543.2-.95.201-.406.582-.633.384-.228.926-.228.357 0 .636.1.281.1.48.275.2.176.314.407Zm-8.64-.706H0v4h.791v-1.343h.803q.43 0 .732-.172.305-.177.463-.475a1.4 1.4 0 0 0 .161-.677q0-.374-.158-.677a1.2 1.2 0 0 0-.46-.477q-.3-.18-.732-.179m.545 1.333a.8.8 0 0 1-.085.381.57.57 0 0 1-.238.24.8.8 0 0 1-.375.082H.788v-1.406h.66q.327 0 .512.182.185.181.185.521m1.964 2.666V13.25h.032l1.761 2.675h.656v-3.999h-.75v2.66h-.032l-1.752-2.66h-.662v4z"/>
-                        </svg>
-                    </button>
+                        <input type="number" id="gridPNG" value="4" min="1" max="10" style="width: 30px;">
+                        <button type="button" id="btPNG" class="btn" title="Image">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-filetype-png" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd" d="M14 4.5V14a2 2 0 0 1-2 2v-1a1 1 0 0 0 1-1V4.5h-2A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v9H2V2a2 2 0 0 1 2-2h5.5zm-3.76 8.132q.114.23.14.492h-.776a.8.8 0 0 0-.097-.249.7.7 0 0 0-.17-.19.7.7 0 0 0-.237-.126 1 1 0 0 0-.299-.044q-.427 0-.665.302-.234.301-.234.85v.498q0 .351.097.615a.9.9 0 0 0 .304.413.87.87 0 0 0 .519.146 1 1 0 0 0 .457-.096.67.67 0 0 0 .272-.264q.09-.164.091-.363v-.255H8.82v-.59h1.576v.798q0 .29-.097.55a1.3 1.3 0 0 1-.293.458 1.4 1.4 0 0 1-.495.313q-.296.111-.697.111a2 2 0 0 1-.753-.132 1.45 1.45 0 0 1-.533-.377 1.6 1.6 0 0 1-.32-.58 2.5 2.5 0 0 1-.105-.745v-.506q0-.543.2-.95.201-.406.582-.633.384-.228.926-.228.357 0 .636.1.281.1.48.275.2.176.314.407Zm-8.64-.706H0v4h.791v-1.343h.803q.43 0 .732-.172.305-.177.463-.475a1.4 1.4 0 0 0 .161-.677q0-.374-.158-.677a1.2 1.2 0 0 0-.46-.477q-.3-.18-.732-.179m.545 1.333a.8.8 0 0 1-.085.381.57.57 0 0 1-.238.24.8.8 0 0 1-.375.082H.788v-1.406h.66q.327 0 .512.182.185.181.185.521m1.964 2.666V13.25h.032l1.761 2.675h.656v-3.999h-.75v2.66h-.032l-1.752-2.66h-.662v4z"/>
+                            </svg>
+                        </button>
+                        
                     </div>
                 </div>
+                <!--
+                <div class="btn-group" role="group" >
+                    <button type="button" id="btn-export-full" class="btn btn-success btn-export" title="Projet Export JSON">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-filetype-json" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd" d="M14 4.5V11h-1V4.5h-2A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v9H2V2a2 2 0 0 1 2-2h5.5zM4.151 15.29a1.2 1.2 0 0 1-.111-.449h.764a.58.58 0 0 0 .255.384q.105.073.25.114.142.041.319.041.245 0 .413-.07a.56.56 0 0 0 .255-.193.5.5 0 0 0 .084-.29.39.39 0 0 0-.152-.326q-.152-.12-.463-.193l-.618-.143a1.7 1.7 0 0 1-.539-.214 1 1 0 0 1-.352-.367 1.1 1.1 0 0 1-.123-.524q0-.366.19-.639.192-.272.528-.422.337-.15.777-.149.456 0 .779.152.326.153.5.41.18.255.2.566h-.75a.56.56 0 0 0-.12-.258.6.6 0 0 0-.246-.181.9.9 0 0 0-.37-.068q-.324 0-.512.152a.47.47 0 0 0-.185.384q0 .18.144.3a1 1 0 0 0 .404.175l.621.143q.326.075.566.211a1 1 0 0 1 .375.358q.135.222.135.56 0 .37-.188.656a1.2 1.2 0 0 1-.539.439q-.351.158-.858.158-.381 0-.665-.09a1.4 1.4 0 0 1-.478-.252 1.1 1.1 0 0 1-.29-.375m-3.104-.033a1.3 1.3 0 0 1-.082-.466h.764a.6.6 0 0 0 .074.27.5.5 0 0 0 .454.246q.285 0 .422-.164.137-.165.137-.466v-2.745h.791v2.725q0 .66-.357 1.005-.355.345-.985.345a1.6 1.6 0 0 1-.568-.094 1.15 1.15 0 0 1-.407-.266 1.1 1.1 0 0 1-.243-.39m9.091-1.585v.522q0 .384-.117.641a.86.86 0 0 1-.322.387.9.9 0 0 1-.47.126.9.9 0 0 1-.47-.126.87.87 0 0 1-.32-.387 1.55 1.55 0 0 1-.117-.641v-.522q0-.386.117-.641a.87.87 0 0 1 .32-.387.87.87 0 0 1 .47-.129q.265 0 .47.129a.86.86 0 0 1 .322.387q.117.255.117.641m.803.519v-.513q0-.565-.205-.973a1.46 1.46 0 0 0-.59-.63q-.38-.22-.916-.22-.534 0-.92.22a1.44 1.44 0 0 0-.589.628q-.205.407-.205.975v.513q0 .562.205.973.205.407.589.626.386.217.92.217.536 0 .917-.217.384-.22.589-.626.204-.41.205-.973m1.29-.935v2.675h-.746v-3.999h.662l1.752 2.66h.032v-2.66h.75v4h-.656l-1.761-2.676z"/>
+                            </svg>
+                    </button>
+                    <button type="button" id="btn-export-cxb-full" class="btn btn-danger" title="Projet Export CXB">
+                        <svg xmlns="http://w3.org" width="16" height="16" fill="currentColor" class="bi bi-filetype-cxb" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M14 4.5V14a2 2 0 0 1-2 2v-1a1 1 0 0 0 1-1V4.5h-2A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v9H2V2a2 2 0 0 1 2-2h5.5z"/>
+                            <text x="0.8" y="15.7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-weight="700" font-size="6" letter-spacing="-0.2">CXB</text>
+                        </svg>
+                    </button>
+                </div>
+                -->
             </div>
         </div>
     </div>
@@ -881,7 +958,7 @@
             //todo add addr to connect to box
             console.log("no ws connect");
             $("#boxDiv").show();
-            connectWS("ws://192.168.60.50/ed");
+            //connectWS("ws://192.168.60.50/ed");
         }
         else if(location.host.includes(".local") || location.host.includes(".lan") || location.host.includes("ID") || location.host.includes("192.168") || location.host.includes("localhost"))
         {
@@ -1850,8 +1927,20 @@
             {
                 let grid=parseInt($("#gridPNG").val());
                 const canvas = document.getElementById("canvasPNG");
-                canvas.width=this.sMap.width*grid;
-                canvas.height=this.sMap.height*grid;
+
+
+                if(1)
+                {
+                    let b=this.getMaxBoundary();
+                    canvas.width=b.w*grid;;
+                    canvas.height=b.h*grid;;
+                }
+                else
+                {
+                    canvas.width=this.sMap.width*grid;
+                    canvas.height=this.sMap.height*grid;
+                }
+                
 
                 let ctx = canvas.getContext("2d");
                 ctx.fillStyle = "black";
@@ -1860,7 +1949,7 @@
 
                 let outMaps;
 
-                if(this.sMap.name.startsWith("000")) //may change this filter ...
+                if(1) //allway output projet // this.sMap.name.startsWith("000")) //may change this filter ...
                 {
                     outMaps=this.maps;
                 }
@@ -1874,7 +1963,7 @@
                 outMaps.forEach(M => {
                     M.leds.forEach( l => {
                         
-                        if(l.lineIndex==0 || l.portIndex>0)
+                        if(l.lineIndex==0 || l.port>0)
                             return;
 
                         const x = l.x+((outMaps.length==1)?0:M.offsetX);
@@ -2034,7 +2123,7 @@
                 let maps=this.projs[this.sProj].maps;
                 MAP.loadMAPS(maps);;
 
-                this.setActiveMap(this.maps.find(m => m.uuid==this.projs[0].active));
+                this.setActiveMap(this.maps.find(m => m.uuid==this.projs[this.sProj].active));
                 this.draw();
                 this.updateProj();
                 this.updateLayers();
@@ -2655,6 +2744,7 @@
                             this.setMode("btDel"); 
                             break;
                         case 'S':
+                        case 'd':
                             this.setMode("btDelLink"); 
                             break;
                         case 'e':
@@ -2667,10 +2757,14 @@
                         case 'a':
                             this.setMode("btLed");
                             break;
+                        case 'q':
                         case 'A':
                             this.setMode("btPort");
                             break;
 
+                        case 'x':
+                            this.setMode("btMove");
+                            break;
                         default:
                             break;
                     }
@@ -2889,10 +2983,11 @@
                 {
                     
                     this.projs=JSON.parse(projsStr);
+                    let active =this.projs[this.sProj].active;
                     let maps=this.projs[this.sProj].maps;
                     MAP.loadMAPS(maps);
 
-                    this.setActiveMap(this.maps.find(m => m.uuid==this.projs[0].active));
+                    this.setActiveMap(this.maps.find(m => m.uuid==active));
                 }
                 else
                 {
@@ -2921,20 +3016,46 @@
                 VIEW.sMap.cxbExport();
             }
 
+            static cxbExportProj()
+            {
+
+                let ret=[];
+                for(let k in this.maps)
+                {
+                    ret.push(this.maps[k].cxbExport(true));
+                }
+
+                console.log(ret);
+
+                let dataArrays=[];
+
+                for(let k in ret)
+                    dataArrays.push(ret[k].output);
+                for(let k in ret)
+                    dataArrays.push(ret[k].point);
+                for(let k in ret)
+                    dataArrays.push(ret[k].link);
+                
+                let b=VIEW.getMaxBoundary();
+                
+                MAP.cxbExportFull(b.w,b.h,dataArrays);
+
+                //todo
+                //VIEW.sMap.cxbExport();
+            }
+
+            static jsonExportProj()
+            {
+                let data={type:"Project",version:3,name:this.projs[this.sProj].name,ts:Date.now()};
+                data.maps =this.maps.map(m => m.toJSON());
+                return data;
+            }
+
             static jsonExport()
             {
-                if(this.sMap.name.startsWith("000")) //may change this filter ...
-                {
-                    let data={type:"Project",version:3,name:this.projs[this.sProj].name,ts:Date.now()};
-                    data.maps =this.maps.map(m => m.toJSON());
-                    return data;
-                }
-                else
-                {
-                    let data={type:"Map",version:3,name:this.sMap.name,projName:this.projs[this.sProj].name,ts:Date.now()};
-                    data.map =this.sMap.toJSON();
-                    return data;
-                }
+                let data={type:"Map",version:3,name:this.sMap.name,projName:this.projs[this.sProj].name,ts:Date.now()};
+                data.map =this.sMap.toJSON();
+                return data;
 
             }
             
@@ -4541,7 +4662,57 @@
                 
             }
 
-            cxbExport()
+            static cxbExportFull(w,h,dataArrays)
+            {
+                let out=new Uint8Array(512);
+                out.fill(0);
+
+                let xMax=w//this.xMax+10;
+                let yMax=h;//this.yMax+10;
+
+                out[4]=(xMax>>8)&0xFF;
+                out[5]=xMax&0xFF;
+                out[6]=(yMax>>8)&0xFF;
+                out[7]=yMax&0xFF;   
+
+                out[289]=148;
+                out[510]=112;
+
+                dataArrays.unshift(out);
+                console.log(dataArrays);
+                //let dataArrays=[out,dataOutput,dataPoint,dataLink];
+                // Get the total length of all arrays.
+                let length = 0;
+                dataArrays.forEach(item => {
+                    length += item.length;
+                });
+
+                // Create a new array with total length and merge all source arrays.
+                let mergedArray = new Uint8Array(length);
+                let offset = 0;
+                dataArrays.forEach(item => {
+                    mergedArray.set(item, offset);
+                    offset += item.length;
+                });
+
+                
+
+                //trigger download
+
+                //let binArray=new Uint8Array(data);
+                const blobData = new Blob([mergedArray.buffer],{type:'application/octet-stream'});
+                const url = window.URL.createObjectURL(blobData);
+                const link = document.createElement('a');
+                link.href = url;
+                let dt=new Date().toISOString().split('.')[0].replace(/[^\d]/gi,'');
+                link.setAttribute('download', ('LED_Proj_'+VIEW.projs[VIEW.sProj].name+"_"+dt+'.cxb'));
+                //document.body.appendChild(link);
+                link.click();
+
+                URL.revokeObjectURL(url);
+            }
+
+            cxbExport(dataOnly)
             {
                 //the idea is to generate a header for byte 43 et 42 to be 0 to data is easy to export
                 let out=new Uint8Array(512);
@@ -4568,13 +4739,22 @@
                 for(let i=0;i<this.ports.length;i++)
                 {
                     let o = this.ports[i];
-                    console.log("output ",i," is ",o.portIndex," at ",o.ptX,o.ptY);
+
+                    let x=o.x;
+                    let y=o.y;
+                    if(dataOnly)
+                    {
+                        x+=this.offsetX;
+                        y+=this.offsetY; //todo check min max and negative values 
+                    }
+
+                    console.log("output ",i," is ",o.portIndex," at ",o.x,o.y);
                     dataOutput[i*16+0]=119; //value for output
-                    dataOutput[i*16+2]=(o.ptX>>8)&0xFF;
-                    dataOutput[i*16+3]=o.ptX&0xFF;
-                    dataOutput[i*16+4]=(o.ptY>>8)&0xFF;
-                    dataOutput[i*16+5]=o.ptY&0xFF;
-                    dataOutput[i*16+6]=o.portIndex;
+                    dataOutput[i*16+2]=(x>>8)&0xFF;
+                    dataOutput[i*16+3]=x&0xFF;
+                    dataOutput[i*16+4]=(y>>8)&0xFF;
+                    dataOutput[i*16+5]=y&0xFF;
+                    dataOutput[i*16+6]=o.port;
                     if(o.ledNext)
                         linkCount++;
 
@@ -4590,15 +4770,23 @@
                 for(let i=0;i<this.leds.length;i++)
                 {
                     let p = this.leds[i];
-                    if(p.portIndex!=0)
+                    if(p.port!=0)
                         continue;
 
+                    let x=p.x;
+                    let y=p.y;
+                    if(dataOnly)
+                    {
+                        x+=this.offsetX;
+                        y+=this.offsetY; //todo check min max and negative values 
+                    }
+
                     dataPoint[i*16+0]=85; //value for point
-                    dataPoint[i*16+2]=(p.ptX>>8)&0xFF;
-                    dataPoint[i*16+3]=p.ptX&0xFF;
-                    dataPoint[i*16+4]=(p.ptY>>8)&0xFF;
-                    dataPoint[i*16+5]=p.ptY&0xFF;
-                    if(p.ledNext)
+                    dataPoint[i*16+2]=(x>>8)&0xFF;
+                    dataPoint[i*16+3]=x&0xFF;
+                    dataPoint[i*16+4]=(y>>8)&0xFF;
+                    dataPoint[i*16+5]=y&0xFF;
+                    if(p.next)
                         linkCount++;
                 }
 
@@ -4611,43 +4799,77 @@
                 for(let k in this.ports)
                 {
                     let p = this.ports[k];
-                    if(!p.ledNext)
+                    if(!p.next)
                         continue;
-                    dataLink[i*16+0]=170; //value for link
-                    dataLink[i*16+2]=(p.ptX>>8)&0xFF;
-                    dataLink[i*16+3]=p.ptX&0xFF;
-                    dataLink[i*16+4]=(p.ptY>>8)&0xFF;
-                    dataLink[i*16+5]=p.ptY&0xFF;
 
-                    dataLink[i*16+6]=(p.ledNext.ptX>>8)&0xFF;
-                    dataLink[i*16+7]=p.ledNext.ptX&0xFF;
-                    dataLink[i*16+8]=(p.ledNext.ptY>>8)&0xFF;
-                    dataLink[i*16+9]=p.ledNext.ptY&0xFF;
+                    let x=p.x;
+                    let y=p.y;
+                    let X=p.next.x;
+                    let Y=p.next.y;
+                    if(dataOnly)
+                    {
+                        x+=this.offsetX;
+                        y+=this.offsetY;
+                        X+=this.offsetX;
+                        Y+=this.offsetY;
+                    }
+
+                    dataLink[i*16+0]=170; //value for link
+                    dataLink[i*16+2]=(x>>8)&0xFF;
+                    dataLink[i*16+3]=x&0xFF;
+                    dataLink[i*16+4]=(y>>8)&0xFF;
+                    dataLink[i*16+5]=y&0xFF;
+
+                    dataLink[i*16+6]=(X>>8)&0xFF;
+                    dataLink[i*16+7]=X&0xFF;
+                    dataLink[i*16+8]=(Y>>8)&0xFF;
+                    dataLink[i*16+9]=Y&0xFF;
                     i++;
                 }
                 for(let k in this.leds)
                 {
                     let p = this.leds[k];
-                    if(!p.ledNext)
+                    if(!p.next)
                         continue;
-                    if(p.portIndex!=0) //port link are allready added
+                    if(p.port!=0) //port link are allready added
                         continue;
-                    dataLink[i*16+0]=170; //value for link
-                    dataLink[i*16+2]=(p.ptX>>8)&0xFF;
-                    dataLink[i*16+3]=p.ptX&0xFF;
-                    dataLink[i*16+4]=(p.ptY>>8)&0xFF;
-                    dataLink[i*16+5]=p.ptY&0xFF;
+                    
+                    let x=p.x;
+                    let y=p.y;
+                    let X=p.next.x;
+                    let Y=p.next.y;
+                    if(dataOnly)
+                    {
+                        x+=this.offsetX;
+                        y+=this.offsetY;
+                        X+=this.offsetX;
+                        Y+=this.offsetY;
+                    }
 
-                    dataLink[i*16+6]=(p.ledNext.ptX>>8)&0xFF;
-                    dataLink[i*16+7]=p.ledNext.ptX&0xFF;
-                    dataLink[i*16+8]=(p.ledNext.ptY>>8)&0xFF;
-                    dataLink[i*16+9]=p.ledNext.ptY&0xFF;
+                    dataLink[i*16+0]=170; //value for link
+                    dataLink[i*16+2]=(x>>8)&0xFF;
+                    dataLink[i*16+3]=x&0xFF;
+                    dataLink[i*16+4]=(y>>8)&0xFF;
+                    dataLink[i*16+5]=y&0xFF;
+
+                    dataLink[i*16+6]=(X>>8)&0xFF;
+                    dataLink[i*16+7]=X&0xFF;
+                    dataLink[i*16+8]=(Y>>8)&0xFF;
+                    dataLink[i*16+9]=Y&0xFF;
                     i++;
                 }
 
                 console.log(dataOutput.length);
                 console.log(dataPoint.length);
                 console.log(dataLink.length);
+
+                console.log("dataOnly",dataOnly);
+                if(dataOnly)
+                {
+                    console.log("dataOnly");
+                    let data={output:dataOutput,point:dataPoint,link:dataLink};
+                    return data;
+                }
 
                 let dataArrays=[out,dataOutput,dataPoint,dataLink];
                 // Get the total length of all arrays.
@@ -4664,6 +4886,8 @@
                 offset += item.length;
                 });
 
+                
+
                 //trigger download
 
                 //let binArray=new Uint8Array(data);
@@ -4672,7 +4896,7 @@
                 const link = document.createElement('a');
                 link.href = url;
                 let dt=new Date().toISOString().split('.')[0].replace(/[^\d]/gi,'');
-                link.setAttribute('download', ('ledMapper'+(new Date()).toLocaleString()+'.cxb'));
+                link.setAttribute('download', ('LED_Map_'+this.name+"_"+dt+'.cxb'));
                 //document.body.appendChild(link);
                 link.click();
 
@@ -4794,7 +5018,7 @@
             loadJSONV3(data)
             {
                 
-                this.removeStorage();
+                this.removeStorage();  //remove uuid auto created
                 
                 this.uuid = data.uuid;
                 this.id = data.id;
@@ -4853,7 +5077,7 @@
                 this.offsetY = data.y;
                 //this will trigger the update border with the offset configured above
                 this.setSize(data.w,data.h);
-
+                this.changes=0; //reset change to avoid write to storage, check ??
                 this.draw();
 
                 console.log("Loaded MAP ",this.id,this.name,this.uuid);
@@ -5242,9 +5466,16 @@
 
 
     
-        document.getElementById('btn-export').addEventListener('click', () => {
+        //document.getElementById('btn-export').addEventListener(
+        $(".btn-export").on('click', (e) => {
            
-            const exportData = VIEW.jsonExport();
+            
+            let exportData;
+            if(e.currentTarget.id=="btn-export")
+                exportData=VIEW.jsonExport();
+            else
+                exportData=VIEW.jsonExportProj();
+
             if(exportData==null || exportData=="")
                 return;
 
@@ -5258,7 +5489,8 @@
             
         });
 
-        document.getElementById('btn-export-cxb').addEventListener('click',VIEW.cxbExport);
+        document.getElementById('btn-export-cxb-full').addEventListener('click',VIEW.cxbExportProj.bind(VIEW));
+        document.getElementById('btn-export-cxb').addEventListener('click',VIEW.cxbExport.bind(VIEW));
 
         container.addEventListener('dblclick', VIEW.mouseDblclick.bind(VIEW) );
 
