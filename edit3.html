@@ -445,7 +445,7 @@
         </div>
 
         
-        <div class="stat-box">
+        <div class="stat-box" id="wledDiv">
             <h3>WLED</h3>
             <div class="control-group">
                 <div class="row-group">
@@ -958,7 +958,7 @@
         {
             prefix="wss://";
             console.log("no ws connect");
-            $("#wledDiv").hide();
+             $("#wledDiv").hide();
         } 
         else if(location.protocol === "file:")
         {
